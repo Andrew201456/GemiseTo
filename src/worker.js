@@ -5,7 +5,21 @@ export default {async fetch(request,env,ctx){
  if(url.pathname!=="/api/prices")return env.ASSETS.fetch(request);
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
  const fuel=url.searchParams.get("fuel")||"95";
- if(!Object.hasOwn(fuels,fuel))return json({error:"Άγνωστο καύσιμο"},400);
+ if(!["95","98","100","diesel","superdiesel","premiumdiesel","lpg"].includes(fuel))return json({error:"Άγνωστο καύσιμο"},400);
+ // Prefer the last validated provider-authorized snapshot. Do not fetch an
+ // undocumented FuelMap endpoint or use a different grade as a substitute.
+ try{
+  const staticResponse=await env.ASSETS.fetch(new Request(url.origin+"/patra-live.json"));
+  if(staticResponse.ok){
+   const snapshot=await staticResponse.json();
+   if(snapshot.mode==="api"&&Array.isArray(snapshot.stations)&&snapshot.source==="FuelMap (εγκεκριμένη ροή)"&&Number.isFinite(Date.parse(snapshot.capturedAt))){
+    const age=Date.now()-Date.parse(snapshot.capturedAt);
+    const stations=snapshot.stations.filter(st=>st.prices?.[fuel]).map(st=>({...st,prices:{[fuel]:st.prices[fuel]}}));
+    return json({...snapshot,stations,stale:age>24*60*60*1000},200,"public, max-age=300");
+   }
+  }
+ }catch{}
+ if(!Object.hasOwn(fuels,fuel))return json({error:"Δεν υπάρχει εγκεκριμένη ροή για αυτό το καύσιμο."},503);
  if(!env.PETROMAP_API_KEY)return json({error:"Δεν έχει ενεργοποιηθεί η αυτόματη ενημέρωση."},503);
  const cacheKey=new Request(url.origin+"/api/prices?fuel="+fuel);
  const cache=caches.default,cached=await cache.match(cacheKey);if(cached)return cached;
@@ -22,7 +36,7 @@ export default {async fetch(request,env,ctx){
    }
    cursor=data.nextCursor;more=Boolean(cursor);if(!cursor)break;
   }
-  const response=json({mode:"api",source:"Petromap",sourceUrl:"https://petromap.eu",city:"Πάτρα και γύρω περιοχή (8 km)",capturedAt:new Date().toISOString(),partial:more,stations:[...stations.values()]},200,"public, max-age=10800");
+  const response=json({mode:"api",source:"Petromap",sourceUrl:"https://petromap.eu",city:"Πάτρα και γύρω περιοχή (8 km)",capturedAt:new Date().toISOString(),partial:more,stations:[...stations.values()]},200,"public, max-age=43200");
   ctx.waitUntil(cache.put(cacheKey,response.clone()).catch(()=>{}));return response;
  }catch{return json({error:"Η πηγή τιμών δεν απάντησε."},502)}
 }};
