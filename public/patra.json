@@ -12,15 +12,21 @@
       "prices": {
         "95": {
           "amount": 1.77,
-          "updatedAt": "2026-11-30",
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
-          "sourceUrl": "https://petromap.eu/country/gr/patra"
+          "sourceUrl": "https://petromap.eu/el/station/bp-dimos-patreon-1c6048"
+        },
+        "100": {
+          "amount": 2.14,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/bp-dimos-patreon-1c6048"
         },
         "diesel": {
           "amount": 1.79,
-          "updatedAt": "2026-11-30",
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
-          "sourceUrl": "https://petromap.eu/country/gr/patra"
+          "sourceUrl": "https://petromap.eu/el/station/bp-dimos-patreon-1c6048"
         },
         "superdiesel": {
           "amount": 1.96,
@@ -635,6 +641,258 @@
           "updatedAt": "2026-09-21",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/independent-dimos-patreon-581cd0"
+        }
+      }
+    },
+    {
+      "id": "revoil-voriou",
+      "name": "Revoil",
+      "street": "Βορείου Ηπείρου 27",
+      "lat": 38.2348878,
+      "lon": 21.7356406,
+      "locationSource": "https://petromap.eu/station/revoil-dimos-patreon-57d348",
+      "prices": {
+        "95": {
+          "amount": 1.858,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-57d348"
+        },
+        "diesel": {
+          "amount": 1.879,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-57d348"
+        }
+      }
+    },
+    {
+      "id": "revoil-elyti",
+      "name": "Revoil",
+      "street": "Οδυσσέα Ελύτη 12",
+      "lat": 38.2260133,
+      "lon": 21.7277209,
+      "locationSource": "https://petromap.eu/station/revoil-dimos-patreon-29850a",
+      "prices": {
+        "95": {
+          "amount": 1.839,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-29850a"
+        },
+        "100": {
+          "amount": 2.299,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-29850a"
+        },
+        "diesel": {
+          "amount": 1.839,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-29850a"
+        }
+      }
+    },
+    {
+      "id": "revoil-glafkou",
+      "name": "Revoil",
+      "street": "Γλαύκου 68",
+      "lat": 38.2105332,
+      "lon": 21.7358523,
+      "locationSource": "https://petromap.eu/station/revoil-dimos-patreon-082473",
+      "prices": {
+        "95": {
+          "amount": 1.829,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-082473"
+        },
+        "100": {
+          "amount": 2.199,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-082473"
+        },
+        "diesel": {
+          "amount": 1.869,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-082473"
+        },
+        "lpg": {
+          "amount": 1.279,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/revoil-dimos-patreon-082473"
+        }
+      }
+    },
+    {
+      "id": "shell-akrotiriou218",
+      "name": "Shell",
+      "street": "Ακρωτηρίου 218",
+      "lat": 38.2131534,
+      "lon": 21.7396114,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-126039",
+      "prices": {
+        "95": {
+          "amount": 1.829,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-126039"
+        },
+        "100": {
+          "amount": 1.879,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-126039"
+        },
+        "diesel": {
+          "amount": 1.829,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-126039"
+        }
+      }
+    },
+    {
+      "id": "shell-glafkou76",
+      "name": "Shell",
+      "street": "Γλαύκου 76",
+      "lat": 38.2096404,
+      "lon": 21.7398786,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-176041",
+      "prices": {
+        "95": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-176041"
+        },
+        "100": {
+          "amount": 1.869,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-176041"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-176041"
+        },
+        "lpg": {
+          "amount": 1.185,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-176041"
+        }
+      }
+    },
+    {
+      "id": "avin-akrotiriou198",
+      "name": "AVIN",
+      "street": "Ακρωτηρίου 198",
+      "lat": 38.2154685,
+      "lon": 21.7407032,
+      "locationSource": "https://petromap.eu/station/avin-dimos-patreon-569ad7",
+      "prices": {
+        "95": {
+          "amount": 1.805,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-569ad7"
+        },
+        "100": {
+          "amount": 2.125,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-569ad7"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-569ad7"
+        }
+      }
+    },
+    {
+      "id": "eko-akrotiriou317",
+      "name": "EKO",
+      "street": "Ακρωτηρίου 317",
+      "lat": 38.207905,
+      "lon": 21.7380614,
+      "locationSource": "https://petromap.eu/station/eko-dimos-patreon-3ac79b",
+      "prices": {
+        "95": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-3ac79b"
+        },
+        "100": {
+          "amount": 2.009,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-3ac79b"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-3ac79b"
+        }
+      }
+    },
+    {
+      "id": "elin-voriou",
+      "name": "Elin",
+      "street": "Βορείου Ηπείρου & Μαυροκορδάτου",
+      "lat": 38.2338695,
+      "lon": 21.732545,
+      "locationSource": "https://petromap.eu/station/elinoil-dimos-patreon-ac1ae9",
+      "prices": {
+        "95": {
+          "amount": 1.849,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/elinoil-dimos-patreon-ac1ae9"
+        },
+        "diesel": {
+          "amount": 1.879,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/elinoil-dimos-patreon-ac1ae9"
+        }
+      }
+    },
+    {
+      "id": "eko-venizelou93",
+      "name": "EKO",
+      "street": "Ελευθερίου Βενιζέλου 93",
+      "lat": 38.2329983,
+      "lon": 21.7351771,
+      "locationSource": "https://petromap.eu/station/eko-dimos-patreon-4f988e",
+      "prices": {
+        "95": {
+          "amount": 1.819,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-4f988e"
+        },
+        "100": {
+          "amount": 2.009,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-4f988e"
+        },
+        "diesel": {
+          "amount": 1.829,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-4f988e"
         }
       }
     }
