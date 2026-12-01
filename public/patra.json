@@ -1013,6 +1013,152 @@
           "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-4f988e"
         }
       }
+    },
+    {
+      "id": "avin-akti121",
+      "name": "AVIN · Αφοί Κανελλόπουλοι",
+      "street": "Ακτή Δυμαίων 121",
+      "lat": 38.2132561,
+      "lon": 21.717748,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-2e8512",
+      "prices": {
+        "95": {
+          "amount": 1.829,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-2e8512"
+        },
+        "diesel": {
+          "amount": 1.859,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-2e8512"
+        }
+      }
+    },
+    {
+      "id": "avin-amerikis44",
+      "name": "AVIN · Στάικος",
+      "street": "Αμερικής 44",
+      "lat": 38.2631005,
+      "lon": 21.7452399,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-3ceb15",
+      "prices": {
+        "95": {
+          "amount": 2.195,
+          "updatedAt": "2026-10-18",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-3ceb15"
+        },
+        "100": {
+          "amount": 2.505,
+          "updatedAt": "2026-10-18",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-3ceb15"
+        },
+        "diesel": {
+          "amount": 2.055,
+          "updatedAt": "2026-10-18",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-3ceb15"
+        },
+        "lpg": {
+          "amount": 1.239,
+          "updatedAt": "2026-10-19",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-3ceb15"
+        }
+      }
+    },
+    {
+      "id": "avin-antheias130",
+      "name": "AVIN",
+      "street": "Ανθείας 130",
+      "lat": 38.2224536,
+      "lon": 21.7301318,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-591cd1",
+      "prices": {
+        "95": {
+          "amount": 1.809,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-591cd1"
+        },
+        "100": {
+          "amount": 1.959,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-591cd1"
+        },
+        "diesel": {
+          "amount": 1.824,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-591cd1"
+        }
+      }
+    },
+    {
+      "id": "avin-dimokratias24",
+      "name": "AVIN",
+      "street": "Δημοκρατίας 24 (Ακρωτηρίου, Μεταμόρφωση Σωτήρος)",
+      "lat": 38.2036064,
+      "lon": 21.7356598,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-509ace",
+      "prices": {
+        "95": {
+          "amount": 1.809,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-509ace"
+        },
+        "100": {
+          "amount": 2.129,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-509ace"
+        },
+        "diesel": {
+          "amount": 1.809,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-509ace"
+        }
+      }
+    },
+    {
+      "id": "avin-kyvelis",
+      "name": "AVIN",
+      "street": "ΝΕΟ Πατρών–Αθηνών & Κυβέλης",
+      "lat": 38.274397,
+      "lon": 21.760172,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb",
+      "prices": {
+        "95": {
+          "amount": 1.855,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb"
+        },
+        "100": {
+          "amount": 2.175,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb"
+        },
+        "diesel": {
+          "amount": 1.809,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb"
+        },
+        "lpg": {
+          "amount": 1.185,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb"
+        }
+      }
     }
   ],
   "note": "Historical observations; some declarations are older than 14 days. BP Super Diesel is kept as a named product, distinct from premium diesel. Missing dates and locations are not inferred."
