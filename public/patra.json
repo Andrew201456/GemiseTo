@@ -1,6 +1,6 @@
 {
-  "source": "Petromap",
-  "sourceUrl": "https://petromap.eu/country/gr/patra",
+  "source": "Petromap, FuelMap, Vrisko",
+  "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/",
   "mode": "snapshot",
   "capturedAt": "2026-12-01",
   "city": "Πάτρα",
@@ -12,11 +12,15 @@
       "prices": {
         "95": {
           "amount": 1.77,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.79,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
       }
     },
@@ -27,11 +31,15 @@
       "prices": {
         "95": {
           "amount": 1.77,
-          "updatedAt": "2026-11-29"
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.78,
-          "updatedAt": "2026-11-29"
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
       }
     },
@@ -42,11 +50,15 @@
       "prices": {
         "95": {
           "amount": 1.839,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.899,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
       }
     },
@@ -57,11 +69,15 @@
       "prices": {
         "95": {
           "amount": 1.897,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.938,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
       }
     },
@@ -72,11 +88,15 @@
       "prices": {
         "95": {
           "amount": 1.879,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.919,
-          "updatedAt": "2026-11-30"
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
       }
     },
@@ -87,13 +107,259 @@
       "prices": {
         "95": {
           "amount": 1.869,
-          "updatedAt": "2026-11-29"
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
         },
         "diesel": {
           "amount": 1.819,
-          "updatedAt": "2026-11-29"
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/country/gr/patra"
+        }
+      }
+    },
+    {
+      "id": "thomas-akti",
+      "name": "Ανεξάρτητο · Θωμάς",
+      "street": "Ακτή Δυμαίων 37",
+      "prices": {
+        "95": {
+          "amount": 1.769,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "lpg": {
+          "amount": 1.199,
+          "updatedAt": "2026-11-05",
+          "source": "Vrisko",
+          "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
+        }
+      }
+    },
+    {
+      "id": "avin-metro",
+      "name": "AVIN · METRO",
+      "street": "Ακτή Δυμαίων & Ανθείας",
+      "prices": {
+        "95": {
+          "amount": 1.775,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.834,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "shell-notara",
+      "name": "Shell · Ερμής",
+      "street": "Νοταρά 126 & Αρέθα",
+      "prices": {
+        "95": {
+          "amount": 1.775,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.825,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "thomas-klaus",
+      "name": "Ανεξάρτητο · Θωμάς",
+      "street": "Πατρών Κλάους 53 & Οινουσσών",
+      "prices": {
+        "95": {
+          "amount": 1.779,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "lpg": {
+          "amount": 1.199,
+          "updatedAt": "2026-11-04",
+          "source": "Vrisko",
+          "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
+        }
+      }
+    },
+    {
+      "id": "eclipse-ragkavi",
+      "name": "Ανεξάρτητο · Eclipse",
+      "street": "ΝΕΟ Πατρών–Αθηνών & Ραγκαβή 1",
+      "prices": {
+        "95": {
+          "amount": 1.784,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.804,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "ape-papandreou",
+      "name": "Ανεξάρτητα Πρατήρια Ενέργειας",
+      "street": "Γ. Παπανδρέου 79",
+      "prices": {
+        "95": {
+          "amount": 1.784,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.794,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "aegean-pagkali",
+      "name": "Aegean · Πάγκαλη",
+      "street": "Ακρωτηρίου 369",
+      "prices": {
+        "95": {
+          "amount": 1.784,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.804,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "elin-akrotiriou",
+      "name": "Elin · Ενέργεια Αχαΐας",
+      "street": "Ακρωτηρίου 55",
+      "prices": {
+        "95": {
+          "amount": 1.797,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        }
+      }
+    },
+    {
+      "id": "eko-pavlopoulos",
+      "name": "EKO · Παυλόπουλος",
+      "street": "Αμερικής 71",
+      "prices": {
+        "95": {
+          "amount": 1.799,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        }
+      }
+    },
+    {
+      "id": "shell-myrtea",
+      "name": "Shell · Μυρτέα",
+      "street": "Όθωνος Αμαλίας 79",
+      "prices": {
+        "95": {
+          "amount": 1.799,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.829,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        }
+      }
+    },
+    {
+      "id": "eteka-glafkos",
+      "name": "ETEKA · Στάικος",
+      "street": "Χείμαρρος Γλαύκος 58",
+      "prices": {
+        "95": {
+          "amount": 1.799,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "lpg": {
+          "amount": 1.255,
+          "updatedAt": "2026-11-04",
+          "source": "Vrisko",
+          "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
+        }
+      }
+    },
+    {
+      "id": "avin-kravariotis",
+      "name": "AVIN · Κραβαριώτης",
+      "street": "Γλαύκου 88",
+      "prices": {
+        "95": {
+          "amount": 1.815,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+        },
+        "diesel": {
+          "amount": 1.845,
+          "updatedAt": null,
+          "observedAt": "2026-12-01",
+          "source": "FuelMap",
+          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+        },
+        "lpg": {
+          "amount": 1.265,
+          "updatedAt": "2026-11-03",
+          "source": "Vrisko",
+          "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
         }
       }
     }
-  ]
+  ],
+  "note": "Selected historical observations, not live data. Observation date is not the declaration date. Sources may return cached pages."
 }
