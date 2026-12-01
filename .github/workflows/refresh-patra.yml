@@ -1,0 +1,31 @@
+name: Refresh approved Patras feed
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: patras-price-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate authorized feed
+        env:
+          FUELMAP_FEED_URL: ${{ secrets.FUELMAP_FEED_URL }}
+          FUELMAP_FEED_TOKEN: ${{ secrets.FUELMAP_FEED_TOKEN }}
+        run: python3 scripts/refresh_patra.py
+      - name: Publish only validated data
+        run: |
+          if [ ! -f public/patra-live.json ]; then exit 0; fi
+          git add public/patra-live.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh approved Patras fuel prices"
+          git pull --rebase
+          git push
