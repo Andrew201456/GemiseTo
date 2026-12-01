@@ -421,25 +421,32 @@
       "prices": {
         "95": {
           "amount": 1.815,
-          "updatedAt": null,
-          "observedAt": "2026-12-01",
-          "source": "FuelMap",
-          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
+        },
+        "100": {
+          "amount": 2.095,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
         },
         "diesel": {
-          "amount": 1.845,
-          "updatedAt": null,
-          "observedAt": "2026-12-01",
-          "source": "FuelMap",
-          "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
+          "amount": 1.815,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
         },
         "lpg": {
-          "amount": 1.265,
-          "updatedAt": "2026-11-03",
-          "source": "Vrisko",
-          "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
+          "amount": 1.185,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
         }
-      }
+      },
+      "lat": 38.2091492,
+      "lon": 21.7422473,
+      "locationSource": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
     },
     {
       "id": "shell-akti108",
@@ -498,7 +505,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-4b9ac6"
         }
-      }
+      },
+      "lat": 38.2601176,
+      "lon": 21.7493929,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-4b9ac6"
     },
     {
       "id": "shell-ellinos110",
@@ -523,7 +533,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-1e05d1"
         }
-      }
+      },
+      "lat": 38.2611909,
+      "lon": 21.7434266,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-1e05d1"
     },
     {
       "id": "eko-klaus102",
@@ -552,97 +565,202 @@
       "name": "EKO",
       "street": "Πανεπιστημίου 462",
       "prices": {
+        "95": {
+          "amount": 1.869,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-529ad1"
+        },
         "100": {
-          "amount": 2.219,
-          "updatedAt": "2026-11-08",
+          "amount": 2.059,
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-529ad1"
         },
         "diesel": {
-          "amount": 2.029,
-          "updatedAt": "2026-11-08",
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/eko-dimos-patreon-529ad1"
         }
-      }
+      },
+      "lat": 38.2817768,
+      "lon": 21.7712472,
+      "locationSource": "https://petromap.eu/station/eko-dimos-patreon-529ad1"
     },
     {
       "id": "shell-venizelou",
       "name": "Shell",
       "street": "Ελευθερίου Βενιζέλου & Μιχαήλ Ψελλού",
       "prices": {
+        "95": {
+          "amount": 1.815,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-2c850f"
+        },
         "100": {
-          "amount": 2.177,
-          "updatedAt": "2026-11-07",
+          "amount": 2.025,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-2c850f"
+        },
+        "diesel": {
+          "amount": 1.829,
+          "updatedAt": "2026-11-30",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-2c850f"
         }
-      }
+      },
+      "lat": 38.2327739,
+      "lon": 21.7328707,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-2c850f"
     },
     {
       "id": "shell-panep101",
       "name": "Shell",
       "street": "Πανεπιστημίου 101",
       "prices": {
+        "95": {
+          "amount": 1.869,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-559ad6"
+        },
         "100": {
-          "amount": 2.239,
-          "updatedAt": "2026-11-08",
+          "amount": 2.079,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-559ad6"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": "2026-11-29",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-559ad6"
         }
-      }
+      },
+      "lat": 38.259977,
+      "lon": 21.7513936,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-559ad6"
     },
     {
       "id": "shell-kalav12",
       "name": "Shell",
       "street": "Καλαβρύτων 12–14",
       "prices": {
+        "95": {
+          "amount": 1.819,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-16603f"
+        },
         "100": {
-          "amount": 2.357,
-          "updatedAt": "2026-09-21",
+          "amount": 2.029,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-16603f"
+        },
+        "diesel": {
+          "amount": 1.858,
+          "updatedAt": "2026-11-30",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-16603f"
         }
-      }
+      },
+      "lat": 38.2368332,
+      "lon": 21.7455697,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-16603f"
     },
     {
       "id": "shell-kanellopoulou",
       "name": "Shell",
       "street": "Κανελλοπούλου, θέση Βάλτος",
       "prices": {
+        "95": {
+          "amount": 1.865,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
+        },
         "100": {
-          "amount": 2.369,
-          "updatedAt": "2026-09-20",
+          "amount": 2.075,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
+        },
+        "diesel": {
+          "amount": 1.828,
+          "updatedAt": "2026-11-29",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
+        },
+        "lpg": {
+          "amount": 1.185,
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
         }
-      }
+      },
+      "lat": 38.277151,
+      "lon": 21.7532852,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
     },
     {
       "id": "shell-neo160",
       "name": "Shell",
       "street": "ΝΕΟ Πατρών–Αθηνών 160",
       "prices": {
+        "95": {
+          "amount": 1.869,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-519891"
+        },
         "100": {
-          "amount": 2.369,
-          "updatedAt": "2026-09-20",
+          "amount": 1.919,
+          "updatedAt": "2026-12-01",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-519891"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": "2026-12-01",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/shell-dimos-patreon-519891"
         }
-      }
+      },
+      "lat": 38.2763012,
+      "lon": 21.7629538,
+      "locationSource": "https://petromap.eu/station/shell-dimos-patreon-519891"
     },
     {
       "id": "ind-gounari226",
       "name": "Ανεξάρτητο",
       "street": "Γούναρη 226",
       "prices": {
+        "95": {
+          "amount": 1.807,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/independent-dimos-patreon-581cd0"
+        },
         "100": {
-          "amount": 2.395,
-          "updatedAt": "2026-09-21",
+          "amount": 2.155,
+          "updatedAt": "2026-11-30",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/station/independent-dimos-patreon-581cd0"
+        },
+        "diesel": {
+          "amount": 1.838,
+          "updatedAt": "2026-11-30",
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/station/independent-dimos-patreon-581cd0"
         }
-      }
+      },
+      "lat": 38.238299,
+      "lon": 21.7443325,
+      "locationSource": "https://petromap.eu/station/independent-dimos-patreon-581cd0"
     },
     {
       "id": "revoil-voriou",
