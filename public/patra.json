@@ -1159,6 +1159,34 @@
           "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4e9acb"
         }
       }
+    },
+    {
+      "id": "avin-papandreou84",
+      "name": "AVIN · Μακραίων",
+      "street": "Λεωφ. Γεωργίου Παπανδρέου 84, Πάτρα 262 26",
+      "lat": 38.2306825,
+      "lon": 21.7425311,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-4f9acc",
+      "prices": {
+        "95": {
+          "amount": 1.809,
+          "updatedAt": "2026-11-30T06:45:00+02:00",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4f9acc"
+        },
+        "100": {
+          "amount": 2.129,
+          "updatedAt": "2026-11-30T06:45:00+02:00",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4f9acc"
+        },
+        "diesel": {
+          "amount": 1.849,
+          "updatedAt": "2026-11-30T06:45:00+02:00",
+          "source": "Petromap",
+          "sourceUrl": "https://petromap.eu/el/station/avin-dimos-patreon-4f9acc"
+        }
+      }
     }
   ],
   "note": "Historical observations; some declarations are older than 14 days. BP Super Diesel is kept as a named product, distinct from premium diesel. Missing dates and locations are not inferred."
