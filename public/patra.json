@@ -22,7 +22,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.2322964,
+      "lon": 21.7250635,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-1c6048"
     },
     {
       "id": "bp-amerikis",
@@ -41,7 +44,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.2616261,
+      "lon": 21.7493012,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-0f5df5"
     },
     {
       "id": "bp-papandreou",
@@ -60,7 +66,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.1987855,
+      "lon": 21.7130727,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-ebde7f"
     },
     {
       "id": "bp-evvoias",
@@ -79,7 +88,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.2159781,
+      "lon": 21.7353297,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-e3e60f"
     },
     {
       "id": "bp-kalavryton",
@@ -98,7 +110,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.2360999,
+      "lon": 21.7463339,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-521a88"
     },
     {
       "id": "bp-korinthou",
@@ -117,7 +132,10 @@
           "source": "Petromap",
           "sourceUrl": "https://petromap.eu/country/gr/patra"
         }
-      }
+      },
+      "lat": 38.25173,
+      "lon": 21.7430731,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-31f5e4"
     },
     {
       "id": "thomas-akti",
@@ -137,7 +155,10 @@
           "source": "Vrisko",
           "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
         }
-      }
+      },
+      "lat": 38.23343,
+      "lon": 21.72512,
+      "locationSource": "https://www.openstreetmap.org/node/8214753470"
     },
     {
       "id": "avin-metro",
@@ -158,7 +179,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.2246013,
+      "lon": 21.7225283,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-105df7"
     },
     {
       "id": "shell-notara",
@@ -179,7 +203,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.269882,
+      "lon": 21.7516395,
+      "locationSource": "https://petromap.eu/el/station/shell-dimos-patreon-0e7bd9"
     },
     {
       "id": "thomas-klaus",
@@ -199,7 +226,10 @@
           "source": "Vrisko",
           "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
         }
-      }
+      },
+      "lat": 38.2275927,
+      "lon": 21.7492674,
+      "locationSource": "https://petromap.eu/el/station/independent-dimos-patreon-1df168"
     },
     {
       "id": "eclipse-ragkavi",
@@ -220,7 +250,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.2689931,
+      "lon": 21.7559275,
+      "locationSource": "https://petromap.eu/el/station/independent-dimos-patreon-88d72b"
     },
     {
       "id": "ape-papandreou",
@@ -241,7 +274,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.2315644,
+      "lon": 21.7436875,
+      "locationSource": "https://petromap.eu/el/station/independent-dimos-patreon-bfc25c"
     },
     {
       "id": "aegean-pagkali",
@@ -262,7 +298,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.2041027,
+      "lon": 21.7362721,
+      "locationSource": "https://petromap.eu/el/station/aegean-dimos-patreon-dbadb9"
     },
     {
       "id": "elin-akrotiriou",
@@ -276,7 +315,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
         }
-      }
+      },
+      "lat": 38.2258569,
+      "lon": 21.742481,
+      "locationSource": "https://petromap.eu/el/station/elinoil-dimos-patreon-ba1aff"
     },
     {
       "id": "eko-pavlopoulos",
@@ -290,7 +332,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/"
         }
-      }
+      },
+      "lat": 38.2622777,
+      "lon": 21.7491023,
+      "locationSource": "https://petromap.eu/el/station/eko-dimos-patreon-b71f78"
     },
     {
       "id": "shell-myrtea",
@@ -311,7 +356,10 @@
           "source": "FuelMap",
           "sourceUrl": "https://fuelmap.gr/times-kafsimon/patra/?fuel=diesel"
         }
-      }
+      },
+      "lat": 38.2465272,
+      "lon": 21.7310922,
+      "locationSource": "https://petromap.eu/el/station/shell-dimos-patreon-186042"
     },
     {
       "id": "eteka-glafkos",
@@ -331,7 +379,10 @@
           "source": "Vrisko",
           "sourceUrl": "https://www.vrisko.gr/times-kafsimon-venzinadika/patra/"
         }
-      }
+      },
+      "lat": 38.2112155,
+      "lon": 21.7313739,
+      "locationSource": "https://petromap.eu/el/station/eteka-dimos-patreon-98aaae"
     },
     {
       "id": "avin-kravariotis",
