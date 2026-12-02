@@ -15,9 +15,11 @@ concurrency:
 jobs:
   locations:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Install OSM extract reader
+        run: python3 -m pip install osmium
       - run: python3 scripts/refresh_station_locations.py
       - name: Save coordinate inventory
         run: |
