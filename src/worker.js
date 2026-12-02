@@ -1,7 +1,37 @@
 const fuels={"95":{fuel:"petrol_95_e5"},"98":{fuel:"petrol_98_e5"},"diesel":{fuelFamily:"diesel"},"lpg":{fuelFamily:"lpg"}};
 const json=(data,status=200,cache="no-store")=>Response.json(data,{status,headers:{"Cache-Control":cache,"X-Content-Type-Options":"nosniff"}});
-export default {async fetch(request,env,ctx){
+const visibleFuelTypes=["95","98","100","diesel","premiumdiesel","lpg"];
+function availableFuelTypes(snapshot){
+ const rows=Array.isArray(snapshot?.stations)?snapshot.stations:[];
+ return visibleFuelTypes.filter(fuel=>rows.some(s=>{const amount=s.prices?.[fuel]?.amount;return typeof amount==="number"&&Number.isFinite(amount)&&amount>0}));
+}
+async function fuelCatalog(request,env,ctx){
+ const origin=new URL(request.url).origin;
+ for(const path of ["/patra-live.json","/patra.json"]){
+  try{
+   const response=await env.ASSETS.fetch(new Request(origin+path));
+   if(!response.ok)continue;
+   const snapshot=await response.json();
+   if(path==="/patra-live.json"&&(snapshot.mode!=="api"||snapshot.source!=="FuelMap (εγκεκριμένη ροή)"||!Number.isFinite(Date.parse(snapshot.capturedAt))))continue;
+   const available=availableFuelTypes(snapshot);
+   if(path==="/patra.json"&&env.PETROMAP_API_KEY&&!available.includes("98")){
+    // Existing provider request uses the normal cache. Do not invent a grade.
+    try{
+     const result=await handle(new Request(origin+"/api/prices?fuel=98"),env,ctx);
+     if(result.ok){const payload=await result.json();if(availableFuelTypes(payload).includes("98"))available.push("98")}
+    }catch{}
+   }
+   if(available.length)return json({fuels:visibleFuelTypes.filter(k=>available.includes(k))},200,"public, max-age=300");
+  }catch{}
+ }
+ return json({error:"Δεν υπάρχουν διαθέσιμες κατηγορίες."},503);
+}
+async function handle(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname==="/api/fuels"){
+  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
+  return fuelCatalog(request,env,ctx)
+ }
  if(url.pathname!=="/api/prices")return env.ASSETS.fetch(request);
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
  const fuel=url.searchParams.get("fuel")||"95";
@@ -39,4 +69,5 @@ export default {async fetch(request,env,ctx){
   const response=json({mode:"api",source:"Petromap",sourceUrl:"https://petromap.eu",city:"Πάτρα και γύρω περιοχή (8 km)",capturedAt:new Date().toISOString(),partial:more,stations:[...stations.values()]},200,"public, max-age=43200");
   ctx.waitUntil(cache.put(cacheKey,response.clone()).catch(()=>{}));return response;
  }catch{return json({error:"Η πηγή τιμών δεν απάντησε."},502)}
-}};
+}
+export default {fetch:handle};
