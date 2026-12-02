@@ -678,8 +678,8 @@ function clusterPoints(points,radius){
  }
  return groups
 }
-const CLUSTER_OPEN_ZOOM=15;
-function clusterRadius(zoom){return zoom<=11?76:zoom===12?60:zoom===13?42:28}
+const CLUSTER_OPEN_ZOOM=14;
+function clusterRadius(zoom){return zoom<=10?64:zoom===11?46:zoom===12?32:20}
 function renderMapClusters(){
  if(!fuelMap||!mapLayer)return;
  mapLayer.clearLayers();
