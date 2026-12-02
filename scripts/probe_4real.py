@@ -52,7 +52,7 @@ def parse(raw):
     for table in soup.find_all("table"):
         rows = [r for r in table.find_all("tr") if r.find_parent("table") is table]
         header = next((i for i, row in enumerate(rows)
-                       if all(word in normalized(row.get_text(" ", strip=True))
+                       if all(normalized(word) in normalized(row.get_text(" ", strip=True))
                               for word in ("95", "100", "super", "κινησης", "θερμανσης", "υγραεριο"))), None)
         if header is None:
             continue
@@ -105,7 +105,7 @@ def summarize(rows, last_modified=None):
 def self_test():
     head = "<tr><th colspan='2'>πρατήριο</th><th>αμόλυβδη 95</th><th>100</th><th>super</th><th>πετρέλαιο κίνησης</th><th>θέρμανσης</th><th>υγραέριο κίνησης</th></tr>"
     row = "<tr><td><img alt='TEST'></td><td>Δοκιμή 1, Πάτρα, Τ: 123</td><td>1,800</td><td>2,010</td><td>-</td><td>1,790</td><td>-</td><td>1,200</td></tr>"
-    data = parse(("<table>" + head + row + "</table>").encode())
+    data = parse(("<meta charset=\"utf-8\"><table>" + head + row + "</table>").encode("utf-8"))
     assert data[0]["street"] == "Δοκιμή 1, Πάτρα"
     assert data[0]["prices"]["95"] == {"amount": 1.8, "updatedAt": None}
     assert data[0]["prices"]["lpg"]["amount"] == 1.2
