@@ -15,7 +15,7 @@ function patrasDistance(lat,lon){
  return 6371*2*Math.asin(Math.sqrt(Math.min(1,a)));
 }
 function parsePumperly(d,fuel,now=Date.now()){
- if(d?.type!=="FeatureCollection"||!Array.isArray(d.features)||d.features.length>50)return null;
+ if(d?.type!=="FeatureCollection"||!Array.isArray(d.features)||d.features.length>300)return null;
  const rows=new Map();
  for(const f of d.features){
   const p=f?.properties,c=f?.geometry?.coordinates;
@@ -35,15 +35,22 @@ function parsePumperly(d,fuel,now=Date.now()){
 }
 async function pumperlySnapshot(request,env,ctx,fuel){
  if(env.PUMPERLY_ENABLED==="0"||!Object.hasOwn(pumperlyCodes,fuel))return null;
- const key=new Request(new URL(request.url).origin+"/api/_pumperly_patra_v1?fuel="+fuel),cache=caches.default;
+ const key=new Request(new URL(request.url).origin+"/api/_pumperly_patra_v2?fuel="+fuel),cache=caches.default;
  try{const hit=await cache.match(key);if(hit){const d=await hit.json();return d?.stations?.length?{...d,stale:Date.now()-Date.parse(d.capturedAt)>86400000}:null}}catch{}
  if(pumperlyPending.has(fuel))return pumperlyPending.get(fuel);
  const task=(async()=>{
   let result=null;
   try{
-   const q=new URLSearchParams({lat:String(patrasCenter.lat),lon:String(patrasCenter.lon),radius_km:"8",fuel:pumperlyCodes[fuel],limit:"50"});
-   const res=await fetch("https://pumperly.com/api/stations/nearest?"+q,{headers:{Accept:"application/geo+json, application/json"},signal:AbortSignal.timeout(4500)});
+   // One city-sized bounding-box query, not a grid or a national download.
+   const q=new URLSearchParams({bbox:"21.64,38.17,21.83,38.32",fuel:pumperlyCodes[fuel]});
+   const res=await fetch("https://pumperly.com/api/stations?"+q,{headers:{Accept:"application/geo+json, application/json"},signal:AbortSignal.timeout(4500)});
    if(res.ok)result=parsePumperly(await res.json(),fuel);
+   // Preserve the previous integration if this documented endpoint is unavailable.
+   if(!result&&res.status!==429&&res.status!==403&&res.status!==401){
+    const nearest=new URLSearchParams({lat:String(patrasCenter.lat),lon:String(patrasCenter.lon),radius_km:"8",fuel:pumperlyCodes[fuel],limit:"50"});
+    const old=await fetch("https://pumperly.com/api/stations/nearest?"+nearest,{headers:{Accept:"application/geo+json, application/json"},signal:AbortSignal.timeout(3000)});
+    if(old.ok)result=parsePumperly(await old.json(),fuel);
+   }
   }catch{}
   // Cache negative responses too; prevent repeated requests if unavailable.
   try{ctx.waitUntil(cache.put(key,json(result||{stations:[]},200,"public, max-age="+(result?pumperlyTTL:600))).catch(()=>{}))}catch{}
@@ -118,10 +125,13 @@ async function handle(request,env,ctx){
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
  const fuel=url.searchParams.get("fuel")||"95";
  if(!["95","98","100","98_100","diesel","superdiesel","premiumdiesel","lpg"].includes(fuel))return json({error:"Άγνωστο καύσιμο"},400);
- const pilot=await pumperlySnapshot(request,env,ctx,fuel);
- if(pilot&&!pilot.stale)return json(pilot,200,"public, max-age=300");
+ const [pilot,snapshot]=await Promise.all([pumperlySnapshot(request,env,ctx,fuel),fourrealFuels.includes(fuel)?fourrealSnapshot(request,env,ctx):Promise.resolve(null)]);
+ if(pilot&&!pilot.stale){
+  // Separate snapshots preserve provenance and prevent conflicting station IDs.
+  const supplementary=snapshot?{...snapshot,stale:Date.now()-Date.parse(snapshot.capturedAt)>86400000,stations:snapshot.stations.filter(st=>st.prices?.[fuel]).map(st=>({...st,prices:{[fuel]:{...st.prices[fuel],source:"4real.gr",sourceUrl:"https://4real.gr"}}}))}:null;
+  return json({...pilot,supplementary:supplementary?.stations.length?supplementary:null},200,"public, max-age=300");
+ }
  if(fourrealFuels.includes(fuel)){
-  const snapshot=await fourrealSnapshot(request,env,ctx);
   if(snapshot){
    const stations=snapshot.stations.map(st=>({...st,prices:st.prices?.[fuel]?{[fuel]:st.prices[fuel]}:{}}));
    if(stations.some(st=>st.prices[fuel]))return json({...snapshot,stations,stale:Date.now()-Date.parse(snapshot.capturedAt)>24*60*60*1000},200,"public, max-age=300");
