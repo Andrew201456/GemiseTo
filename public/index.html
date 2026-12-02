@@ -174,11 +174,67 @@ body{padding:0!important;height:100dvh;overflow:hidden}
  .station .price{font-size:20px}
  .station-actions .show-map,.station-actions .map-link{width:30px;height:30px}
 }
+/* Map-first layout, compact vertical station signs and restrained dark basemap.
+   Filter only the tile pane, leaving all brand colors and prices untouched. */
+:root{--map-chrome:#0a1018}
+.app-header{background:var(--map-chrome);border-bottom:1px solid #293747;gap:8px;justify-content:space-between;padding:8px 14px;min-height:0}
+.app-nav{border:0;background:transparent;padding:0;gap:3px;box-shadow:none}
+.app-nav button{width:38px;min-height:38px;padding:0;justify-content:center;border-radius:8px;background:transparent;box-shadow:none;color:#b1bfce}
+.app-nav button[aria-pressed=true]{background:#26394d;color:#fff;box-shadow:none}
+.app-nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.app-nav svg{display:block;width:21px;height:21px}
+.map-head-stats{display:flex;align-items:center;justify-content:center;gap:16px;flex:1;min-width:0}
+.head-stat,.head-count{display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.head-stat small,.head-count small{font-size:10px;font-weight:650;color:#d4deeb}
+.head-stat strong{font-size:15px;letter-spacing:-.3px}.head-count strong{font-size:17px}
+.min-stat strong{color:#69d98b}.avg-stat strong{color:#85b5ff}.max-stat strong{color:#ff8585}
+#refresh{border:0;background:transparent;flex-basis:36px;width:36px;height:38px}
+main{position:relative}
+.map-filter-bar{display:flex;align-items:center;gap:6px;flex-shrink:0;padding:5px 10px;background:var(--map-chrome);border-bottom:1px solid #253747;position:relative;z-index:1100}
+#compactFuel{flex:0 1 auto;width:auto;max-width:180px;height:31px;background:#1a293b;border:1px solid #35495d;border-radius:7px;font-size:12px;padding:0 5px}
+.brand-filter{padding:0;border:0;background:none;min-width:0}
+.brand-filter summary{height:31px;padding:5px 8px;border-radius:7px;border-color:#35495d;white-space:nowrap;font-size:12px;max-width:190px;overflow:hidden}
+.brand-filter-menu{left:0;max-width:calc(100vw - 20px)}
+body[data-view=map] .map-filter-bar{position:absolute;top:8px;left:8px;right:auto;max-width:calc(100% - 104px);border:0;padding:0;background:none;gap:5px}
+body[data-view=map] .map-filter-bar #compactFuel,body[data-view=map] .brand-filter summary{background:#102030ed;border-color:#6b8193;box-shadow:0 2px 6px #0005}
+body[data-view=map] .brand-filter-menu{left:auto;right:0}
+.map-wrap{background:#253a50}
+#fuelMap .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) saturate(.78) brightness(.83) contrast(.92)}
+#fuelMap .leaflet-tile-pane .leaflet-tile{outline:1px solid transparent}
+.map-controls{top:8px;right:8px;gap:5px}
+.map-controls button{width:33px;height:33px;border-radius:8px;background:#102030ed;border-color:#6b8193;box-shadow:0 2px 6px #0005}
+.map-controls button svg{width:18px;height:18px}
+.leaflet-top.leaflet-left{top:44px}
+.leaflet-bar a{width:28px!important;height:28px!important;line-height:28px!important;background:#102030ed!important;color:#e8f0fb!important;border-color:#6b8193!important}
+.map-key{display:none}
+.leaflet-control-scale-line{background:#102030d9;color:#fff;border-color:#a6b8ca}
+.leaflet-control-attribution{background:#102030e8!important;color:#c5d6e5!important;font-size:9px!important}
+.leaflet-control-attribution a{color:#a6ceff!important}
+.price-pin .pin-inner{width:38px;height:51px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 1px 2px #0008)}
+.price-pin .pin-inner:after{display:none}
+.price-pin .pin-logo,.price-pin .pin-inner.no-price .pin-logo{width:33px;height:33px;border-radius:3px;border:1px solid #c5ced8;overflow:hidden}
+.price-pin .pin-logo .brand-image,.price-pin .pin-logo .brand-badge{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.price-pin .pin-price,.price-pin .pin-inner.no-price .pin-price{height:17px;min-width:36px;line-height:15px;padding:0 2px;background:#fff;color:var(--sign-price,#59687a);border:1px solid #c5ced8;border-top:2px solid var(--sign-price,#59687a);border-radius:1px;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;text-align:center}
+.price-pin .pin-low{--sign-price:#167b25}.price-pin .pin-mid{--sign-price:#1d42c4}.price-pin .pin-high{--sign-price:#c72026}.price-pin .pin-historical,.price-pin .pin-unknown{--sign-price:#64748b}
+.fuel-cluster-count{width:30px;height:30px;background:#18384e;border:1px solid #b1c8da;box-shadow:0 1px 5px #0008;font-size:12px}
+@media(min-width:751px){.app-header{padding:8px 18px}.map-head-stats{flex:0 1 auto;margin:0 auto;gap:22px}.head-stat strong{font-size:17px}}
+@media(max-width:750px){
+ .app-header{padding:max(9px,calc(env(safe-area-inset-top,0px) + 6px)) 7px 6px;gap:5px}
+ .app-nav{gap:1px}.app-nav button{width:34px;min-height:36px}
+ .map-head-stats{gap:clamp(5px,2vw,12px)}.head-stat strong{font-size:14px}.head-count strong{font-size:15px}
+ .head-stat small,.head-count small{font-size:9px}#refresh{flex-basis:32px;width:32px}
+ body[data-view=map] .map-filter-bar{max-width:calc(100% - 94px)}
+ body[data-view=map] .map-filter-bar #compactFuel{max-width:145px}
+ body[data-view=map] .brand-filter summary{max-width:132px}
+ body[data-view=map] .brand-filter-menu{right:auto;left:0;width:min(270px,calc(100vw - 140px))}
+}
+@media(max-width:750px) and (display-mode:standalone){.app-header{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 6px))}}
+@media(max-width:350px){.head-stat strong{font-size:12px}.head-count small{font-size:8px}.app-nav button{width:30px}.map-head-stats{gap:4px}body[data-view=map] .map-filter-bar #compactFuel{max-width:118px}body[data-view=map] .brand-filter summary{max-width:112px}}
 </style></head><body data-view="map">
-<header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button></header>
+<header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><div class="map-head-stats" aria-label="Στατιστικά τιμών"><span class="head-count"><strong id="count">—</strong><small>Πρατήρια</small></span><span class="head-stat min-stat"><small>Min</small><strong id="min">—</strong></span><span class="head-stat avg-stat"><small>Μ.Ο.</small><strong id="avg">—</strong></span><span class="head-stat max-stat"><small>Max</small><strong id="max">—</strong></span></div><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button></header>
 <div id="syncStatus" class="sync-status" hidden data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
-<main><section class="summary-panel"><div class="fuel-selector"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div></div><div class="stats"><div class="stat"><span>Φθηνότερη</span><strong id="min">—</strong><small>€/L</small></div><div class="stat"><span>Μέση τιμή</span><strong id="avg">—</strong><small>€/L</small></div><div class="stat"><span>Με τιμή</span><strong id="count">—</strong></div></div></section>
-<details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><label><input id="brandFilterAll" type="checkbox" checked> Όλα τα πρατήρια</label><div class="brand-filter-options" id="brandFilterOptions"></div></div></details><div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
+<main><section class="summary-panel"><div class="fuel-selector"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div></div></section>
+<div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><label><input id="brandFilterAll" type="checkbox" checked> Όλα τα πρατήρια</label><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div><div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
 <section id="listView" class="station-panel" hidden><div class="list-tools"><div class="list-head"><h2 id="stationHeading">Πρατήρια</h2><span id="listCount">0</span></div><div class="toolbar"><input id="query" type="search" placeholder="Αναζήτηση πρατηρίου" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option></select></div><label class="price-filter"><input id="pricedOnly" type="checkbox"> Μόνο με διαθέσιμη τιμή</label><p id="listStatus" class="source" role="status"></p></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section></div></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
 const $=id=>document.getElementById(id),priceFmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:3,maximumFractionDigits:3}),money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}),norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
@@ -318,7 +374,7 @@ const brandIcons=[
  {match:/^km\s*oil/i,label:'KMOIL',short:'KM',color:'#365d82',accent:'#86b8de'},
  {match:/^(ka\s*oil|κα\s*oil)/i,label:'KA Oil',short:'KA',color:'#365d82',accent:'#86b8de'}
 ];
-const independentBrand={label:'Ανεξάρτητο πρατήριο',short:'ΑΠ',color:'#526d86',accent:'#8ba6bf'};
+const independentBrand={label:'Ανεξάρτητο πρατήριο',short:'ΑΠ',color:'#b10e15',accent:'#b10e15'};
 function stationBrand(s){
  const brand=norm(s.brand||''),name=norm(s.name||'');
  return brandIcons.find(v=>v.match.test(brand))||brandIcons.find(v=>v.match.test(name))||independentBrand
@@ -358,7 +414,9 @@ function localBrandBadge(b){
  const part=(tag,attrs,content)=>{const n=document.createElementNS(ns,tag);for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);if(content)n.textContent=content;svg.append(n);return n};
  part('rect',{x:1,y:1,width:62,height:46,rx:9,fill:'#fff'});
  part('rect',{x:7,y:6,width:50,height:5,rx:2.5,fill:b.accent});
- if(b.short){
+ if(b===independentBrand){
+  part('rect',{x:2,y:2,width:60,height:44,rx:5,fill:'#fff'});part('text',{x:32,y:34,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':'900','font-size':32,fill:b.color},'ΑΠ');
+ }else if(b.short){
   part('text',{x:32,y:31,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':'800','font-size':b.short.length>5?13:b.short.length>4?15:19,fill:b.color},b.short)
  }else{
   part('path',{d:'M23 37V16h16v21M20 37h22M26 19h10v8H26zM39 28h3a3 3 0 0 1 3 3v2a3 3 0 0 0 6 0v-9l-5-5',fill:'none',stroke:b.color,'stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'});
@@ -679,8 +737,8 @@ function clusterPoints(points,radius){
  }
  return groups
 }
-const CLUSTER_OPEN_ZOOM=14;
-function clusterRadius(zoom){return zoom<=10?64:zoom===11?46:zoom===12?32:20}
+const CLUSTER_OPEN_ZOOM=12;
+function clusterRadius(zoom){return zoom<=9?48:zoom===10?34:22}
 function renderMapClusters(){
  if(!fuelMap||!mapLayer)return;
  mapLayer.clearLayers();
@@ -690,7 +748,7 @@ function renderMapClusters(){
  for(const group of clusterPoints(points,clusterRadius(zoom))){
   if(group.length===1){group[0].marker.addTo(mapLayer);continue}
   const members=group.map(p=>p.marker),bounds=L.latLngBounds(members.map(m=>m.getLatLng())),node=el('span','fuel-cluster-count',String(group.length));
-  const pin=L.marker(bounds.getCenter(),{icon:L.divIcon({className:'fuel-cluster',html:node,iconSize:[42,42],iconAnchor:[21,21]}),title:group.length+' πρατήρια · πάτησε για μεγέθυνση',alt:group.length+' πρατήρια',keyboard:true,zIndexOffset:1000});
+  const pin=L.marker(bounds.getCenter(),{icon:L.divIcon({className:'fuel-cluster',html:node,iconSize:[30,30],iconAnchor:[15,15]}),title:group.length+' πρατήρια · πάτησε για μεγέθυνση',alt:group.length+' πρατήρια',keyboard:true,zIndexOffset:1000});
   pin.on('click',()=>{const target=Math.min(CLUSTER_OPEN_ZOOM,zoom+2,Math.max(zoom+1,fuelMap.getBoundsZoom(bounds,false,L.point(72,72))));fuelMap.setView(bounds.getCenter(),target,{animate:false})});
   pin.addTo(mapLayer)
  }
@@ -706,9 +764,9 @@ function renderFuelMap(rows,all){
  for(const s of mapped){
   const has=s.hasPrice,old=!has&&s.knownPrice,muted=!has||s.isHistorical;
   const inner=el('div','pin-inner'+(!has?' no-price':'')),brand=stationLogo(s,'pin-logo');
-  const label=has?priceFmt.format(s.amount):'—';
+  const label=has?s.amount.toFixed(3):'—';
   const price=el('div','pin-price pin-'+(muted?(has?'historical':'unknown'):priceBand(s.amount,low,high)),label);inner.append(brand,price);
-  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[has?96:52,34],iconAnchor:[has?48:26,34],popupAnchor:[0,-34]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
+  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[38,51],iconAnchor:[19,51],popupAnchor:[0,-51]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
   const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});marker.on('popupopen',()=>catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()}));mapMarkers.set(String(s.id),marker);
  }
  renderMapClusters();
@@ -727,8 +785,8 @@ function stationAction(tag,cls,label,kind){
 function render(){
  $('regionLabel').textContent=!fuelDaddyOnly&&(data?.source==='4real.gr'||data?.manualOfficial||inventory.length)?'Αχαΐα':'Πάτρα';
  $('sampleWarning').hidden=data?.mode!=='snapshot';$('stationHeading').textContent='Πρατήρια '+$('regionLabel').textContent;
- const inventoryRows=buildInventory();updateBrandOptions(inventoryRows);const rows=inventoryRows.filter(matchesBrand),priced=rows.filter(s=>s.hasPrice),fresh=priced.filter(s=>!s.isHistorical),all=fresh.length?fresh:priced,sorted=all.slice().sort((a,b)=>a.amount-b.amount),min=sorted[0]?.amount,avg=all.length?all.reduce((a,b)=>a+b.amount,0)/all.length:null;
- $('min').textContent=min==null?'—':priceFmt.format(min);$('avg').textContent=avg==null?'—':priceFmt.format(avg);$('count').textContent=priced.length;
+ const inventoryRows=buildInventory();updateBrandOptions(inventoryRows);const rows=inventoryRows.filter(matchesBrand),priced=rows.filter(s=>s.hasPrice),fresh=priced.filter(s=>!s.isHistorical),all=fresh.length?fresh:priced,sorted=all.slice().sort((a,b)=>a.amount-b.amount),min=sorted[0]?.amount,avg=all.length?all.reduce((a,b)=>a+b.amount,0)/all.length:null,max=sorted[sorted.length-1]?.amount;
+ $('min').textContent=min==null?'—':min.toFixed(3);$('avg').textContent=avg==null?'—':avg.toFixed(3);$('max').textContent=max==null?'—':max.toFixed(3);$('count').textContent=priced.length;
  const q=norm($('query').value.trim()),sort=$('sort').value;
  const filtered=rows.filter(s=>(!$('pricedOnly').checked||s.hasPrice)&&norm(s.name+' '+s.street+' '+(s.city||'')+' '+(s.operator||'')).includes(q));
  filtered.sort((a,b)=>Number(b.hasPrice)-Number(a.hasPrice)||(a.hasPrice&&b.hasPrice?(sort==='recent'?((Date.parse(b.updatedAt||b.observedAt)||0)-(Date.parse(a.updatedAt||a.observedAt)||0)||a.amount-b.amount):sort==='expensive'?b.amount-a.amount:a.amount-b.amount):a.name.localeCompare(b.name,'el')));
