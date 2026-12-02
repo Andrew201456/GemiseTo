@@ -3,7 +3,7 @@
   "source": "4real.gr",
   "sourceUrl": "https://www.4real.gr/FuelPrices/public/times/achaia/brand",
   "city": "Αχαΐα",
-  "capturedAt": "2026-12-02T09:48:01.607272+00:00",
+  "capturedAt": "2026-12-02T09:49:27.124968+00:00",
   "declarationDatesVerified": false,
   "partial": true,
   "priceHash": "c0bb3e5e76b1f8843e6a3ac9a6846cd92db4a07bce4aa060d31ac9e3122baaa2",
@@ -18,9 +18,65 @@
         "diesel": {
           "amount": 2.129,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-01938fd6145854defdef",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ανδρέα Παπανδρέου 75, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-021513fd0432ee5d3b9e",
+      "name": "EKO",
+      "street": "Λεωφόρος Ελευθερίου Βενιζέλου 93 & Παναχαϊκού, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-036fbe8f9b3bb6c113a7",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Πατρών-Κλάους 24, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-04ec69e6e75215602b77",
+      "name": "JETOIL",
+      "street": "Λεωφόρος Γούναρη 201, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-064891b9789995bbc9ae",
+      "name": "SILKOIL",
+      "street": "Κάπελη",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-0720d06022b04dbe383c",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Νοταρά 126 & Αρέθα, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-09451291688ce91184b1",
+      "name": "SHELL",
+      "street": "202ο χλμ Ε.Ο. Αθηνών-Πατρών (προς Αθήνα), Άγιος Βασίλειος",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-0e0b1d57bc02fa305414",
+      "name": "AVIN",
+      "street": "Τέμενη",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-0f57211bd60b7b73615d",
@@ -31,12 +87,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.857,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -49,12 +105,12 @@
         "95": {
           "amount": 1.78,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.79,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -67,14 +123,21 @@
         "95": {
           "amount": 1.939,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.989,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-15921ff747bc2b476ca4",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Π.Ε.Ο. Κορίνθου-Πατρών 2, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-1733f1ea734143f5c09e",
@@ -85,12 +148,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.259977,
@@ -106,17 +169,17 @@
         "95": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.805,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.205,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -129,14 +192,21 @@
         "95": {
           "amount": 1.887,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.918,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-1d0098b7fd58ddf1f76d",
+      "name": "ΕΤΕΚΑ",
+      "street": "Διακοπτό",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-1edf38969ae29efd4692",
@@ -147,19 +217,26 @@
         "95": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.898,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.298,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-1ef9640078b1a6a99d86",
+      "name": "SHELL",
+      "street": "Ρίο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-205deed62ffa75207803",
@@ -170,17 +247,38 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2154685,
       "lon": 21.7407032,
       "locationSource": "https://petromap.eu/station/avin-dimos-patreon-569ad7"
+    },
+    {
+      "id": "4real-20800fb99c2a2ce006e7",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Λεωφόρος Γούναρη 226, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-20a48e963b35def3395a",
+      "name": "BP",
+      "street": "Δημοκρατίας 238, Ομβρυά",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-20a5cb32300d16e12b98",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ακτή Δυμαίων 110, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-20ee4a6e77ccd24830c6",
@@ -191,12 +289,12 @@
         "95": {
           "amount": 1.84,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.85,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -209,19 +307,61 @@
         "95": {
           "amount": 1.778,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.198,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-23b02422390df90aae23",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Κ. Θεοδώρου, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-2425f4643907b9e66dde",
+      "name": "JETOIL",
+      "street": "Έλληνος Στρατιώτου 19-25, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-24bd5538a4ef7cf78f0a",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Πανοράματος 3, Βραχναίικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-2515cf8b5f3767e1888e",
+      "name": "SILKOIL",
+      "street": "Χαλανδρίτσα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-25b445184b2dfa116812",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Λεωφόρος Γεωργίου Παπανδρέου 79, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-294ae82b6ec480c8d657",
+      "name": "AVIN",
+      "street": "Αγιοβλασίτικα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-2b94b934b3f5e7461e1f",
@@ -232,12 +372,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -250,17 +390,45 @@
         "95": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2306825,
       "lon": 21.7425311,
       "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-4f9acc"
+    },
+    {
+      "id": "4real-2c76912fb5a3c720e4cc",
+      "name": "AVIN",
+      "street": "Διοδώρου 148, Χάραδρος",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-2fa3f5ec6f285909b24c",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "152ο χλμ Ε.Ο. Αθηνών-Πατρών (προς Πάτρα), Ακράτα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-30c4db599324bd723eda",
+      "name": "SHELL",
+      "street": "Βραχναίικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-31c5064b5c2ee9cd2a98",
+      "name": "SHELL",
+      "street": "Θεριανό",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-31edaaaab0d2e47e46a2",
@@ -271,14 +439,21 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-32b51bc6dee14e797c52",
+      "name": "SHELL",
+      "street": "175ο χλμ Ε.Ο. Αθηνών-Πατρών (προς Πάτρα), Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-333bc0886883ad0cccbf",
@@ -289,12 +464,12 @@
         "95": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.858,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -307,14 +482,63 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.999,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-362c29198c156775f3d4",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Τεγέας 2, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-38aafad615a70f5ff3fd",
+      "name": "EKO",
+      "street": "Παλαιά Ε.Ο. Αθηνών-Πατρών, Παραλία Πλατάνου Ακράτα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-39a623d6f44573aefc0e",
+      "name": "SHELL",
+      "street": "Νοταρά 126, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-3c80634851855d206a0f",
+      "name": "SHELL",
+      "street": "Ροδοδάφνη",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-3e234cccc6e0cac01b01",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Καλάβρυτα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-3ef43d40ff374e189db9",
+      "name": "SHELL",
+      "street": "175ο χλμ Ε.Ο. Αθηνών-Πατρών (προς Αθήνα), Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-4001cd7bccf805c9edae",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ν.Ε.Ο. Πατρών-Κορίνθου 183, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-41832c283bd9b64de49d",
@@ -325,17 +549,55 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2817768,
       "lon": 21.7712472,
       "locationSource": "https://petromap.eu/station/eko-dimos-patreon-529ad1"
+    },
+    {
+      "id": "4real-41f1d67d21aae3fbf071",
+      "name": "SHELL",
+      "street": "Αραχοβίτικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-4252aa2ef11e615a8dbd",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Οδυσσέα Ελύτη 12, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-478fc39ff904738804b3",
+      "name": "EKO",
+      "street": "Πατρών-Κλάους 102, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2224584,
+      "lon": 21.7498934,
+      "locationSource": "https://petromap.eu/station/eko-dimos-patreon-943cc8"
+    },
+    {
+      "id": "4real-4c202e8544bbf6987051",
+      "name": "EKO",
+      "street": "Ε.Ο. Πατρών-Αθηνών 176, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-4ce19477fc9aed458b6d",
+      "name": "EKO",
+      "street": "Κανελλοπούλου 43, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-508983c833f40872672c",
@@ -346,19 +608,47 @@
         "95": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.929,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.298,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-51dde73c533bd839a262",
+      "name": "ΕΤΕΚΑ",
+      "street": "Ηλείας 128, Κάτω Οβριά",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-546946f04bf10730ade8",
+      "name": "SILKOIL",
+      "street": "Πετρωτό",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-55960e2783da9bfc34e9",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "152ο χλμ Ε.Ο. Αθηνών-Πατρών (προς Αθήνα), Ακράτα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-561fab811ca44ba1f318",
+      "name": "REVOIL",
+      "street": "Γ. Κοντοπούλου 46, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-56268e8dbe76bbe0f192",
@@ -369,14 +659,38 @@
         "95": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-5651d77884c6e1e5f552",
+      "name": "REVOIL",
+      "street": "Σώμερσετ 1, Ρίο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-56d68f6ed2692a653a96",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Γλαύκου 68, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-585acebdbbca9a24a68a",
+      "name": "SHELL",
+      "street": "Λεωφόρος Όθωνος-Αμαλίας 79, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2465272,
+      "lon": 21.7310922,
+      "locationSource": "https://petromap.eu/el/station/shell-dimos-patreon-186042"
     },
     {
       "id": "4real-5cd85d8b27d21b6fbbfe",
@@ -387,12 +701,19 @@
         "diesel": {
           "amount": 1.878,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2159781,
       "lon": 21.7353297,
       "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-e3e60f"
+    },
+    {
+      "id": "4real-60678082aa2cb9c330a9",
+      "name": "BP",
+      "street": "Παλαιά Ε.Ο. Αθηνών-Πατρών, Άγιος Βασίλειος",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-614e10b231d6593024b8",
@@ -403,12 +724,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -421,14 +742,21 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-62ef9cdd8af67f620f7f",
+      "name": "SHELL",
+      "street": "Κορίνθου 114, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-66851fd7334aed74fe55",
@@ -439,7 +767,7 @@
         "diesel": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -452,14 +780,28 @@
         "95": {
           "amount": 1.869,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-68bfb8094e06e0d76ca0",
+      "name": "SHELL",
+      "street": "Νικολάου Πλαστήρα 56, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-6bcec288c983b8e155f8",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Βορείου Ηπείρου 92, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-6dc9247c40b573db5436",
@@ -470,19 +812,40 @@
         "95": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.188,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-6e6c2793b2d53696470d",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Παλαιά Ε.Ο. Αθηνών-Πατρών, Δρέπανο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-70a027db52f62c2870b0",
+      "name": "BP",
+      "street": "Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-7260bbe78e4a81035077",
+      "name": "BP",
+      "street": "Ακτή Δυμαίων 100, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-75aa11f6a73c1ab3d88a",
@@ -493,14 +856,42 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-7e0022f6aea9ab104170",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Πλατανόβρυση",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-7e814361d3fdaf05d020",
+      "name": "REVOIL",
+      "street": "Αστέρι",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-801330d24191823e5f80",
+      "name": "REVOIL",
+      "street": "9ο χλμ παλαιάς Ε.Ο. Πατρών-Πύργου, Ρογίτικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-81403b378ec8ac439789",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Παλαιά Ε.Ο. Αθηνών-Πατρών, Ελίκη Διακοπτό",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-818b9bc3601cf7d2402a",
@@ -511,17 +902,83 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2763012,
       "lon": 21.7629538,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-519891"
+    },
+    {
+      "id": "4real-81f4326649c3e69ab6f5",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Σταυροδρόμι",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-82a9c1331d5f5e5c6546",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Διακοπτό",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-83c1e7e6c909bff01a2f",
+      "name": "EKO",
+      "street": "Ρήγα Φεραίου 64, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-83c2748410af053cb091",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Πανεπιστημίου 442, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-847129d71e728f055ede",
+      "name": "SHELL",
+      "street": "Αγίου Ιωάννου Πράτσικα 1, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-84766052018988aecfd7",
+      "name": "AVIN",
+      "street": "Παραλία Ακράτας (Κράθι)",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-8708ea8eec3f134debac",
+      "name": "AVIN",
+      "street": "Ρίο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-8969b1d125eed85aced6",
+      "name": "REVOIL",
+      "street": "Γομοστό",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-8a65b046f79ab27cdae6",
+      "name": "BP",
+      "street": "Κορίνθου 129, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.25173,
+      "lon": 21.7430731,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-31f5e4"
     },
     {
       "id": "4real-8a73e6bbb32084e958b7",
@@ -532,17 +989,17 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.319,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -555,14 +1012,28 @@
         "95": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.959,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-90c117cdc1fc9bbfb2b8",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Λουσικά",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-919e2f3e66597ba52a5f",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Φωνησκαριά",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-936fc969c84033233388",
@@ -573,14 +1044,21 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-9394245958396c35afc8",
+      "name": "EKO",
+      "street": "Γλαύκου 50, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-95e87554648bb8cfddc4",
@@ -591,12 +1069,12 @@
         "95": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2327739,
@@ -612,14 +1090,28 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.889,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-961836dee21f0a1cb074",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Ακρωτηρίου 22, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-970fda672cc0f00ea280",
+      "name": "EKO",
+      "street": "Κάτω Αχαΐα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-97cd2f87f420b3c91a97",
@@ -630,17 +1122,45 @@
         "95": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2130784,
       "lon": 21.7172116,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-196044"
+    },
+    {
+      "id": "4real-99fadc796329b3242c5f",
+      "name": "CYCLON",
+      "street": "10ο χλμ Πάτρας-Τρίπολης, Καλλιθέα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-9b8399b052a29797156e",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Ακρωτηρίου 166, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-9e525e89e440c65eaae1",
+      "name": "BP",
+      "street": "Ρήγα Φεραίου 128, Αίγιο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-9e8cceab3b9d538a4827",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Ροδοδάφνη",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-a06052c6c0fa0e426143",
@@ -651,17 +1171,62 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.919,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2360999,
       "lon": 21.7463339,
       "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-521a88"
+    },
+    {
+      "id": "4real-a1db0d02d212eef194fc",
+      "name": "REVOIL",
+      "street": "Άνθειας 69, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-a386bce6aa532d04d658",
+      "name": "SILKOIL",
+      "street": "Καλαμάκι",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-a3cfe502b06857924c2b",
+      "name": "BP",
+      "street": "Τριπόταμα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-a55c3049673df1e61633",
+      "name": "AVIN",
+      "street": "Γλαύκου 88, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2091492,
+      "lon": 21.7422473,
+      "locationSource": "https://petromap.eu/station/avin-dimos-patreon-5c1cd6"
+    },
+    {
+      "id": "4real-a7126ad947acc3d9511a",
+      "name": "BP",
+      "street": "Αμερικής 71, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-a76bf18da9a04e10b39f",
+      "name": "ΕΤΕΚΑ",
+      "street": "Γιουλαίικα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-a7a990601b692abcd7ff",
@@ -672,12 +1237,12 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.969,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -690,14 +1255,63 @@
         "95": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-a9a87fc2fe7164084261",
+      "name": "SHELL",
+      "street": "Παλαιά Ε.Ο. Αθηνών-Πατρών (προς Πάτρα), Ακταίο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-a9e6ed4c3e18c6ab98d2",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Αθηνών 95, Ρίο",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-aa2bb1027a896cc59dac",
+      "name": "REVOIL",
+      "street": "Ακρωτηρίου 317, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-aa764122bfbbabd1f032",
+      "name": "REVOIL",
+      "street": "26ο χλμ Ε.Ο. Πατρών-Πύργου, Γομοστό",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-ad14fb01076ebe382514",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Απιδεώνα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-af6807c0d7b7eee48a5b",
+      "name": "ΕΤΕΚΑ",
+      "street": "Μάνεσι",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-b17ca5d42458afad31ff",
+      "name": "REVOIL",
+      "street": "Πηγάδια",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-b2d16f26cfbd8f070fc9",
@@ -708,22 +1322,71 @@
         "95": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2096404,
       "lon": 21.7398786,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-176041"
+    },
+    {
+      "id": "4real-b3076ae8bbcdf5ef673d",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "ΒΙ.ΠΕ., Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-b5e89e9db542caef5d49",
+      "name": "EKO",
+      "street": "Κορίνθου 390, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-b8af851768c6567abe79",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Χαϊκάλι",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-b9a61919ff0be62fe921",
+      "name": "JETOIL",
+      "street": "Ακρωτηρίου 217, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-b9fd2ab5a7e904b6f4c0",
+      "name": "EKO",
+      "street": "Βραχναίικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-baa1703503b13883b403",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ακτή Δυμαίων 37, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-bbef96b69a290d804db9",
+      "name": "SILKOIL",
+      "street": "Ανδρέα Παπανδρέου, Παραλία Πατρών",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-bf864c67ad7135ba6e8e",
@@ -734,22 +1397,57 @@
         "95": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2601176,
       "lon": 21.7493929,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-4b9ac6"
+    },
+    {
+      "id": "4real-c2d312ac12436f99ed4c",
+      "name": "BP",
+      "street": "Σκοτάνη",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-c32e70a0aa18ed79521f",
+      "name": "AVIN",
+      "street": "Πατρών-Πύργου 84, Κάτω Αχαΐα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-c3e7d3e05d24ec749dda",
+      "name": "SILKOIL",
+      "street": "Ηλείας 63, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-c3ecc02497603713096f",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Λάππα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-c462ebe6fbdd9b7fd946",
+      "name": "AVIN",
+      "street": "ΒΙ.ΠΕ. Πάτρας, Άγιος Στέφανος",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-c5f68beeb555df9f7968",
@@ -760,17 +1458,52 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2611909,
       "lon": 21.7434266,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-1e05d1"
+    },
+    {
+      "id": "4real-c91acb1584742eabd401",
+      "name": "REVOIL",
+      "street": "Ροδοδάφνη",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-cd044da95e404e8f5947",
+      "name": "REVOIL",
+      "street": "Ευβοίας 126, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-cf3e5fe77d091e0b4184",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Ακρωτηρίου 55, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-d21bc21eb2d0d2e0e69a",
+      "name": "ΕΤΕΚΑ",
+      "street": "Αμερικής 44, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-d23709a9ddfd8325f365",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Αγίου Ανδρέου 197, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-d3af6605a2423addfef4",
@@ -781,14 +1514,21 @@
         "95": {
           "amount": 1.86,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.93,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-d3ec31d21b719504d94c",
+      "name": "BP",
+      "street": "Δαφνούλα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-d3f46a6fe96a73e732a7",
@@ -799,22 +1539,60 @@
         "95": {
           "amount": 1.838,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.277151,
       "lon": 21.7532852,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-4d9ac9"
+    },
+    {
+      "id": "4real-d41108db3d705a8b1119",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Μόρνου 8, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-d57bdf4d991c15e411c9",
+      "name": "EKO",
+      "street": "Ευβοίας 250, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-d5bb0c609f20c1627d25",
+      "name": "REVOIL",
+      "street": "Βορείου Ηπείρου 27, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2348878,
+      "lon": 21.7356406,
+      "locationSource": "https://petromap.eu/station/revoil-dimos-patreon-57d348"
+    },
+    {
+      "id": "4real-daccf1fa0cffbe670367",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Ε.Ο. Πατρών-Αθηνών 40, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-ddd5da569968148d4de8",
+      "name": "BP",
+      "street": "ΒΙ.ΠΕ. Πατρών, Μαγούλα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-de3c41fe28ca445a0ee3",
@@ -825,12 +1603,12 @@
         "95": {
           "amount": 1.77,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.78,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2616261,
@@ -846,14 +1624,31 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-de975f4a7b6fccd70359",
+      "name": "AVIN",
+      "street": "Ακτή Δυμαίων 121, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2132561,
+      "lon": 21.717748,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-2e8512"
+    },
+    {
+      "id": "4real-df0b7dff59fbcce6ba18",
+      "name": "ΕΤΕΚΑ",
+      "street": "Γλαύκου 58, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-dfbcb7f843a3970de5c7",
@@ -864,17 +1659,41 @@
         "95": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.828,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2131534,
       "lon": 21.7396114,
       "locationSource": "https://petromap.eu/station/shell-dimos-patreon-126039"
+    },
+    {
+      "id": "4real-e239060238cbd97b0466",
+      "name": "AVIN",
+      "street": "Ακτή Δυμαίων & Ανθείας, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2246013,
+      "lon": 21.7225283,
+      "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-105df7"
+    },
+    {
+      "id": "4real-e40b12c147f3c39b8860",
+      "name": "AVIN",
+      "street": "Σκιαδάς (θέση Μπαράκες)",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-e431f7a94d5eb045b3ba",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Γλαύκου 100, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-e49581600375b76fd6ea",
@@ -885,14 +1704,45 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.937,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-e4e361c43e9ac33806bf",
+      "name": "REVOIL",
+      "street": "Γλαύκου 68, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {},
+      "lat": 38.2105332,
+      "lon": 21.7358523,
+      "locationSource": "https://petromap.eu/station/revoil-dimos-patreon-082473"
+    },
+    {
+      "id": "4real-e682dc9d262410c7ae00",
+      "name": "REVOIL",
+      "street": "18ο χλμ Πάτρας-Τρίπολης, Βασιλικό",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-e79ec0745cd9feb64bf0",
+      "name": "REVOIL",
+      "street": "Λάππα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-e82b6a6e92c7fccd8e86",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ρίολος",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-eb50eed1cb738ab3b0db",
@@ -903,17 +1753,17 @@
         "95": {
           "amount": 1.779,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "lpg": {
           "amount": 1.159,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
     },
@@ -926,14 +1776,21 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       }
+    },
+    {
+      "id": "4real-eccf42ac3cde6504cb8c",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Παλαιά Ε.Ο. Πατρών-Πύργου, Σαγαίικα",
+      "city": "Αχαΐα",
+      "prices": {}
     },
     {
       "id": "4real-ee8061d23bb4ff348ba8",
@@ -944,17 +1801,73 @@
         "95": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         },
         "diesel": {
           "amount": 1.824,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:48:01.607272+00:00"
+          "observedAt": "2026-12-02T09:49:27.124968+00:00"
         }
       },
       "lat": 38.2224536,
       "lon": 21.7301318,
       "locationSource": "https://petromap.eu/el/station/avin-dimos-patreon-591cd1"
+    },
+    {
+      "id": "4real-f099515aa4f44448d83d",
+      "name": "SILKOIL",
+      "street": "Ζημιμαίικα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-f19b23fabef12bd43559",
+      "name": "SHELL",
+      "street": "Έλληνος Στρατιώτου 85, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-f27c57e0694741f68999",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ε.Ο. Πατρών-Αθηνών 84 & Ραγκαβή 1, Πάτρα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-f60fb7129455f2d8e0db",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Κυδωνιές",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-f65ff003ef5c5bc7040a",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "15ο χλμ Πούντας-Καλαβρύτων, Καλυβίτης",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-f798cb9c7fc51d0124d3",
+      "name": "ΕΛΙΝΟΙΛ",
+      "street": "Πατρών-Πύργου 50, Κάτω Αχαΐα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-fa2ddddfd7f3fd8aded3",
+      "name": "SHELL",
+      "street": "24ο χλμ Ε.Ο. Πατρών-Πύργου, Κάτω Αχαΐα",
+      "city": "Αχαΐα",
+      "prices": {}
+    },
+    {
+      "id": "4real-fee48ef32b32890e190b",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Παλαιά Ε.Ο. Κορίνθου-Πατρών, Ακράτα",
+      "city": "Αχαΐα",
+      "prices": {}
     }
   ]
 }
