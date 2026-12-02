@@ -134,7 +134,7 @@ function fuelDaddyProbeResult(content){
  return {ok:usable.length>0,status:usable.length?"station-data":"no-validated-stations",returned:rows.length,validated:usable.length,clustered:content.IsCluster===true,hasTimestamp:usable.some(p=>Boolean(p.TimeUpdatedString)),hasAddress:usable.some(p=>Boolean(p.Address||p.Street||p.CompanyAddress||p.FullAddress)),fields:usable.length?Object.keys(usable[0]).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol)$/.test(k)):[]};
 }
 async function fuelDaddyProbe(request,ctx){
- const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v1"),cache=caches.default;
+ const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v2"),cache=caches.default;
  try{const hit=await cache.match(key);if(hit)return json({...await hit.json(),cached:true})}catch{}
  if(fuelDaddyProbePending)return json(await fuelDaddyProbePending);
  fuelDaddyProbePending=(async()=>{
@@ -143,7 +143,27 @@ async function fuelDaddyProbe(request,ctx){
   const body={SelectedAreaName:"",userPositionLat:lat,userPositionLng:lon,geocodeareaname:"",geocodenortheastLat:0,geocodenortheastLng:0,geocodesouthwestLat:0,geocodesouthwestLng:0,FuelType:"unleaded95",SortingType:"price",Companies:["Όλα"],CompanyFilter:"",TextFilter:"",CardPayment:false,OpenNow:false,SelfRefueling:false,IsFirstLoad:true,nelat:38.30,nelng:21.80,swlat:38.19,swlng:21.67,clat:lat,clng:lon,currentmapZoom:13,SkipResults:0,IsBreadCrumbNavigation:"True",SelectedCountry:"GR",SelectedAreaNameEn:"",SelectedMunicipalNameEn:"",SelectedMunicipalPartEn:"",QuerySelectedArea:"False",QueryType:"0",BreadCrumbNavigationUrl:"patra-patreon-achaias-greece",CenterPositionLat:lat,CenterPositionLng:lon,IsNearbyRedirectRadius:"0",NearbyRedirectRadius:0,IsCalculateDistance:false,BreadcrumItem:{url:"patra-patreon-achaias-greece",areaToSearch:"MunicipalPartBreadCrumb"},WatchPositionlat:0,WatchPositionlng:0,AutoGasFilter:"",AutoGas:"",CompressedGasFilter:"",CompressedGas:"",LiquefiedNaturalGasFilter:"",LiquefiedNaturalGas:"",IsFuelBrand:false,FuelTypeName:"unleaded95"};
   try{
    const r=await fetch("https://www.fueldaddy.gr/map/mapdata",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),redirect:"manual",signal:AbortSignal.timeout(6000)});
-   if(!r.ok)result={ok:false,status:[401,403,429].includes(r.status)?"provider-restricted":"http-error",httpStatus:r.status};
+   if(r.status>=300&&r.status<400){
+    // Diagnostic only: do not follow redirects or pass cookies, credentials,
+    // query strings, tokens, or request bodies to another location.
+    let redirectOrigin=null,redirectPath=null,redirectKind="missing-location";
+    const location=r.headers.get("location");
+    if(location){try{
+      const target=new URL(location,"https://www.fueldaddy.gr/map/mapdata");
+      redirectOrigin=target.origin;
+      // Report only a recognized route class; avoid disclosing path tokens.
+      const path=target.pathname;
+      const isProvider=target.protocol==="https:"&&["fueldaddy.gr","www.fueldaddy.gr"].includes(target.hostname)&&!target.port;
+      if(/login|logon|sign.?in|account|auth/i.test(path)){redirectKind="authentication";redirectPath="/login-or-account";}
+      else if(/limit|blocked|captcha|challenge|denied/i.test(path)){redirectKind="access-restriction";redirectPath="/restricted";}
+      else if(isProvider&&/^\/(?:el\/|en\/)?map\/mapdata\/?$/i.test(path)){redirectKind="canonical-endpoint";redirectPath=path;}
+      else if(isProvider&&(path==="/"||path==="/el"||path==="/el/")){redirectKind="home-page";redirectPath=path;}
+      else if(isProvider){redirectKind="other-provider-page";}
+      else{redirectKind="external-origin";}
+    }catch{redirectKind="invalid-location";}}
+    result={ok:false,status:"redirect",httpStatus:r.status,redirectOrigin,redirectPath,redirectKind};
+   }
+   else if(!r.ok)result={ok:false,status:[401,403,429].includes(r.status)?"provider-restricted":"http-error",httpStatus:r.status};
    else if(!(r.headers.get("content-type")||"").includes("json"))result={ok:false,status:"not-json",httpStatus:r.status};
    else if(Number(r.headers.get("content-length"))>1500000)result={ok:false,status:"unexpected-size"};
    else{const raw=await r.text();result=raw.length<=1500000?fuelDaddyProbeResult(JSON.parse(raw)):{ok:false,status:"unexpected-size"}}
