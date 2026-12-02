@@ -13,7 +13,7 @@ function validFourreal(d){
 }
 async function fourrealSnapshot(request,env,ctx){
  const origin=new URL(request.url).origin;
- const key=new Request(origin+"/api/_fourreal_cache_v1");
+ const key=new Request(origin+"/api/_fourreal_cache_v2");
  const cache=caches.default;
  try{const hit=await cache.match(key);if(hit){const d=await hit.json();if(validFourreal(d))return d}}catch{}
  let best=null;
@@ -54,6 +54,11 @@ async function fuelCatalog(request,env,ctx){
 }
 async function handle(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname==="/api/stations"){
+  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
+  const live=await fourrealSnapshot(request,env,ctx);
+  return json({stations:(live?.stations||[]).map(({prices,...s})=>s),capturedAt:live?.capturedAt||null},200,"public, max-age=300");
+ }
  if(url.pathname==="/api/fuels"){
   if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
   return fuelCatalog(request,env,ctx)
@@ -65,8 +70,8 @@ async function handle(request,env,ctx){
  if(fourrealFuels.includes(fuel)){
   const snapshot=await fourrealSnapshot(request,env,ctx);
   if(snapshot){
-   const stations=snapshot.stations.filter(st=>st.prices?.[fuel]).map(st=>({...st,prices:{[fuel]:st.prices[fuel]}}));
-   if(stations.length)return json({...snapshot,stations,stale:Date.now()-Date.parse(snapshot.capturedAt)>24*60*60*1000},200,"public, max-age=300");
+   const stations=snapshot.stations.map(st=>({...st,prices:st.prices?.[fuel]?{[fuel]:st.prices[fuel]}:{}}));
+   if(stations.some(st=>st.prices[fuel]))return json({...snapshot,stations,stale:Date.now()-Date.parse(snapshot.capturedAt)>24*60*60*1000},200,"public, max-age=300");
   }
  }
  // Prefer the last validated provider-authorized snapshot. Do not fetch an
