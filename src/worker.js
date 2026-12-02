@@ -5,8 +5,33 @@ function availableFuelTypes(snapshot){
  const rows=Array.isArray(snapshot?.stations)?snapshot.stations:[];
  return visibleFuelTypes.filter(fuel=>rows.some(s=>{const amount=s.prices?.[fuel]?.amount;return typeof amount==="number"&&Number.isFinite(amount)&&amount>0}));
 }
+const fourrealFuels=["95","diesel","lpg"];
+const fourrealURL="https://raw.githubusercontent.com/Andrew201456/kafsima/main/public/achaia-4real.json";
+function validFourreal(d){
+ const time=Date.parse(d?.capturedAt);
+ return d?.mode==="api"&&d.source==="4real.gr"&&d.city==="Αχαΐα"&&d.declarationDatesVerified===false&&Number.isFinite(time)&&time<=Date.now()+600000&&Array.isArray(d.stations)&&d.stations.length>=20&&d.stations.length<=350&&d.stations.every(st=>typeof st.id==="string"&&typeof st.name==="string"&&typeof st.street==="string"&&st.prices&&Object.entries(st.prices).every(([f,p])=>fourrealFuels.includes(f)&&typeof p.amount==="number"&&p.amount>=.1&&p.amount<=5&&p.updatedAt===null));
+}
+async function fourrealSnapshot(request,env,ctx){
+ const origin=new URL(request.url).origin;
+ const key=new Request(origin+"/api/_fourreal_cache_v1");
+ const cache=caches.default;
+ try{const hit=await cache.match(key);if(hit){const d=await hit.json();if(validFourreal(d))return d}}catch{}
+ let best=null;
+ try{
+  const res=await fetch(fourrealURL,{signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300},headers:{Accept:"application/json"}});
+  if(res.ok){const d=await res.json();if(validFourreal(d))best=d}
+ }catch{}
+ try{
+  const res=await env.ASSETS.fetch(new Request(origin+"/achaia-4real.json"));
+  if(res.ok){const d=await res.json();if(validFourreal(d)&&(!best||Date.parse(d.capturedAt)>Date.parse(best.capturedAt)))best=d}
+ }catch{}
+ if(best)ctx.waitUntil(cache.put(key,json(best,200,"public, max-age=300")).catch(()=>{}));
+ return best;
+}
 async function fuelCatalog(request,env,ctx){
  const origin=new URL(request.url).origin;
+ const live=await fourrealSnapshot(request,env,ctx);
+ const liveTypes=availableFuelTypes(live);
  for(const path of ["/patra-live.json","/patra.json"]){
   try{
    const response=await env.ASSETS.fetch(new Request(origin+path));
@@ -21,9 +46,10 @@ async function fuelCatalog(request,env,ctx){
      if(result.ok){const payload=await result.json();if(availableFuelTypes(payload).includes("98"))available.push("98")}
     }catch{}
    }
-   if(available.length)return json({fuels:visibleFuelTypes.filter(k=>available.includes(k))},200,"public, max-age=300");
+   if(available.length||liveTypes.length)return json({fuels:visibleFuelTypes.filter(k=>available.includes(k)||liveTypes.includes(k))},200,"public, max-age=300");
   }catch{}
  }
+ if(liveTypes.length)return json({fuels:liveTypes},200,"public, max-age=300");
  return json({error:"Δεν υπάρχουν διαθέσιμες κατηγορίες."},503);
 }
 async function handle(request,env,ctx){
@@ -36,6 +62,13 @@ async function handle(request,env,ctx){
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
  const fuel=url.searchParams.get("fuel")||"95";
  if(!["95","98","100","diesel","superdiesel","premiumdiesel","lpg"].includes(fuel))return json({error:"Άγνωστο καύσιμο"},400);
+ if(fourrealFuels.includes(fuel)){
+  const snapshot=await fourrealSnapshot(request,env,ctx);
+  if(snapshot){
+   const stations=snapshot.stations.filter(st=>st.prices?.[fuel]).map(st=>({...st,prices:{[fuel]:st.prices[fuel]}}));
+   if(stations.length)return json({...snapshot,stations,stale:Date.now()-Date.parse(snapshot.capturedAt)>24*60*60*1000},200,"public, max-age=300");
+  }
+ }
  // Prefer the last validated provider-authorized snapshot. Do not fetch an
  // undocumented FuelMap endpoint or use a different grade as a substitute.
  try{
@@ -45,7 +78,7 @@ async function handle(request,env,ctx){
    if(snapshot.mode==="api"&&Array.isArray(snapshot.stations)&&snapshot.source==="FuelMap (εγκεκριμένη ροή)"&&Number.isFinite(Date.parse(snapshot.capturedAt))){
     const age=Date.now()-Date.parse(snapshot.capturedAt);
     const stations=snapshot.stations.filter(st=>st.prices?.[fuel]).map(st=>({...st,prices:{[fuel]:st.prices[fuel]}}));
-    return json({...snapshot,stations,stale:age>24*60*60*1000},200,"public, max-age=300");
+    if(stations.length)return json({...snapshot,stations,stale:age>24*60*60*1000},200,"public, max-age=300");
    }
   }
  }catch{}
