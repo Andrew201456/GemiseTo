@@ -141,6 +141,16 @@ body{padding:0!important;height:100dvh;overflow:hidden}
 .fuel-cluster{background:transparent!important;border:0!important}.fuel-cluster-count{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#193854;color:#fff;border:2px solid #8cc6ff;box-shadow:0 2px 8px #0008,0 0 0 4px #3979b346;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
 .fuel-cluster-count:hover{background:#285981}
 @media(max-width:600px){.brand-filter{padding:4px 10px}.brand-filter-menu{left:10px;max-width:calc(100vw - 20px)}}
+/* Reserve space above the controls, including iPhone standalone safe area. */
+@media(max-width:750px){
+ .app-header{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 10px));padding-bottom:7px;flex-shrink:0}
+}
+@media(max-width:750px) and (display-mode:standalone){
+ .app-header{padding-top:max(34px,calc(env(safe-area-inset-top,0px) + 10px))}
+}
+@media(max-width:750px) and (orientation:landscape){
+ .app-header{padding-top:max(9px,calc(env(safe-area-inset-top,0px) + 6px))}
+}
 </style></head><body data-view="map">
 <header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option></select><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button></header>
 <div id="syncStatus" class="sync-status" data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
@@ -354,7 +364,7 @@ function stationLogo(s,cls){
 }
 function stationDirections(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hasLocation(s)?s.lat+','+s.lon:s.name+' '+s.street+' '+(s.city||'Πάτρα')+' Ελλάδα')}
 function mapFit(){if(!fuelMap||!mapRows.length)return;if(activeView!=='map'){pendingMapFit=true;return;}fuelMap.fitBounds(L.latLngBounds(mapRows.map(s=>[s.lat,s.lon])),{padding:[45,45],maxZoom:15})}
-function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(17,fuelMap.getZoom()),{animate:false});renderMapClusters();marker.openPopup();}
+function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(CLUSTER_OPEN_ZOOM,fuelMap.getZoom()),{animate:false});renderMapClusters();marker.openPopup();}
 function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
 
 const LOCATION_ALIASES={
@@ -637,17 +647,19 @@ function clusterPoints(points,radius){
  }
  return groups
 }
+const CLUSTER_OPEN_ZOOM=15;
+function clusterRadius(zoom){return zoom<=11?76:zoom===12?60:zoom===13?42:28}
 function renderMapClusters(){
  if(!fuelMap||!mapLayer)return;
  mapLayer.clearLayers();
  const zoom=fuelMap.getZoom(),markers=[...mapMarkers.values()];
- if(zoom>=17){for(const marker of markers)marker.addTo(mapLayer);return}
+ if(zoom>=CLUSTER_OPEN_ZOOM){for(const marker of markers)marker.addTo(mapLayer);return}
  const points=markers.map(marker=>{const p=fuelMap.project(marker.getLatLng(),zoom);return {x:p.x,y:p.y,marker}});
- for(const group of clusterPoints(points,76)){
+ for(const group of clusterPoints(points,clusterRadius(zoom))){
   if(group.length===1){group[0].marker.addTo(mapLayer);continue}
   const members=group.map(p=>p.marker),bounds=L.latLngBounds(members.map(m=>m.getLatLng())),node=el('span','fuel-cluster-count',String(group.length));
   const pin=L.marker(bounds.getCenter(),{icon:L.divIcon({className:'fuel-cluster',html:node,iconSize:[42,42],iconAnchor:[21,21]}),title:group.length+' πρατήρια · πάτησε για μεγέθυνση',alt:group.length+' πρατήρια',keyboard:true,zIndexOffset:1000});
-  pin.on('click',()=>{const target=Math.min(17,Math.max(zoom+1,fuelMap.getBoundsZoom(bounds,false,L.point(72,72))));fuelMap.setView(bounds.getCenter(),target,{animate:false})});
+  pin.on('click',()=>{const target=Math.min(CLUSTER_OPEN_ZOOM,zoom+2,Math.max(zoom+1,fuelMap.getBoundsZoom(bounds,false,L.point(72,72))));fuelMap.setView(bounds.getCenter(),target,{animate:false})});
   pin.addTo(mapLayer)
  }
 }
