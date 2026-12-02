@@ -134,18 +134,20 @@ def make_snapshot(rows, captured, base):
             and 38.08 <= old["lat"] <= 38.40 and 21.55 <= old["lon"] <= 21.94):
             lookup[(brand_key(old["name"]), address_key(old["street"]))].append(old)
     stations, seen = [], set()
+    known = {}
     for row in rows:
         prices = {f: {"amount": row["prices"][f]["amount"], "updatedAt": None, "observedAt": captured}
                   for f in LIVE_FUELS if f in row["prices"]}
-        if not prices:
-            continue
         name, street = row["name"], row["street"]
         if not name or not street or name == "Άγνωστο σήμα":
             raise ValueError("Unidentified priced station")
         key = normalized(name) + "|" + normalized(street)
         if key in seen:
-            raise ValueError("Duplicate priced station")
+            if known[key] != prices:
+                raise ValueError("Duplicate station with conflicting prices")
+            continue
         seen.add(key)
+        known[key] = prices
         st = {"id": "4real-" + hashlib.sha256(key.encode()).hexdigest()[:20],
               "name": name, "street": street, "city": "Αχαΐα", "prices": prices}
         # Only attach existing coordinates when the 4real address explicitly says Patras
@@ -159,10 +161,10 @@ def make_snapshot(rows, captured, base):
                     st["locationSource"] = old["locationSource"]
         stations.append(st)
     counts = collections.Counter(f for st in stations for f in st["prices"])
-    if len(stations) < 20 or any(counts[f] < 3 for f in LIVE_FUELS):
+    if sum(bool(st["prices"]) for st in stations) < 20 or any(counts[f] < 3 for f in LIVE_FUELS):
         raise ValueError("Unexpectedly sparse observation; preserving previous snapshot")
     stations.sort(key=lambda st: st["id"])
-    canonical = [{"id": st["id"], "prices": {f:p["amount"] for f,p in st["prices"].items()}} for st in stations]
+    canonical = [{"id": st["id"], "prices": {f:p["amount"] for f,p in st["prices"].items()}} for st in stations if st["prices"]]
     digest = hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()
     return {"mode": "api", "source": "4real.gr", "sourceUrl": URL, "city": "Αχαΐα",
             "capturedAt": captured, "declarationDatesVerified": False, "partial": True,
@@ -211,24 +213,6 @@ def main():
     check_robots()
     raw, last_modified = get(URL)
     rows = parse(raw)
-    # A single public station link from the table, to inspect its location metadata.
-    soup = BeautifulSoup(raw, "html.parser")
-    link = soup.find("a", href=re.compile(r"^/FuelPrices/public/show-fuel-prices\?.*selected=\d+"))
-    if link:
-        selected = urllib.parse.urljoin(URL, link["href"])
-        try:
-            check_robots(selected)
-            detail, _ = get(selected)
-            doc = BeautifulSoup(detail, "html.parser")
-            scripts = [tag.get("src") for tag in doc.find_all("script") if tag.get("src")]
-            print("Public station page script paths:", json.dumps(scripts, ensure_ascii=False)[:1800])
-            for tag in doc.find_all("script"):
-                code = tag.string or ""
-                # Only extract geographic coordinate pairs and their immediate context.
-                for match in list(re.finditer(r"(?<!\d)3[678]\.\d{3,}\s*[,;]\s*2[12]\.\d{3,}", code))[:3]:
-                    print("Coordinate context:", code[max(0,match.start()-45):match.end()+45].replace("\n"," "))
-        except (ValueError, PermissionError, OSError) as exc:
-            print("Public detail unavailable:", type(exc).__name__)
     if not 100 <= len(rows) <= 350:
         raise ValueError("Unexpected number of station rows: " + str(len(rows)))
     report = summarize(rows, last_modified)
@@ -237,7 +221,8 @@ def main():
     report["bodySha256"] = hashlib.sha256(raw).hexdigest()
     snapshot = make_snapshot(rows, report["fetchedAt"], json.loads((ROOT / "public/patra.json").read_text(encoding="utf-8")))
     report["priceHash"] = snapshot["priceHash"]
-    report["publishableStations"] = len(snapshot["stations"])
+    report["publishableStations"] = sum(bool(st["prices"]) for st in snapshot["stations"])
+    report["inventoryStations"] = len(snapshot["stations"])
     report["mappedStations"] = sum("lat" in st for st in snapshot["stations"])
     if options.publish:
         publish_snapshot(snapshot)
