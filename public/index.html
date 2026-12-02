@@ -315,6 +315,7 @@ function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!
 function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
 
 const LOCATION_ALIASES={
+ '4real-12dce964adb4fa7df022':'bp-akti',
  '4real-1739a439306eae792aaf':'avin-kyvelis',
  '4real-31edaaaab0d2e47e46a2':'avin-dimokratias24',
  '4real-333bc0886883ad0cccbf':'shell-kalav12',
@@ -387,7 +388,13 @@ function pumperlyAddress(v){
  return officialAddress(v).replace(/\s+(?:πατρα|πατρων)(?:\s+\d{3}\s*\d{2})?$/,'').replace(/(?:^|\s)λεωφ(?:\s|$)/g,' ').replace(/(?:^|\s)οδων?(?:\s|$)/g,' ').replace(/\s+/g,' ').trim()
 }
 function pumperlyAddressMatch(a,b){
- const x=pumperlyAddress(a.street),y=pumperlyAddress(b.street);
+ let x=pumperlyAddress(a.street),y=pumperlyAddress(b.street);
+ // Explicit verified local BP address alias, not a general fuzzy match.
+ const junction=pumperlyAddress('Ακτή Δυμαίων & Προέδρου Μακαρίου'),numbered=pumperlyAddress('Ακτή Δυμαίων 42');
+ if(brandKey(a)==='bp'&&brandKey(b)==='bp'&&[a.id,b.id].some(id=>id==='bp-akti'||id==='4real-12dce964adb4fa7df022')){
+  if(x===junction||x===numbered)x=numbered;
+  if(y===junction||y===numbered)y=numbered;
+ }
  // Never merge on just a brand, town, or proximity. A street number is required.
  if(!x||!y||!/\d/.test(x)||!/[a-z\u0370-\u03ff]/i.test(x)||brandKey(a)!==brandKey(b))return false;
  if(x===y)return true;
