@@ -128,8 +128,8 @@ function fuelDaddyAmount(value){
 }
 function fuelDaddyGrade(value){
  const k=fuelDaddyText(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9\u0370-\u03ff]/g,"");
- // FuelDaddy returned FuelType=2 for all 49 rows of the explicit unleaded100 request.
- const known={2:"100",unleaded95:"95",95:"95",unleaded98:"98",98:"98",unleaded100:"100",100:"100",diesel:"diesel",dieselextra:"premiumdiesel",premiumdiesel:"premiumdiesel",extradiesel:"premiumdiesel",dieselpremium:"premiumdiesel",autogaslpg:"lpg",autogas:"lpg",lpg:"lpg",dieselκίνησης:"diesel",πετρελαιοκινησης:"diesel",υγραεριοκινησης:"lpg",υγραεριο:"lpg"};
+ // Numeric codes confirmed by live Patras requests: 2=100, 4=diesel, 10=extra diesel, 6=LPG.
+ const known={2:"100",4:"diesel",10:"premiumdiesel",6:"lpg",unleaded95:"95",95:"95",unleaded98:"98",98:"98",unleaded100:"100",100:"100",diesel:"diesel",dieselextra:"premiumdiesel",premiumdiesel:"premiumdiesel",extradiesel:"premiumdiesel",dieselpremium:"premiumdiesel",autogaslpg:"lpg",autogas:"lpg",lpg:"lpg",dieselκίνησης:"diesel",πετρελαιοκινησης:"diesel",υγραεριοκινησης:"lpg",υγραεριο:"lpg"};
  if(known[k])return known[k];
  if(/(?:heating|θερμανσ|kerosene|cng|lng|unleadedplus|super)/.test(k))return "other";
  if(/diesel|πετρελαιο/.test(k))return /premium|extra|ενισχυμεν/.test(k)?"premiumdiesel":"diesel";
@@ -203,7 +203,7 @@ function fuelDaddyProbeResult(content,fuel="95"){
 async function fuelDaddyResult(request,ctx,fuel="95"){
  if(!Object.hasOwn(fuelDaddyCodes,fuel))return {ok:false,status:"unsupported-fuel",fuel};
  const origin=new URL(request.url).origin,cache=caches.default;
- const key=new Request(origin+"/api/_fueldaddy_v8?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v8?fuel="+fuel);
+ const key=new Request(origin+"/api/_fueldaddy_v9?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v9?fuel="+fuel);
  try{const hit=await cache.match(key);if(hit)return {...await hit.json(),cached:true}}catch{}
  if(fuelDaddyProbePending.has(fuel))return fuelDaddyProbePending.get(fuel);
  const task=(async()=>{
@@ -333,7 +333,7 @@ async function fetchFuelDaddyOnly(request,env,ctx){
  if(env.FUELDADDY_ENABLED==="0")return handle(request,env,ctx);
  if(!["/api/prices","/api/stations","/api/fuels"].includes(url.pathname))return handle(request,env,ctx);
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
- if(url.pathname==="/api/fuels")return json({source:"FuelDaddy",exclusive:true,fuels:Object.keys(fuelDaddyCodes),confirmedFuels:["95"],partial:true},200,"public, max-age=300");
+ if(url.pathname==="/api/fuels")return json({source:"FuelDaddy",exclusive:true,fuels:Object.keys(fuelDaddyCodes),confirmedFuels:["95","100","diesel","premiumdiesel","lpg"],partial:true},200,"public, max-age=300");
  if(url.pathname==="/api/stations")return json({source:"FuelDaddy",exclusive:true,stations:[]},200,"public, max-age=300");
  const fuel=url.searchParams.get("fuel")||"95";
  if(!Object.hasOwn(fuelDaddyCodes,fuel))return json({error:"Μη υποστηριζόμενο καύσιμο FuelDaddy",source:"FuelDaddy",exclusive:true},400);
