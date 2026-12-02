@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only public 4real table probe. Never updates production prices."""
+"""Validate public 4real table and optionally publish a separate observation snapshot."""
 import argparse
 import collections
 import datetime as dt
@@ -17,6 +17,9 @@ URL = "https://www.4real.gr/FuelPrices/public/times/achaia/brand"
 UA = "KafsimaPriceProbe/1.0"
 FIELDS = ("95", "100", "super", "diesel", "heating", "lpg")
 MAX_BYTES = 2_000_000
+LIVE_FUELS = ("95", "diesel", "lpg")
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "public" / "achaia-4real.json"
 
 def get(url):
     request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,text/plain"})
@@ -107,6 +110,77 @@ def summarize(rows, last_modified=None):
         "publishedToApp": False,
     }
 
+def brand_key(value):
+    first = value.split("·")[0].strip()
+    n = normalized(first)
+    return {"εκο":"eko","ετεκα":"eteka","ελιν":"elin","αιγαιο":"aegean"}.get(n, n)
+
+def address_key(value):
+    value = unicodedata.normalize("NFD", value.casefold())
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    value = value.replace("ς", "σ")
+    value = re.sub(r"\b262\s*26\b", "", value)
+    value = re.sub(r"\b(?:λεωφοροσ|λεωφ)\b\.?", "", value)
+    value = re.sub(r"\b(?:γεωργιου|γεωργ)\b\.?", "γ", value)
+    value = re.sub(r"\b(?:εθνικη\s+οδοσ|ε\s*\.\s*ο\s*\.|νεο)\s*", "εο ", value)
+    value = re.sub(r"[\W_]+", " ", value).strip()
+    return re.sub(r"\s+πατρα$", "", value).strip()
+
+def make_snapshot(rows, captured, base):
+    lookup = collections.defaultdict(list)
+    for old in base.get("stations", []):
+        if (isinstance(old.get("lat"), (float, int)) and isinstance(old.get("lon"), (float, int))
+            and 38.08 <= old["lat"] <= 38.40 and 21.55 <= old["lon"] <= 21.94):
+            lookup[(brand_key(old["name"]), address_key(old["street"]))].append(old)
+    stations, seen = [], set()
+    for row in rows:
+        prices = {f: {"amount": row["prices"][f]["amount"], "updatedAt": None, "observedAt": captured}
+                  for f in LIVE_FUELS if f in row["prices"]}
+        if not prices:
+            continue
+        name, street = row["name"], row["street"]
+        if not name or not street or name == "Άγνωστο σήμα":
+            raise ValueError("Unidentified priced station")
+        key = normalized(name) + "|" + normalized(street)
+        if key in seen:
+            raise ValueError("Duplicate priced station")
+        seen.add(key)
+        st = {"id": "4real-" + hashlib.sha256(key.encode()).hexdigest()[:20],
+              "name": name, "street": street, "city": "Αχαΐα", "prices": prices}
+        # Only attach existing coordinates when the 4real address explicitly says Patras
+        # and a unique normalized brand/address match exists. Never guess coordinates.
+        if re.search(r",\s*Πάτρα\s*$", street, re.I):
+            matches = lookup.get((brand_key(name), address_key(street)), [])
+            if len(matches) == 1:
+                old = matches[0]
+                st.update(lat=old["lat"], lon=old["lon"])
+                if old.get("locationSource"):
+                    st["locationSource"] = old["locationSource"]
+        stations.append(st)
+    counts = collections.Counter(f for st in stations for f in st["prices"])
+    if len(stations) < 20 or any(counts[f] < 3 for f in LIVE_FUELS):
+        raise ValueError("Unexpectedly sparse observation; preserving previous snapshot")
+    stations.sort(key=lambda st: st["id"])
+    canonical = [{"id": st["id"], "prices": {f:p["amount"] for f,p in st["prices"].items()}} for st in stations]
+    digest = hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()
+    return {"mode": "api", "source": "4real.gr", "sourceUrl": URL, "city": "Αχαΐα",
+            "capturedAt": captured, "declarationDatesVerified": False, "partial": True,
+            "priceHash": digest, "stationRows": len(rows), "stations": stations}
+
+def publish_snapshot(snapshot):
+    if SNAPSHOT.exists():
+        previous = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        if previous["capturedAt"] > snapshot["capturedAt"]:
+            raise ValueError("Refusing older observations")
+        for f in LIVE_FUELS:
+            old_count = sum(f in st["prices"] for st in previous["stations"])
+            new_count = sum(f in st["prices"] for st in snapshot["stations"])
+            if new_count < old_count * .65:
+                raise ValueError("Coverage dropped sharply for " + f)
+    tmp = SNAPSHOT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(SNAPSHOT)
+
 def self_test():
     head = "<tr><th colspan='2'>πρατήριο</th><th>αμόλυβδη 95</th><th>100</th><th>super</th><th>πετρέλαιο κίνησης</th><th>θέρμανσης</th><th>υγραέριο κίνησης</th></tr>"
     row = "<tr><td><img alt='TEST'></td><td>Δοκιμή 1, Πάτρα, Τ: 123</td><td>1,800</td><td>2,010</td><td>-</td><td>1,790</td><td>-</td><td>1,200</td></tr>"
@@ -127,6 +201,7 @@ def self_test():
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--self-test", action="store_true")
+    args.add_argument("--publish", action="store_true", help="Write separate validated observations")
     args.add_argument("--report", default="4real-probe.json")
     options = args.parse_args()
     self_test()
@@ -141,6 +216,13 @@ def main():
     if report["pricedStationRows"] < 10:
         raise ValueError("Too few priced stations")
     report["bodySha256"] = hashlib.sha256(raw).hexdigest()
+    snapshot = make_snapshot(rows, report["fetchedAt"], json.loads((ROOT / "public/patra.json").read_text(encoding="utf-8")))
+    report["priceHash"] = snapshot["priceHash"]
+    report["publishableStations"] = len(snapshot["stations"])
+    report["mappedStations"] = sum("lat" in st for st in snapshot["stations"])
+    if options.publish:
+        publish_snapshot(snapshot)
+        report["snapshotWritten"] = True
     Path(options.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
