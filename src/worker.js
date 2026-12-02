@@ -134,7 +134,7 @@ function fuelDaddyProbeResult(content){
  return {ok:usable.length>0,status:usable.length?"station-data":"no-validated-stations",returned:rows.length,validated:usable.length,clustered:content.IsCluster===true,hasTimestamp:usable.some(p=>Boolean(p.TimeUpdatedString)),hasAddress:usable.some(p=>Boolean(p.Address||p.Street||p.CompanyAddress||p.FullAddress)),fields:usable.length?Object.keys(usable[0]).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol)$/.test(k)):[]};
 }
 async function fuelDaddyProbe(request,ctx){
- const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v2"),cache=caches.default;
+ const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v3"),cache=caches.default;
  try{const hit=await cache.match(key);if(hit)return json({...await hit.json(),cached:true})}catch{}
  if(fuelDaddyProbePending)return json(await fuelDaddyProbePending);
  fuelDaddyProbePending=(async()=>{
@@ -142,14 +142,14 @@ async function fuelDaddyProbe(request,ctx){
   const lat=38.2464645657136,lon=21.7310992090687;
   const body={SelectedAreaName:"",userPositionLat:lat,userPositionLng:lon,geocodeareaname:"",geocodenortheastLat:0,geocodenortheastLng:0,geocodesouthwestLat:0,geocodesouthwestLng:0,FuelType:"unleaded95",SortingType:"price",Companies:["Όλα"],CompanyFilter:"",TextFilter:"",CardPayment:false,OpenNow:false,SelfRefueling:false,IsFirstLoad:true,nelat:38.30,nelng:21.80,swlat:38.19,swlng:21.67,clat:lat,clng:lon,currentmapZoom:13,SkipResults:0,IsBreadCrumbNavigation:"True",SelectedCountry:"GR",SelectedAreaNameEn:"",SelectedMunicipalNameEn:"",SelectedMunicipalPartEn:"",QuerySelectedArea:"False",QueryType:"0",BreadCrumbNavigationUrl:"patra-patreon-achaias-greece",CenterPositionLat:lat,CenterPositionLng:lon,IsNearbyRedirectRadius:"0",NearbyRedirectRadius:0,IsCalculateDistance:false,BreadcrumItem:{url:"patra-patreon-achaias-greece",areaToSearch:"MunicipalPartBreadCrumb"},WatchPositionlat:0,WatchPositionlng:0,AutoGasFilter:"",AutoGas:"",CompressedGasFilter:"",CompressedGas:"",LiquefiedNaturalGasFilter:"",LiquefiedNaturalGas:"",IsFuelBrand:false,FuelTypeName:"unleaded95"};
   try{
-   const r=await fetch("https://www.fueldaddy.gr/map/mapdata",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),redirect:"manual",signal:AbortSignal.timeout(6000)});
+   const r=await fetch("https://www.fueldaddy.gr/en/map/mapdata",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),redirect:"manual",signal:AbortSignal.timeout(6000)});
    if(r.status>=300&&r.status<400){
     // Diagnostic only: do not follow redirects or pass cookies, credentials,
     // query strings, tokens, or request bodies to another location.
     let redirectOrigin=null,redirectPath=null,redirectKind="missing-location";
     const location=r.headers.get("location");
     if(location){try{
-      const target=new URL(location,"https://www.fueldaddy.gr/map/mapdata");
+      const target=new URL(location,"https://www.fueldaddy.gr/en/map/mapdata");
       redirectOrigin=target.origin;
       // Report only a recognized route class; avoid disclosing path tokens.
       const path=target.pathname;
@@ -168,7 +168,7 @@ async function fuelDaddyProbe(request,ctx){
    else if(Number(r.headers.get("content-length"))>1500000)result={ok:false,status:"unexpected-size"};
    else{const raw=await r.text();result=raw.length<=1500000?fuelDaddyProbeResult(JSON.parse(raw)):{ok:false,status:"unexpected-size"}}
   }catch{}
-  result={...result,source:"FuelDaddy",city:"Πάτρα",fuel:"95",testedAt:new Date().toISOString(),diagnosticOnly:true};
+  result={...result,source:"FuelDaddy",city:"Πάτρα",fuel:"95",endpoint:"/en/map/mapdata",testedAt:new Date().toISOString(),diagnosticOnly:true};
   try{await cache.put(key,json(result,200,"public, max-age="+fuelDaddyProbeTTL))}catch{}
   return result
  })().finally(()=>fuelDaddyProbePending=null);
