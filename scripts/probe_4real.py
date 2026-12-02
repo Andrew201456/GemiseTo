@@ -210,6 +210,11 @@ def main():
     check_robots()
     raw, last_modified = get(URL)
     rows = parse(raw)
+    # Inspect only public markup for explicitly provided location attributes.
+    soup = BeautifulSoup(raw, "html.parser")
+    sample = next((tr for tr in soup.find_all("tr") if "Παπανδρέου 84" in tr.get_text(" ", strip=True) and len(tr.find_all("td", recursive=False)) == 8), None)
+    if sample:
+        print("Public station row location markup:", json.dumps([{ "tag": t.name, "attributes": {k:str(v)[:250] for k,v in t.attrs.items() if k.startswith("data-") or k in ("href","onclick","id","class")}} for t in [sample, *sample.find_all(True)] if t.attrs], ensure_ascii=False)[:1800])
     if not 100 <= len(rows) <= 350:
         raise ValueError("Unexpected number of station rows: " + str(len(rows)))
     report = summarize(rows, last_modified)
