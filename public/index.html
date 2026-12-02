@@ -129,11 +129,23 @@ body{padding:0!important;height:100dvh;overflow:hidden}
 #refresh[data-sync=success]{color:#94edc2}#refresh[data-sync=warning]{color:#efc38f}#refresh[data-sync=error]{color:#ffb1ad}
 @media(max-width:600px){.sync-status{font-size:10px;padding:4px 9px;gap:5px;flex-wrap:wrap;row-gap:1px}.sync-status .sync-detail{flex:1 1 120px}.sync-status .sync-main{flex:0 1 auto}}
 @media(prefers-reduced-motion:reduce){.sync-status[data-state=busy] .sync-symbol{animation:none}}
+
+.brand-filter{position:relative;z-index:1100;flex-shrink:0;background:#101d2d;border-bottom:1px solid var(--line);padding:5px 16px}
+.brand-filter summary{display:flex;align-items:center;gap:7px;cursor:pointer;width:max-content;max-width:100%;padding:5px 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12px;font-weight:650;list-style:none}
+.brand-filter summary::-webkit-details-marker{display:none}.brand-filter summary:after{content:'⌄';margin-left:4px;color:var(--muted)}
+.brand-filter[open] summary:after{content:'⌃'}
+.brand-filter-menu{position:absolute;top:calc(100% + 4px);left:16px;max-width:calc(100vw - 32px);width:320px;max-height:min(46vh,350px);overflow:auto;background:#15273b;border:1px solid #3b526c;border-radius:13px;padding:10px;box-shadow:0 12px 30px #0007}
+.brand-filter-menu label{display:flex;gap:9px;align-items:center;padding:8px 7px;border-radius:7px;font-size:13px;cursor:pointer}.brand-filter-menu label:hover{background:#263e59}
+.brand-filter-menu input{accent-color:#78baff;width:17px;height:17px;margin:0;flex-shrink:0}.brand-filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.brand-filter-options label{overflow-wrap:anywhere}
+.station-rating{display:flex;gap:5px;align-items:center;font-size:12px;margin:4px 0;color:var(--muted)}.station-rating .rating-star{color:#f5bf55;font-size:15px}.station-rating strong{color:inherit}.leaflet-popup-content .station-rating{color:inherit}.review-link{font-size:12px;text-decoration:underline}
+.fuel-cluster{background:transparent!important;border:0!important}.fuel-cluster-count{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#193854;color:#fff;border:2px solid #8cc6ff;box-shadow:0 2px 8px #0008,0 0 0 4px #3979b346;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
+.fuel-cluster-count:hover{background:#285981}
+@media(max-width:600px){.brand-filter{padding:4px 10px}.brand-filter-menu{left:10px;max-width:calc(100vw - 20px)}}
 </style></head><body data-view="map">
 <header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option></select><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button></header>
 <div id="syncStatus" class="sync-status" data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
 <main><section class="summary-panel"><div class="fuel-selector"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div></div><div class="stats"><div class="stat"><span>Φθηνότερη</span><strong id="min">—</strong><small>€/L</small></div><div class="stat"><span>Μέση τιμή</span><strong id="avg">—</strong><small>€/L</small></div><div class="stat"><span>Με τιμή</span><strong id="count">—</strong></div></div></section>
-<div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
+<details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Σήμα: Όλα</summary><div class="brand-filter-menu"><label><input id="brandFilterAll" type="checkbox" checked> Όλα τα σήματα</label><div class="brand-filter-options" id="brandFilterOptions"></div></div></details><div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
 <section id="listView" class="station-panel" hidden><div class="list-tools"><div class="list-head"><h2 id="stationHeading">Πρατήρια</h2><span id="listCount">0</span></div><div class="toolbar"><input id="query" type="search" placeholder="Αναζήτηση πρατηρίου" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option></select></div><label class="price-filter"><input id="pricedOnly" type="checkbox"> Μόνο με διαθέσιμη τιμή</label><p id="listStatus" class="source" role="status"></p></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section></div></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
 const $=id=>document.getElementById(id),priceFmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:3,maximumFractionDigits:3}),money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}),norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
@@ -272,10 +284,39 @@ const brandIcons=[
  {match:/^km\s*oil/i,label:'KMOIL',short:'KM',color:'#365d82',accent:'#86b8de'},
  {match:/^(ka\s*oil|κα\s*oil)/i,label:'KA Oil',short:'KA',color:'#365d82',accent:'#86b8de'}
 ];
-const independentBrand={label:'Ανεξάρτητο πρατήριο',short:'',color:'#526d86',accent:'#8ba6bf'};
+const independentBrand={label:'Ανεξάρτητο πρατήριο',short:'ΑΠ',color:'#526d86',accent:'#8ba6bf'};
 function stationBrand(s){
  const brand=norm(s.brand||''),name=norm(s.name||'');
  return brandIcons.find(v=>v.match.test(brand))||brandIcons.find(v=>v.match.test(name))||independentBrand
+}
+function brandFilterInfo(s){
+ const b=stationBrand(s);if(b!==independentBrand)return {key:b.slug||norm(b.label),label:b.label};
+ const raw=String(s.brand||'').trim(),key=norm(raw).replace(/[^a-z0-9\u0370-\u03ff]/g,'');
+ if(!key||/^(?:απ|απε|ανεξαρτητ|independent|unbranded|nobrand|ap$|ape$)/i.test(key))return {key:'independent',label:'ΑΠ'};
+ return {key:'other:'+key,label:raw};
+}
+let selectedBrands=null;const brandChoices=new Map();
+function matchesBrand(s){return selectedBrands===null||selectedBrands.has(brandFilterInfo(s).key)}
+function updateBrandOptions(rows){
+ for(const s of rows){const b=brandFilterInfo(s);brandChoices.set(b.key,b.label)}
+ const keys=[...brandChoices.keys()].sort((a,b)=>brandChoices.get(a).localeCompare(brandChoices.get(b),'el'));
+ const options=$('brandFilterOptions'),signature=JSON.stringify(keys);
+ if(options.dataset.signature!==signature){options.dataset.signature=signature;options.replaceChildren(...keys.map(k=>{
+  const label=el('label'),input=el('input');input.type='checkbox';input.dataset.brandKey=k;
+  input.onchange=()=>{if(selectedBrands===null)selectedBrands=new Set(brandChoices.keys());if(input.checked)selectedBrands.add(k);else selectedBrands.delete(k);if([...brandChoices.keys()].every(key=>selectedBrands.has(key)))selectedBrands=null;render()};
+  label.append(input,document.createTextNode(brandChoices.get(k)));return label;
+ }))}
+ for(const input of options.querySelectorAll('input'))input.checked=selectedBrands===null||selectedBrands.has(input.dataset.brandKey);
+ $('brandFilterAll').checked=selectedBrands===null;$('brandFilterAll').indeterminate=selectedBrands!==null&&selectedBrands.size>0;
+ $('brandFilterSummary').textContent=selectedBrands===null?'Σήμα: Όλα':selectedBrands.size===1?'Σήμα: '+(brandChoices.get([...selectedBrands][0])||'1 επιλογή'):'Σήματα: '+selectedBrands.size;
+}
+function stationRating(s,withLink=false){
+ const r=s.rating;if(!r||!Number.isFinite(r.average)||r.average<=0||r.average>5||!Number.isSafeInteger(r.count)||r.count<=0)return null;
+ const line=el('div','station-rating'),star=el('span','rating-star','★');star.setAttribute('aria-hidden','true');
+ line.append(star,el('strong','',r.average.toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/5'),el('span','','('+r.count.toLocaleString('el-GR')+')'));
+ line.title='Αξιολογήσεις FuelDaddy';
+ if(withLink&&s.stationUrl){try{const u=new URL(s.stationUrl);if(u.protocol==='https:'&&['www.fueldaddy.gr','fueldaddy.gr'].includes(u.hostname)){const a=el('a','review-link','Κριτικές ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';line.append(a)}}catch{}}
+ return line;
 }
 function localBrandBadge(b){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -313,8 +354,8 @@ function stationLogo(s,cls){
 }
 function stationDirections(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hasLocation(s)?s.lat+','+s.lon:s.name+' '+s.street+' '+(s.city||'Πάτρα')+' Ελλάδα')}
 function mapFit(){if(!fuelMap||!mapRows.length)return;if(activeView!=='map'){pendingMapFit=true;return;}fuelMap.fitBounds(L.latLngBounds(mapRows.map(s=>[s.lat,s.lon])),{padding:[45,45],maxZoom:15})}
-function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(16,fuelMap.getZoom()));marker.openPopup();}
-function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
+function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(17,fuelMap.getZoom()),{animate:false});renderMapClusters();marker.openPopup();}
+function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
 
 const LOCATION_ALIASES={
  '4real-12dce964adb4fa7df022':'bp-akti',
@@ -557,6 +598,7 @@ function drawCatalog(station,table,note,snapshots,loading){
 function makeCatalog(station,withHeader=true){
  const pop=el('div','station-popup');
  if(withHeader){const head=el('div','popup-head'),details=el('div');details.append(el('h3','',station.name),el('p','',station.street||'Αχαΐα'));head.append(stationLogo(station,'popup-logo'),details);pop.append(head)}
+ const rating=stationRating(station,true);if(rating)pop.append(rating);
  pop.append(el('div','catalog-title','Τιμοκατάλογος'));
  const table=el('div','catalog-table'),note=el('p','catalog-note');note.setAttribute('role','status');pop.append(table,note);
  if(withHeader){const link=el('a','popup-directions','Οδηγίες ↗');link.href=stationDirections(station);link.target='_blank';link.rel='noopener noreferrer';pop.append(link)}
@@ -584,13 +626,38 @@ function makeCatalog(station,withHeader=true){
  return {pop,load}
 }
 
+// Group nearby points in screen pixels, without any API request.
+function clusterPoints(points,radius){
+ const groups=[],seen=new Set(),r2=radius*radius;
+ for(let i=0;i<points.length;i++){
+  if(seen.has(i))continue;
+  const group=[points[i]],queue=[i];seen.add(i);
+  while(queue.length){const a=points[queue.pop()];for(let j=0;j<points.length;j++){if(seen.has(j))continue;const b=points[j];if((a.x-b.x)**2+(a.y-b.y)**2<=r2){seen.add(j);queue.push(j);group.push(b)}}}
+  groups.push(group)
+ }
+ return groups
+}
+function renderMapClusters(){
+ if(!fuelMap||!mapLayer)return;
+ mapLayer.clearLayers();
+ const zoom=fuelMap.getZoom(),markers=[...mapMarkers.values()];
+ if(zoom>=17){for(const marker of markers)marker.addTo(mapLayer);return}
+ const points=markers.map(marker=>{const p=fuelMap.project(marker.getLatLng(),zoom);return {x:p.x,y:p.y,marker}});
+ for(const group of clusterPoints(points,76)){
+  if(group.length===1){group[0].marker.addTo(mapLayer);continue}
+  const members=group.map(p=>p.marker),bounds=L.latLngBounds(members.map(m=>m.getLatLng())),node=el('span','fuel-cluster-count',String(group.length));
+  const pin=L.marker(bounds.getCenter(),{icon:L.divIcon({className:'fuel-cluster',html:node,iconSize:[42,42],iconAnchor:[21,21]}),title:group.length+' πρατήρια · πάτησε για μεγέθυνση',alt:group.length+' πρατήρια',keyboard:true,zIndexOffset:1000});
+  pin.on('click',()=>{const target=Math.min(17,Math.max(zoom+1,fuelMap.getBoundsZoom(bounds,false,L.point(72,72))));fuelMap.setView(bounds.getCenter(),target,{animate:false})});
+  pin.addTo(mapLayer)
+ }
+}
 function renderFuelMap(rows,all){
  const mapped=rows.filter(hasLocation);mapRows=mapped;
  const pricedMapped=mapped.filter(s=>s.hasPrice).length,missing=rows.filter(s=>!hasLocation(s)&&s.hasPrice).length;
  $('mapNote').textContent=mapped.length+' στον χάρτη · '+pricedMapped+' με τιμή'+(missing?' · '+missing+' με τιμή μόνο στη λίστα':'');
  $('fitMap').disabled=!fuelMap||!mapped.length;if(!fuelMap)return;
  const low=all.length?Math.min(...all.map(s=>s.amount)):0,high=all.length?Math.max(...all.map(s=>s.amount)):0;
- const sig=JSON.stringify([fuel,data?.mode,data?.stale,low,high,mapped.map(s=>[s.id,s.name,s.street,s.lat,s.lon,s.hasPrice,s.amount,s.updatedAt,s.observedAt,s.knownPrice?.amount])]);if(sig===mapSignature)return;mapSignature=sig;
+ const sig=JSON.stringify([fuel,data?.mode,data?.stale,low,high,mapped.map(s=>[s.id,s.name,s.street,s.lat,s.lon,s.hasPrice,s.amount,s.updatedAt,s.observedAt,s.knownPrice?.amount,s.rating?.average,s.rating?.count,s.stationUrl])]);if(sig===mapSignature)return;mapSignature=sig;
  mapLayer.clearLayers();mapMarkers.clear();
  for(const s of mapped){
   const has=s.hasPrice,old=!has&&s.knownPrice,muted=!has||s.isHistorical;
@@ -598,8 +665,9 @@ function renderFuelMap(rows,all){
   const label=has?priceFmt.format(s.amount):'—';
   const price=el('div','pin-price pin-'+(muted?(has?'historical':'unknown'):priceBand(s.amount,low,high)),label);inner.append(brand,price);
   const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[has?96:52,34],iconAnchor:[has?48:26,34],popupAnchor:[0,-34]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
-  const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});marker.on('popupopen',()=>catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()}));marker.addTo(mapLayer);mapMarkers.set(String(s.id),marker);
+  const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});marker.on('popupopen',()=>catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()}));mapMarkers.set(String(s.id),marker);
  }
+ renderMapClusters();
  const boundsKey=JSON.stringify(mapped.map(s=>[s.id,s.lat,s.lon]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
  if(mapped.length&&boundsKey!==lastMapBounds){lastMapBounds=boundsKey;if(!lastMapBoundsInitialized){lastMapBoundsInitialized=true;mapFit()}else if(activeView==='map')fuelMap.invalidateSize({pan:false})}
 }
@@ -608,7 +676,7 @@ initFuelMap();
 function render(){
  $('regionLabel').textContent=!fuelDaddyOnly&&(data?.source==='4real.gr'||data?.manualOfficial||inventory.length)?'Αχαΐα':'Πάτρα';
  $('sampleWarning').hidden=data?.mode!=='snapshot';$('stationHeading').textContent='Πρατήρια '+$('regionLabel').textContent;
- const rows=buildInventory(),priced=rows.filter(s=>s.hasPrice),fresh=priced.filter(s=>!s.isHistorical),all=fresh.length?fresh:priced,sorted=all.slice().sort((a,b)=>a.amount-b.amount),min=sorted[0]?.amount,avg=all.length?all.reduce((a,b)=>a+b.amount,0)/all.length:null;
+ const inventoryRows=buildInventory();updateBrandOptions(inventoryRows);const rows=inventoryRows.filter(matchesBrand),priced=rows.filter(s=>s.hasPrice),fresh=priced.filter(s=>!s.isHistorical),all=fresh.length?fresh:priced,sorted=all.slice().sort((a,b)=>a.amount-b.amount),min=sorted[0]?.amount,avg=all.length?all.reduce((a,b)=>a+b.amount,0)/all.length:null;
  $('min').textContent=min==null?'—':priceFmt.format(min);$('avg').textContent=avg==null?'—':priceFmt.format(avg);$('count').textContent=priced.length;
  const q=norm($('query').value.trim()),sort=$('sort').value;
  const filtered=rows.filter(s=>(!$('pricedOnly').checked||s.hasPrice)&&norm(s.name+' '+s.street+' '+(s.city||'')+' '+(s.operator||'')).includes(q));
@@ -617,7 +685,7 @@ function render(){
  const list=$('stations');list.replaceChildren();if(!filtered.length){list.append(el('div','empty','Δεν βρέθηκε πρατήριο.'));return}
  for(const s of filtered){
   const card=el('article','station'+(!s.hasPrice?' no-price':s.isHistorical?' historical':s.amount===min?' cheapest':'')),info=el('div'),right=el('div','right');
-  info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));
+  info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));const rating=stationRating(s);if(rating)info.append(rating);
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
   const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.source==='FuelDaddy'&&s.prices?.[fuel]?.sourceTime?'FuelDaddy · '+s.prices[fuel].sourceTime:s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη FuelDaddy ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
@@ -704,7 +772,7 @@ async function load(){
  }catch(e){if(signal.aborted||seq!==sequence)return;try{if(canImport){await useImport();return}if(!seed){const r=await fetch('/patra.json',{signal});if(!r.ok)throw Error('snapshot');seed=await r.json()}if(seq!==sequence)return;data=seed;markStatus('Αρχικό δείγμα '+dateLabel(seed.capturedAt)+' · όχι ζωντανή ενημέρωση',false)}catch{if(seq!==sequence)return;data=null;markStatus('Δεν φορτώθηκαν τιμές. Δοκίμασε ξανά.',false)}}
  finally{await inventoryTask;if(seq===sequence){loadedFuel=selected;$('refresh').disabled=false;updateSync(data,selected);render();$('source').replaceChildren();if(data){const source=el('a','',data.source);source.href=data.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';$('source').append(document.createTextNode(data.mode==='snapshot'?'Πηγή δείγματος: ':'Πηγή δεδομένων: '),source,document.createTextNode(data.source==='Pumperly'?' · Πιλοτική κάλυψη Πάτρας (έως 8 km). Συμπληρωματικές τιμές από 4real όπου υπάρχουν. Αρχική πηγή Pumperly: FuelGR. Χρησιμοποιούνται μόνο ήδη γνωστές θέσεις στον χάρτη. Η ώρα επιβεβαίωσης δεν είναι ώρα δήλωσης.':data.source==='4real.gr'?' · Μερική κάλυψη Αχαΐας. Η ώρα λήψης δεν είναι ώρα δήλωσης.':data.manualOfficial?' · Δηλωμένες τιμές, όχι ζωντανή ενημέρωση.':data.mode==='snapshot'?' · Ενδεικτικά πρατήρια, όχι πλήρης κάλυψη.':''))}}}
 }
-$('fuelTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b||!availableFuels.has(b.dataset.fuel)||fuel===b.dataset.fuel)return;fuel=b.dataset.fuel;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()});$('compactFuel').onchange=()=>{const next=$('compactFuel').value;if(!availableFuels.has(next)||next===fuel)return;fuel=next;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()};async function refreshAll(){if($('refresh').disabled)return;$('refresh').disabled=true;showSync('busy','Έλεγχος τιμών…');try{await refreshFuelCatalog();await load()}catch{ $('refresh').disabled=false;showSync('error','Αποτυχία ενημέρωσης','Δοκίμασε ξανά') }}$('refresh').onclick=()=>{popupFeeds.clear();refreshAll()};$('query').oninput=render;$('sort').onchange=render;$('pricedOnly').onchange=render;refreshAll();
+$('fuelTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b||!availableFuels.has(b.dataset.fuel)||fuel===b.dataset.fuel)return;fuel=b.dataset.fuel;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()});$('compactFuel').onchange=()=>{const next=$('compactFuel').value;if(!availableFuels.has(next)||next===fuel)return;fuel=next;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()};async function refreshAll(){if($('refresh').disabled)return;$('refresh').disabled=true;showSync('busy','Έλεγχος τιμών…');try{await refreshFuelCatalog();await load()}catch{ $('refresh').disabled=false;showSync('error','Αποτυχία ενημέρωσης','Δοκίμασε ξανά') }}$('refresh').onclick=()=>{popupFeeds.clear();refreshAll()};$('brandFilterAll').onchange=()=>{selectedBrands=$('brandFilterAll').checked?null:new Set();render()};document.addEventListener('click',e=>{const box=$('brandFilter');if(box.open&&!box.contains(e.target))box.open=false});$('query').oninput=render;$('sort').onchange=render;$('pricedOnly').onchange=render;refreshAll();
 const DATA_CHECK_MS=60*60*1000;function autoCheck(){if(document.visibilityState!=='visible')return;if(Date.now()-lastDataCheck>=DATA_CHECK_MS&&!$('refresh').disabled){lastDataCheck=Date.now();refreshAll()}}setInterval(autoCheck,60000);document.addEventListener('visibilitychange',autoCheck);window.addEventListener('focus',autoCheck);
 
 </script></body></html>
