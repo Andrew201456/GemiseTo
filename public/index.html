@@ -214,7 +214,7 @@ function osmMatch(s){
 function buildInventory(){
  const prior=seed?.stations||[],rows=[],seen=new Set(),priced=new Map(validRows().map(s=>[String(s.id),s]));
  for(const source of [...(data?.stations||[]),...inventory]){
-  if(seen.has(String(source.id)))continue;seen.add(String(source.id));if(rows.some(other=>sameStation(source,other)&&other.hasPrice))continue;
+  if(seen.has(String(source.id)))continue;seen.add(String(source.id));
   const price=priced.get(String(source.id));let st={...source,...price};
   // Keep the exact existing position on name/address matches; aliases cover known abbreviations.
   const alias=LOCATION_ALIASES[st.id],matches=prior.filter(p=>(alias&&p.id===alias&&brandKey(p)===brandKey(st))||sameStation(st,p));
@@ -223,7 +223,11 @@ function buildInventory(){
   if(matches.length===1)st.knownPrice=matches[0].prices?.[fuel];
   st.hasPrice=Boolean(price);
   st.isHistorical=Boolean(price&&(data?.mode==='snapshot'||data?.stale));
-  rows.push(st);
+  const duplicate=rows.findIndex(other=>sameStation(st,other)||brandKey(st)===brandKey(other)&&(LOCATION_ALIASES[st.id]===other.id||LOCATION_ALIASES[other.id]===st.id));
+  if(duplicate>=0){
+   const old=rows[duplicate],keep=st.hasPrice&&!old.hasPrice?st:old,alternate=keep===st?old:st;
+   rows[duplicate]={...keep,...(!hasLocation(keep)&&hasLocation(alternate)?{lat:alternate.lat,lon:alternate.lon,locationSource:alternate.locationSource}:{}),knownPrice:keep.knownPrice||alternate.knownPrice};
+  }else rows.push(st);
  }
  // All previously mapped stations remain on the map even when the new feed omits their price.
  for(const p of prior){
@@ -244,8 +248,8 @@ function renderFuelMap(rows,all){
  for(const s of mapped){
   const has=s.hasPrice,old=!has&&s.knownPrice,muted=!has||s.isHistorical;
   const inner=el('div','pin-inner'+(!has?' no-price':'')),brand=stationLogo(s,'pin-logo');
-  const label=has?priceFmt.format(s.amount):old?priceFmt.format(old.amount)+'*':'—';
-  const price=el('div','pin-price pin-'+(muted?(has||old?'historical':'unknown'):priceBand(s.amount,low,high)),label);inner.append(brand,price);
+  const label=has?priceFmt.format(s.amount):'—';
+  const price=el('div','pin-price pin-'+(muted?(has?'historical':'unknown'):priceBand(s.amount,low,high)),label);inner.append(brand,price);
   const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[84,33],iconAnchor:[42,33],popupAnchor:[0,-32]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
   const pop=el('div');pop.append(el('h3','',s.name),el('p','',s.street||'Αχαΐα'));
   if(has){if(s.product)pop.append(el('p','',s.product));pop.append(el('div','popup-price',priceFmt.format(s.amount)+' €/L'),el('p','',s.updatedAt?'Δήλωση: '+dateLabel(s.updatedAt):s.observedAt?'Λήψη: '+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη ημερομηνία δήλωσης'));if(s.isHistorical)pop.append(el('p','','Ιστορική τιμή · όχι ζωντανή.'))}
@@ -274,9 +278,9 @@ function render(){
   info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
-  const label=s.hasPrice?(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?'Λήψη '+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση'):s.knownPrice?'Παλαιά τιμή · όχι νέα δήλωση':'Χωρίς διαθέσιμη τιμή';
+  const label=s.hasPrice?(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?'Λήψη '+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση'):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
   info.append(el('time','',label+(!hasLocation(s)?' · Άγνωστη θέση':'')));
-  const value=s.hasPrice?s.amount:s.knownPrice?.amount;right.append(el('div','price',Number.isFinite(value)?priceFmt.format(value)+' €':'—'));
+  const value=s.hasPrice?s.amount:null;right.append(el('div','price',Number.isFinite(value)?priceFmt.format(value)+' €':'—'));
   if(fuelMap&&hasLocation(s)){const b=el('button','show-map','Χάρτης');b.type='button';b.onclick=()=>focusStation(String(s.id));right.append(b)}
   const a=el('a','map-link','Οδηγίες ↗');a.href=stationDirections(s);a.target='_blank';a.rel='noopener noreferrer';right.append(a);card.append(stationLogo(s,'list-logo'),info,right);list.append(card);
  }
