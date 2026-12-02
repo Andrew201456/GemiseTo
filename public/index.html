@@ -18,6 +18,28 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}.summary-panel{displ
 }
 @media(max-width:350px){.app-header{gap:5px;padding-left:7px;padding-right:7px}.brand h1{font-size:17px}.app-nav button{padding:5px 7px}.app-nav svg{display:none}.icon-button{width:32px}.map-key{gap:5px;font-size:8px}.stat strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Station badges have their own bounded canvas; never inherit global SVG sizing. */
+.brand-mark{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:#fff;overflow:hidden}
+.brand-mark .brand-badge,.brand-mark .brand-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;flex:0 0 auto}
+.brand-mark .brand-image{padding:2px}
+.list-logo{width:46px;height:40px;border-radius:9px}
+.station{grid-template-columns:46px minmax(0,1fr) auto}
+.pin-inner{width:96px;min-height:34px;padding:3px;gap:3px}
+.pin-logo,.pin-inner.no-price .pin-logo{width:39px;height:27px;border-radius:6px}
+.pin-price{flex:1;min-width:0;text-align:center;padding:7px 4px;font-size:12px}
+.pin-inner.no-price{width:52px;min-height:34px}
+.pin-inner.no-price .pin-logo{width:29px;height:24px}
+.pin-inner.no-price .pin-price{font-size:10px;padding:6px 3px}
+.app-nav button,.tabs button,.icon-button{transition:background .16s, color .16s, transform .16s}
+.app-nav button:active,.tabs button:active,.icon-button:active{transform:scale(.97)}
+@media(max-width:750px){
+ .list-logo{width:40px;height:36px}.station{grid-template-columns:40px minmax(0,1fr) auto}
+ .app-header{gap:6px}.app-nav button{padding:5px 7px}.summary-panel{gap:7px}
+ .map-meta{gap:2px;padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){.app-nav button{padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){.app-nav button,.tabs button,.icon-button{transition:none}}
 </style></head><body data-view="map">
 <header class="app-header"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M2 21h14M5 6h8v6H5M14 14h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-7l-4-4M19 8v3l3 2"/></svg><div><h1>Καύσιμα</h1><span id="regionLabel">Αχαΐα</span></div></div><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><div class="header-actions"><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button><button class="icon-button" data-view="more" aria-controls="moreView" aria-pressed="false" type="button" aria-label="Εργαλεία" title="Εργαλεία"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v2.6h-.1a1.7 1.7 0 0 0-1.1 1.4Z"/></svg></button></div></header>
 <main><section class="summary-panel"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div><div class="stats"><div class="stat"><span>Ελάχιστη</span><strong id="min">—</strong><small>€</small></div><div class="stat"><span>Μέση</span><strong id="avg">—</strong><small>€</small></div><div class="stat"><span>Με τιμή</span><strong id="count">—</strong></div></div></section>
@@ -156,22 +178,59 @@ document.querySelector('.app-header').addEventListener('click',e=>{const b=e.tar
 function hasLocation(s){return Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat>=-90&&s.lat<=90&&s.lon>=-180&&s.lon<=180}
 function priceBand(amount,low,high){if(high===low)return 'low';const p=(amount-low)/(high-low);return p<=1/3?'low':p<=2/3?'mid':'high'}
 function brandLabel(s){return s.name.split('·')[0].trim().replace('Ανεξάρτητα Πρατήρια Ενέργειας','Α.Π.').replace('Ανεξάρτητο','Α.Π.').slice(0,16)}
+// The inline SVG badge is always available, even if a third-party logo is blocked.
 const brandIcons=[
- {match:/^bp\b/i,label:'BP',domain:'bp.com',logo:'https://petromap.eu/logos/bp.svg',color:'#08763b'},
- {match:/^shell\b/i,label:'Shell',domain:'shell.gr',logo:'https://petromap.eu/logos/shell.svg',color:'#c92522'},
- {match:/^(eko|εκο|εκo)/i,label:'EKO',domain:'eko.gr',logo:'https://petromap.eu/logos/eko.svg',color:'#174c9a'},
- {match:/^avin\b/i,label:'AVIN',domain:'avinoil.gr',logo:'https://petromap.eu/logos/avin.svg',color:'#173d83'},
- {match:/^(aegean|αιγαιο)/i,label:'AEGEAN',domain:'aegeanoil.com',logo:'https://petromap.eu/logos/aegean.svg',color:'#34469c'},
- {match:/^(elin|ελιν)/i,label:'ELIN',domain:'elin.gr',logo:'https://petromap.eu/logos/elinoil.svg',color:'#17629c'},
- {match:/^(eteka|ετεκα)/i,label:'ETEKA',domain:'eteka.gr',logo:'https://petromap.eu/logos/eteka.svg',color:'#1e4277'},
- {match:/^revoil/i,label:'REVOIL',domain:'revoil.gr',logo:'https://petromap.eu/logos/revoil.svg',color:'#168454'},
- {match:/^cyclon/i,label:'CYCLON',domain:'cyclon.gr',color:'#21549a'}
+ {match:/^(bp|μπι\s*πι)\b/i,label:'BP',short:'BP',slug:'bp',color:'#08763b',accent:'#e9bf20'},
+ {match:/^shell\b|^σελ\b/i,label:'Shell',short:'SHELL',slug:'shell',color:'#c92522',accent:'#f6c52d'},
+ {match:/^(eko|εκο|εκo)/i,label:'EKO',short:'EKO',slug:'eko',color:'#174c9a',accent:'#d42031'},
+ {match:/^(avin|αβιν)/i,label:'AVIN',short:'AVIN',slug:'avin',color:'#173d83',accent:'#e33b40'},
+ {match:/^(aegean|αιγαιο)/i,label:'AEGEAN',short:'AEGEAN',slug:'aegean',color:'#34469c',accent:'#e33b40'},
+ {match:/^(elin|ελιν)/i,label:'ELIN',short:'ELIN',slug:'elinoil',color:'#17629c',accent:'#edb42f'},
+ {match:/^(eteka|ετεκα)/i,label:'ETEKA',short:'ETEKA',slug:'eteka',color:'#1e4277',accent:'#e5b829'},
+ {match:/^(revoil|ρεβοιλ)/i,label:'REVOIL',short:'REVOIL',slug:'revoil',color:'#17644e',accent:'#73ba4a'},
+ {match:/^(cyclon|κυκλον)/i,label:'CYCLON',short:'CYCLON',color:'#21549a',accent:'#efc526'},
+ {match:/^(silk\s*oil|σιλκ)/i,label:'SILKOIL',short:'SILK',color:'#913936',accent:'#e2a72d'},
+ {match:/^(jet\s*oil|τζετοι)/i,label:'JETOIL',short:'JET',color:'#17654d',accent:'#e44235'},
+ {match:/^km\s*oil/i,label:'KMOIL',short:'KM',color:'#365d82',accent:'#86b8de'},
+ {match:/^(ka\s*oil|κα\s*oil)/i,label:'KA Oil',short:'KA',color:'#365d82',accent:'#86b8de'}
 ];
+const independentBrand={label:'Ανεξάρτητο πρατήριο',short:'',color:'#526d86',accent:'#8ba6bf'};
+function stationBrand(s){
+ const brand=norm(s.brand||''),name=norm(s.name||'');
+ return brandIcons.find(v=>v.match.test(brand))||brandIcons.find(v=>v.match.test(name))||independentBrand
+}
+function localBrandBadge(b){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 64 48');svg.setAttribute('class','brand-badge');svg.setAttribute('aria-hidden','true');
+ const part=(tag,attrs,content)=>{const n=document.createElementNS(ns,tag);for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);if(content)n.textContent=content;svg.append(n);return n};
+ part('rect',{x:1,y:1,width:62,height:46,rx:9,fill:'#fff'});
+ part('rect',{x:7,y:6,width:50,height:5,rx:2.5,fill:b.accent});
+ if(b.short){
+  part('text',{x:32,y:31,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':'800','font-size':b.short.length>5?13:b.short.length>4?15:19,fill:b.color},b.short)
+ }else{
+  part('path',{d:'M23 37V16h16v21M20 37h22M26 19h10v8H26zM39 28h3a3 3 0 0 1 3 3v2a3 3 0 0 0 6 0v-9l-5-5',fill:'none',stroke:b.color,'stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+ }
+ return svg
+}
+// Optional originals are requested at most once per brand per page, never replacing a working badge until decoded.
+const brandLogoCache=new Map();
+function originalBrandLogo(b){
+ if(!b.slug)return Promise.resolve(null);
+ if(!brandLogoCache.has(b.slug))brandLogoCache.set(b.slug,new Promise(resolve=>{
+  const img=new Image();const url='https://petromap.eu/logos/'+b.slug+'.svg';
+  let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);img.onload=null;img.onerror=null;resolve(value)};
+  const timer=setTimeout(()=>finish(null),4500);
+  img.referrerPolicy='no-referrer';img.onload=()=>finish(img.naturalWidth>=16&&img.naturalHeight>=12?url:null);img.onerror=()=>finish(null);img.src=url;
+ }));
+ return brandLogoCache.get(b.slug)
+}
 function stationLogo(s,cls){
- const b=brandIcons.find(v=>v.match.test(norm(s.name)))||{label:'Α.Π.',color:'#486781'};
- const wrap=el('span','brand-mark '+cls);wrap.style.setProperty('--brand',b.color);wrap.title=s.name;
- const fallback=el('span','brand-fallback',b.label);wrap.append(fallback);
- if(b.domain){const img=el('img','brand-image');img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';img.width=32;img.height=32;img.hidden=true;img.onload=()=>{if(img.naturalWidth>=24){fallback.hidden=true;img.hidden=false}};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.src=b.logo||('https://www.google.com/s2/favicons?domain='+encodeURIComponent(b.domain)+'&sz=64');wrap.append(img)}
+ const b=stationBrand(s),wrap=el('span','brand-mark '+cls);wrap.style.setProperty('--brand',b.color);wrap.title=b.label;wrap.setAttribute('aria-label',b.label);
+ const fallback=localBrandBadge(b);wrap.append(fallback);
+ originalBrandLogo(b).then(url=>{if(!url)return;const img=el('img','brand-image');img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';img.hidden=true;
+  img.onload=()=>{if(img.naturalWidth&&img.naturalHeight){fallback.style.display='none';img.hidden=false}};
+  img.onerror=()=>{img.remove();fallback.style.display=''};wrap.append(img);img.src=url;
+ });
  return wrap
 }
 function stationDirections(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hasLocation(s)?s.lat+','+s.lon:s.name+' '+s.street+' '+(s.city||'Πάτρα')+' Ελλάδα')}
@@ -250,7 +309,7 @@ function renderFuelMap(rows,all){
   const inner=el('div','pin-inner'+(!has?' no-price':'')),brand=stationLogo(s,'pin-logo');
   const label=has?priceFmt.format(s.amount):'—';
   const price=el('div','pin-price pin-'+(muted?(has?'historical':'unknown'):priceBand(s.amount,low,high)),label);inner.append(brand,price);
-  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[84,33],iconAnchor:[42,33],popupAnchor:[0,-32]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
+  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[has?96:52,34],iconAnchor:[has?48:26,34],popupAnchor:[0,-34]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(s.amount===low?700:0):0});
   const pop=el('div');pop.append(el('h3','',s.name),el('p','',s.street||'Αχαΐα'));
   if(has){if(s.product)pop.append(el('p','',s.product));pop.append(el('div','popup-price',priceFmt.format(s.amount)+' €/L'),el('p','',s.updatedAt?'Δήλωση: '+dateLabel(s.updatedAt):s.observedAt?'Λήψη: '+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη ημερομηνία δήλωσης'));if(s.isHistorical)pop.append(el('p','','Ιστορική τιμή · όχι ζωντανή.'))}
   else if(old){pop.append(el('div','popup-price',priceFmt.format(old.amount)+' €/L'),el('p','','Παλαιά τιμή ('+dateLabel(old.updatedAt||seed?.capturedAt)+') · δεν υπάρχει νέα τιμή.'))}
