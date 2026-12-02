@@ -65,8 +65,12 @@ def parse(raw):
             brand = clean((image.get("alt", "") if image else "") or cells[0].get_text(" ", strip=True))
             street = clean(cells[1].get_text(" ", strip=True))
             street = re.split(r",?\s*Τ\s*:\s*", street, maxsplit=1)[0].strip()
-            if not brand or not street:
-                raise ValueError("Missing station identity")
+            if not street:
+                if all(clean(c.get_text(" ", strip=True)) in ("", "-", "—", "–", "---") for c in cells[2:]):
+                    continue
+                raise ValueError("Missing address on priced row")
+            if not brand:
+                brand = clean((image.get("title", "") if image else "") or cells[0].get("title", "")) or "Άγνωστο σήμα"
             prices = {}
             for fuel, cell in zip(FIELDS, cells[2:]):
                 value = clean(cell.get_text(" ", strip=True))
@@ -97,6 +101,7 @@ def summarize(rows, last_modified=None):
         "declarationDatesVerified": False,
         "stationRows": len(rows),
         "pricedStationRows": sum(bool(r["prices"]) for r in rows),
+        "unknownBrandRows": sum(r["name"] == "Άγνωστο σήμα" for r in rows),
         "priceCounts": dict(counts),
         "missingPricesAreNotZero": True,
         "publishedToApp": False,
