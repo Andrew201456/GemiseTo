@@ -131,12 +131,24 @@ function fuelDaddyProbeResult(content){
   if(!p.CompanyBrand&&!p.CompanyName)continue;
   seen.add(id);usable.push(p)
  }
- return {ok:usable.length>0,status:usable.length?"station-data":"no-validated-stations",returned:rows.length,validated:usable.length,clustered:content.IsCluster===true,hasTimestamp:usable.some(p=>Boolean(p.TimeUpdatedString)),hasAddress:usable.some(p=>Boolean(p.Address||p.Street||p.CompanyAddress||p.FullAddress)),fields:usable.length?Object.keys(usable[0]).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol)$/.test(k)):[]};
+ const capturedAt=new Date().toISOString();
+ const stations=usable.flatMap(p=>{
+  const currency=String(p.CurrencySymbol||"").trim().toUpperCase();
+  if(currency!=="€"&&currency!=="EUR")return [];
+  const grade=String(p.FuelType??"").trim().toLowerCase().replace(/\s/g,"");
+  // The request selects 95; reject explicit contradictory grades.
+  if(/diesel|dieselextra|autogas|lpg|cng|lng|unleaded98|unleaded100|98οκτ|100οκτ/.test(grade)||["98","100"].includes(grade))return [];
+  const amount=Number(String(p.FuelPrice).replace(",",".").trim());
+  const sourceTime=String(p.TimeUpdatedString||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,100);
+  const old=/\b(?:[2-9]|\d{2,})\s*(?:days?|weeks?|months?|years?)\b|\b(?:weeks?|months?|years?)\s+ago\b/i.test(sourceTime);
+  return [{id:"fueldaddy-"+String(p.GasStationGid),name:String(p.CompanyName||p.CompanyBrand||"Πρατήριο").slice(0,180),brand:String(p.CompanyBrand||p.CompanyName||"").slice(0,120),lat:Number(String(p.Latitude).replace(",",".")),lon:Number(String(p.Longtitude).replace(",",".")),prices:{"95":{amount,updatedAt:null,observedAt:capturedAt,sourceTime,source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",historical:old}}}];
+ });
+ return {ok:usable.length>0,status:usable.length?"station-data":"no-validated-stations",returned:rows.length,validated:usable.length,accepted:stations.length,clustered:content.IsCluster===true,hasTimestamp:usable.some(p=>Boolean(p.TimeUpdatedString)),hasAddress:usable.some(p=>Boolean(p.Address||p.Street||p.CompanyAddress||p.FullAddress)),fields:usable.length?Object.keys(usable[0]).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol)$/.test(k)):[],snapshot:stations.length?{mode:"api",source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",city:"Πάτρα",capturedAt,declarationDatesVerified:false,partial:true,stations}:null};
 }
-async function fuelDaddyProbe(request,ctx){
- const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v3"),cache=caches.default;
- try{const hit=await cache.match(key);if(hit)return json({...await hit.json(),cached:true})}catch{}
- if(fuelDaddyProbePending)return json(await fuelDaddyProbePending);
+async function fuelDaddyResult(request,ctx){
+ const key=new Request(new URL(request.url).origin+"/api/_fueldaddy_probe_v4"),cache=caches.default;
+ try{const hit=await cache.match(key);if(hit)return {...await hit.json(),cached:true}}catch{}
+ if(fuelDaddyProbePending)return fuelDaddyProbePending;
  fuelDaddyProbePending=(async()=>{
   let result={ok:false,status:"network-error"};
   const lat=38.2464645657136,lon=21.7310992090687;
@@ -172,7 +184,17 @@ async function fuelDaddyProbe(request,ctx){
   try{await cache.put(key,json(result,200,"public, max-age="+fuelDaddyProbeTTL))}catch{}
   return result
  })().finally(()=>fuelDaddyProbePending=null);
- return json(await fuelDaddyProbePending)
+ return fuelDaddyProbePending
+}
+async function fuelDaddyProbe(request,ctx){
+ const {snapshot,...diagnostic}=await fuelDaddyResult(request,ctx);
+ return json(diagnostic)
+}
+async function fuelDaddySupplement(request,env,ctx){
+ if(env.FUELDADDY_ENABLED==="0")return null;
+ const result=await fuelDaddyResult(request,ctx);
+ const d=result.snapshot;
+ return d?.stations?.length&&!result.clustered?{...d,stale:Date.now()-Date.parse(d.capturedAt)>86400000}:null;
 }
 
 async function handle(request,env,ctx){
@@ -241,4 +263,17 @@ async function handle(request,env,ctx){
   ctx.waitUntil(cache.put(cacheKey,response.clone()).catch(()=>{}));return response;
  }catch{return json({error:"Η πηγή τιμών δεν απάντησε."},502)}
 }
-export default {fetch:handle};
+// The new feed supplements existing prices; never changes the inventory endpoint.
+async function fetchWithSupplement(request,env,ctx){
+ const url=new URL(request.url);
+ if(request.method!=="GET"||url.pathname!=="/api/prices"||(url.searchParams.get("fuel")||"95")!=="95"||env.FUELDADDY_ENABLED==="0")return handle(request,env,ctx);
+ const [primary,extra]=await Promise.all([handle(request,env,ctx),fuelDaddySupplement(request,env,ctx).catch(()=>null)]);
+ if(!extra)return primary;
+ if(primary.ok){
+  const payload=await primary.json();
+  if(Array.isArray(payload.stations))return json({...payload,fuelDaddy:extra},200,"public, max-age=300");
+ }
+ // Only use FuelDaddy's coordinates for matching against existing positions.
+ return json({mode:"api",source:"FuelDaddy supplement",city:"Πάτρα",capturedAt:extra.capturedAt,partial:true,stations:[],fuelDaddy:extra},200,"public, max-age=300");
+}
+export default {fetch:fetchWithSupplement};
