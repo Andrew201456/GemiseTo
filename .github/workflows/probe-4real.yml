@@ -1,4 +1,4 @@
-name: 4real price source check
+name: 4real price refresh
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: '37 */12 * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: fourreal-price-probe
   cancel-in-progress: false
@@ -21,7 +21,7 @@ jobs:
       - name: Install HTML parser
         run: python3 -m pip install beautifulsoup4==4.13.4
       - name: Test parser and check public price source
-        run: python3 scripts/probe_4real.py
+        run: python3 scripts/probe_4real.py --publish
       - name: Save diagnostic summary
         uses: actions/upload-artifact@v4
         with:
@@ -29,3 +29,12 @@ jobs:
           path: 4real-probe.json
           retention-days: 7
           if-no-files-found: error
+      - name: Publish validated observations
+        run: |
+          git add public/achaia-4real.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh 4real Achaia price observations"
+          git pull --rebase
+          git push
