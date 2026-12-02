@@ -4,11 +4,50 @@ import datetime as dt
 import json
 import urllib.parse
 import urllib.request
+import tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "public" / "achaia-stations-osm.json"
 QUERY = '[out:json][timeout:35];nwr["amenity"="fuel"](37.75,21.28,38.42,22.53);out center;'
 ENDPOINTS = ("https://overpass.private.coffee/api/interpreter",)
+def geofabrik_inventory():
+    import osmium
+    url = "https://download.geofabrik.de/europe/greece-latest.osm.pbf"
+    class Handler(osmium.SimpleHandler):
+        def __init__(self):
+            super().__init__()
+            self.elements = []
+        def node(self, node):
+            if node.tags.get("amenity") == "fuel" and node.location.valid():
+                lat, lon = node.location.lat, node.location.lon
+                if 37.75 <= lat <= 38.42 and 21.28 <= lon <= 22.53:
+                    self.elements.append({"type":"node","id":node.id,"lat":lat,"lon":lon,"tags":dict(node.tags)})
+        def way(self, way):
+            if way.tags.get("amenity") != "fuel":
+                return
+            coords = [(n.location.lat,n.location.lon) for n in way.nodes if n.location.valid()]
+            if not coords:
+                return
+            lat = sum(p[0] for p in coords)/len(coords)
+            lon = sum(p[1] for p in coords)/len(coords)
+            if 37.75 <= lat <= 38.42 and 21.28 <= lon <= 22.53:
+                self.elements.append({"type":"way","id":way.id,"center":{"lat":lat,"lon":lon},"tags":dict(way.tags)})
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp)/"greece.osm.pbf"
+        req = urllib.request.Request(url, headers={"User-Agent":"Kafsima-Station-Inventory/1.0"})
+        size = 0
+        with urllib.request.urlopen(req,timeout=60) as resp, path.open("wb") as out:
+            while True:
+                chunk = resp.read(1024*1024)
+                if not chunk: break
+                size += len(chunk)
+                if size > 600_000_000: raise ValueError("OSM extract exceeds size limit")
+                out.write(chunk)
+        handler = Handler()
+        handler.apply_file(str(path), locations=True, idx="flex_mem")
+        print("Geofabrik fuel points:",len(handler.elements))
+        return {"elements":handler.elements}
+
 def main():
     data = None
     for endpoint in ENDPOINTS:
@@ -23,7 +62,10 @@ def main():
         except (OSError, ValueError) as exc:
             print("Inventory endpoint unavailable:", type(exc).__name__, str(exc)[:180])
     if data is None:
-        raise SystemExit("No valid OSM inventory; previous file unchanged")
+        try:
+            data = geofabrik_inventory()
+        except Exception as exc:
+            raise SystemExit("Open station inventory unavailable; previous file unchanged: "+str(exc)[:180])
     rows = []
     for e in data["elements"]:
         tags = e.get("tags", {})
@@ -38,8 +80,8 @@ def main():
         typ, ident = e["type"], e["id"]
         brand = tags.get("brand:el") or tags.get("brand") or tags.get("operator") or tags.get("name") or ""
         name = tags.get("name:el") or tags.get("name") or brand or "Πρατήριο"
-        # Exclude non-Achaia known address regions from this bounding-box inventory
-        # and retain only location fields needed for matching, not private contacts.
+        # Retain only location fields. This is a regional bounding-box extract,
+        # not a list of all Achaia stations; app matches identities before use.
         rows.append({"id":f"osm-{typ}-{ident}","name":name,"brand":brand,
                      "street":tags.get("addr:street",""),"number":tags.get("addr:housenumber",""),
                      "city":tags.get("addr:city") or tags.get("addr:place") or tags.get("addr:village") or "",
