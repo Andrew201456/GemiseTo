@@ -128,7 +128,8 @@ function fuelDaddyAmount(value){
 }
 function fuelDaddyGrade(value){
  const k=fuelDaddyText(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9\u0370-\u03ff]/g,"");
- const known={unleaded95:"95",95:"95",unleaded98:"98",98:"98",unleaded100:"100",100:"100",diesel:"diesel",dieselextra:"premiumdiesel",premiumdiesel:"premiumdiesel",extradiesel:"premiumdiesel",dieselpremium:"premiumdiesel",autogaslpg:"lpg",autogas:"lpg",lpg:"lpg",dieselκίνησης:"diesel",πετρελαιοκινησης:"diesel",υγραεριοκινησης:"lpg",υγραεριο:"lpg"};
+ // FuelDaddy returned FuelType=2 for all 49 rows of the explicit unleaded100 request.
+ const known={2:"100",unleaded95:"95",95:"95",unleaded98:"98",98:"98",unleaded100:"100",100:"100",diesel:"diesel",dieselextra:"premiumdiesel",premiumdiesel:"premiumdiesel",extradiesel:"premiumdiesel",dieselpremium:"premiumdiesel",autogaslpg:"lpg",autogas:"lpg",lpg:"lpg",dieselκίνησης:"diesel",πετρελαιοκινησης:"diesel",υγραεριοκινησης:"lpg",υγραεριο:"lpg"};
  if(known[k])return known[k];
  if(/(?:heating|θερμανσ|kerosene|cng|lng|unleadedplus|super)/.test(k))return "other";
  if(/diesel|πετρελαιο/.test(k))return /premium|extra|ενισχυμεν/.test(k)?"premiumdiesel":"diesel";
@@ -197,12 +198,12 @@ function fuelDaddyProbeResult(content,fuel="95"){
  const stations=[...byId.values()];
  for(const st of stations){if(st.prices[fuel]){const group=brands.get(st.brand)||brands.get("Χωρίς σήμα");if(group)group.priced++}}
  const accepted=stations.filter(st=>st.prices[fuel]).length;
- return {ok:accepted>0,status:accepted?"station-data":"no-validated-stations",returned:rows.length,validated:stations.length,accepted,unpriced:stations.length-accepted,rated:stations.filter(st=>st.rating).length,clustered:false,hasTimestamp:stations.some(st=>Boolean(st.prices[fuel]?.sourceTime)),hasAddress:rows.some(p=>Boolean(p?.Address||p?.Street||p?.CompanyAddress||p?.FullAddress)),fields:rows.length?Object.keys(rows.find(p=>p&&typeof p==="object")||{}).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol|AverageRating|TotalRatings)$/.test(k)):[],diagnostics:{...stats,grades:Object.fromEntries(grades),brands:Object.fromEntries(brands)},snapshot:accepted?{mode:"api",source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",city:"Πάτρα",capturedAt,declarationDatesVerified:false,partial:true,stations}:null};
+ return {ok:accepted>0,status:accepted?"station-data":rows.length?"no-validated-stations":"no-stations-returned",returned:rows.length,validated:stations.length,accepted,unpriced:stations.length-accepted,rated:stations.filter(st=>st.rating).length,clustered:false,hasTimestamp:stations.some(st=>Boolean(st.prices[fuel]?.sourceTime)),hasAddress:rows.some(p=>Boolean(p?.Address||p?.Street||p?.CompanyAddress||p?.FullAddress)),fields:rows.length?Object.keys(rows.find(p=>p&&typeof p==="object")||{}).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol|AverageRating|TotalRatings)$/.test(k)):[],diagnostics:{...stats,grades:Object.fromEntries(grades),brands:Object.fromEntries(brands)},snapshot:accepted?{mode:"api",source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",city:"Πάτρα",capturedAt,declarationDatesVerified:false,partial:true,stations}:null};
 }
 async function fuelDaddyResult(request,ctx,fuel="95"){
  if(!Object.hasOwn(fuelDaddyCodes,fuel))return {ok:false,status:"unsupported-fuel",fuel};
  const origin=new URL(request.url).origin,cache=caches.default;
- const key=new Request(origin+"/api/_fueldaddy_v7?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v7?fuel="+fuel);
+ const key=new Request(origin+"/api/_fueldaddy_v8?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v8?fuel="+fuel);
  try{const hit=await cache.match(key);if(hit)return {...await hit.json(),cached:true}}catch{}
  if(fuelDaddyProbePending.has(fuel))return fuelDaddyProbePending.get(fuel);
  const task=(async()=>{
