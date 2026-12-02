@@ -414,7 +414,7 @@ function pumperlyTarget(incoming,rows){
  if(mapped.length&&mapped.every(r=>near(r,mapped[0])||r===mapped[0]))return mapped[0];
  return null;
 }
-function buildInventory(){
+function buildPrimaryInventory(){
  if(data?.source!=='Pumperly')return buildLegacyInventory();
  // Preserve the complete pre-existing station inventory and its coordinates.
  const rows=buildLegacyInventory(null,[]),incoming=validRows();
@@ -452,6 +452,34 @@ function buildInventory(){
  return rows;
 }
 
+// FuelDaddy returns a station identifier, brand and position, not an address.
+function fuelDaddyMatch(station,feed){
+ if(!hasLocation(station)||!Array.isArray(feed?.stations))return null;
+ const brand=stationBrand(station);
+ if(brand===independentBrand)return null;
+ const close=(a,b)=>hasLocation(a)&&hasLocation(b)&&Math.hypot((a.lat-b.lat)*111000,(a.lon-b.lon)*87000)<=25;
+ const matches=feed.stations.filter(p=>stationBrand(p)===brand&&close(station,p));
+ if(matches.length!==1)return null;
+ // A station must be the unique existing candidate for the provider's point.
+ const base=buildLegacyInventory(null,[]);
+ const targets=base.filter(r=>stationBrand(r)===brand&&close(r,matches[0]));
+ if(targets.length!==1||!close(targets[0],station))return null;
+ return matches[0]
+}
+function buildInventory(){
+ const rows=buildPrimaryInventory(),feed=data?.fuelDaddy;
+ if(fuel!=='95'||feed?.source!=='FuelDaddy')return rows;
+ for(const r of rows){
+  if(r.hasPrice&&!r.isHistorical)continue;
+  const st=fuelDaddyMatch(r,feed),p=st?.prices?.[fuel];
+  if(!priceOK(p)||p.historical)continue;
+  const stale=Boolean(feed.stale)||!Number.isFinite(Date.parse(feed.capturedAt))||Date.now()-Date.parse(feed.capturedAt)>86400000;
+  if(stale&&r.hasPrice)continue;
+  Object.assign(r,{amount:p.amount,updatedAt:null,observedAt:p.observedAt,sourceTime:p.sourceTime,source:'FuelDaddy',sourceUrl:p.sourceUrl,hasPrice:true,isHistorical:stale,prices:{...r.prices,[fuel]:p}});
+ }
+ return rows
+}
+
 // Fetch the existing per-fuel endpoints on demand; never fabricate station prices.
 const popupFeeds=new Map(),popupTTL=5*60*1000;
 const popupFuelTypes=[...fuelTypes,['superdiesel','Super Diesel'],['super','Super']];
@@ -467,6 +495,7 @@ function readPopupFeed(k){
  popupFeeds.set(k,entry);return entry.promise
 }
 function catalogStation(station,d){
+ if(d?.source==='FuelDaddy')return fuelDaddyMatch(station,d);
  const rows=d?.stations;if(!Array.isArray(rows))return null;
  if(d.source==='Pumperly'){
   const legacy=buildLegacyInventory(null,[]);
@@ -486,8 +515,8 @@ function catalogOffer(station,snapshots,k){
   const st=catalogStation(station,d);if(!st)continue;
   const p=st.prices?.[k],products=Array.isArray(st.products)?st.products.filter(x=>x.fuel===k&&priceOK(x)):[];
   const entries=products.length?products:priceOK(p)?[p]:[];if(!entries.length)continue;
-  const historical=d.mode==='snapshot'||Boolean(d.stale)||Boolean(d.manualOfficial)||(d.mode==='api'&&Number.isFinite(Date.parse(d.capturedAt))&&Date.now()-Date.parse(d.capturedAt)>86400000);
-  const priority=historical?(d.manualOfficial?1:0):2;
+  const historical=entries.every(p=>p.historical)||d.mode==='snapshot'||Boolean(d.stale)||Boolean(d.manualOfficial)||(d.mode==='api'&&Number.isFinite(Date.parse(d.capturedAt))&&Date.now()-Date.parse(d.capturedAt)>86400000);
+  const priority=historical?(d.manualOfficial?1:0):d.source==='FuelDaddy'?1.5:2;
   const stamp=Math.max(0,...entries.map(x=>Date.parse(x.updatedAt||x.observedAt||d.capturedAt)||0));
   offers.push({entries,historical,priority,stamp})
  }
@@ -504,8 +533,8 @@ function drawCatalog(station,table,note,snapshots,loading){
   for(const p of offer.entries){
    const value=el('div','catalog-value',priceFmt.format(p.amount)+' €');
    if(p.product&&norm(p.product)!==norm(label))value.prepend(el('small','catalog-product',p.product));
-   const date=p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):p.observedAt?(p.source==='Pumperly'?'Επιβεβαίωση Pumperly ':p.source==='4real.gr'?'Λήψη 4real ':'Λήψη ')+dateLabel(p.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση';
-   value.append(el('small','catalog-date',(offer.historical?'Παλιά τιμή · ':'')+date));values.append(value)
+   const date=p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):p.observedAt?(p.source==='Pumperly'?'Επιβεβαίωση Pumperly ':p.source==='4real.gr'?'Λήψη 4real ':p.source==='FuelDaddy'?'Λήψη FuelDaddy ':'Λήψη ')+dateLabel(p.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση';
+   value.append(el('small','catalog-date',(offer.historical?'Παλιά τιμή · ':'')+date+(p.source==='FuelDaddy'&&p.sourceTime?' · '+p.sourceTime:'')));values.append(value)
   }
   row.append(info,values);table.append(row)
  }
@@ -519,11 +548,11 @@ function makeCatalog(station,withHeader=true){
  if(withHeader){const link=el('a','popup-directions','Οδηγίες ↗');link.href=stationDirections(station);link.target='_blank';link.rel='noopener noreferrer';pop.append(link)}
  let version=0;
  const load=async(onDone)=>{
-  const v=++version,local=[data,data?.supplementary,officialCapture,seed].filter(Boolean);
+  const v=++version,local=[data,data?.supplementary,data?.fuelDaddy,officialCapture,seed].filter(Boolean);
   drawCatalog(station,table,note,local,true);
   const grades=[...new Set([...availableFuels,'95','diesel','lpg'])].filter(k=>validFuels.includes(k));
   const results=await Promise.all(grades.map(readPopupFeed));if(v!==version)return;
-  drawCatalog(station,table,note,[...results.flatMap(d=>d?[d,d.supplementary].filter(Boolean):[]),...local],false);if(onDone)onDone()
+  drawCatalog(station,table,note,[...results.flatMap(d=>d?[d,d.supplementary,d.fuelDaddy].filter(Boolean):[]),...local],false);if(onDone)onDone()
  };
  return {pop,load}
 }
@@ -564,7 +593,7 @@ function render(){
   info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
-  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
+  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη FuelDaddy ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
   info.append(el('time','',label+(!hasLocation(s)?(s.locationUnverified?' · Μη επιβεβαιωμένη θέση':' · Άγνωστη θέση'):'')));
   const value=s.hasPrice?s.amount:null;right.append(el('div','price',Number.isFinite(value)?priceFmt.format(value)+' €':'—'));
   if(fuelMap&&hasLocation(s)){const b=el('button','show-map','Χάρτης');b.type='button';b.onclick=()=>focusStation(String(s.id));right.append(b)}
@@ -586,6 +615,10 @@ function syncTime(value,includeDate=false){
 }
 function describeSync(d,selected,now=Date.now()){
  const count=(d?.stations||[]).filter(s=>{const p=s.prices?.[selected]?.amount;return typeof p==='number'&&Number.isFinite(p)&&p>0}).length;
+ if(d?.fuelDaddy?.stations?.length&&selected===fuel){
+  const rows=buildInventory().filter(r=>r.hasPrice),additional=rows.filter(r=>r.source==='FuelDaddy').length;
+  if(additional)return {state:'success',title:'Οι τιμές φορτώθηκαν',detail:rows.length+' πρατήρια · +'+additional+' FuelDaddy · έλεγχος '+syncTime(now)};
+ }
  if(!count)return {state:'error',title:'Αποτυχία ενημέρωσης',detail:'Δεν υπάρχουν διαθέσιμες τιμές'};
  const source=d.source==='Pumperly'?'Pumperly':d.source==='4real.gr'?'4real':d.manualOfficial?'Παρατηρητήριο':String(d.source||'Προηγούμενη πηγή');
  const stamp=Date.parse(d.capturedAt),age=now-stamp;
@@ -615,9 +648,9 @@ async function load(){
   const response=await fetch('/api/prices?fuel='+encodeURIComponent(selected),{signal,cache:'no-cache'});
   if(!response.ok)throw Error('offline');
   const next=await response.json();
-  if(!Array.isArray(next.stations)||next.mode!=='api'||!next.stations.some(st=>st.prices?.[selected]))throw Error('invalid');
+  if(!Array.isArray(next.stations)||next.mode!=='api'||!next.stations.some(st=>st.prices?.[selected])&&!next.fuelDaddy?.stations?.some(st=>st.prices?.[selected]))throw Error('invalid');
   if(seq!==sequence||signal.aborted)return;
-  if(canImport&&(!['4real.gr','Pumperly'].includes(next.source)||next.stale)){await useImport();return}
+  if(canImport&&(!['4real.gr','Pumperly','FuelDaddy supplement'].includes(next.source)||next.stale)){await useImport();return}
   data=next;rememberPopupFeed(selected,next);
   if(next.source==='Pumperly'){
    markStatus('Pumperly · Πάτρα · '+(next.stale?'Παλιά επιβεβαίωση ':'Επιβεβαίωση ')+dateLabel(next.capturedAt)+' · μερική κάλυψη',!next.stale);
