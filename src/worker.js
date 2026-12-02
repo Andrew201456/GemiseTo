@@ -137,6 +137,17 @@ function fuelDaddyGrade(value){
  if(octane?.length===1&&/unleaded|petrol|gasoline|αμολυβδ|βενζιν|octane|οκταν|ron/.test(k))return octane[0];
  return null;
 }
+function fuelDaddyRating(p){
+ if(p.AverageRating==null||p.TotalRatings==null)return null;
+ const a=fuelDaddyText(p.AverageRating),n=fuelDaddyText(p.TotalRatings);
+ if(!/^\d(?:[.,]\d+)?$/.test(a)||!/^\d+$/.test(n))return null;
+ const average=Number(a.replace(",",".")),count=Number(n);
+ return Number.isFinite(average)&&average>0&&average<=5&&Number.isSafeInteger(count)&&count>0?{average,count}:null;
+}
+function fuelDaddyStationLink(p){
+ const raw=String(p.InternalUrl||"").trim();if(!raw||raw.length>500)return null;
+ try{const u=new URL(raw,"https://www.fueldaddy.gr/");if(u.protocol!=="https:"||!["www.fueldaddy.gr","fueldaddy.gr"].includes(u.hostname)||u.port||u.username||u.password||u.pathname==="/"||/^\/(?:en\/|el\/)?(?:api|map|account|login|home)(?:\/|$)/i.test(u.pathname))return null;u.search="";u.hash="";return u.href}catch{return null}
+}
 function fuelDaddyProbeResult(content,fuel="95"){
  if(!Object.hasOwn(fuelDaddyCodes,fuel)||!content||typeof content!=="object")return {ok:false,status:"invalid-response"};
  if(content.ShowLimitReachedPopUp===true||content.ShowLimitReachedPopUp==="true")return {ok:false,status:"provider-limit"};
@@ -168,9 +179,12 @@ function fuelDaddyProbeResult(content,fuel="95"){
   const sourceTime=fuelDaddyText(p.TimeUpdatedString).replace(/\s+/g," ").slice(0,100);
   const old=/\b(?:[2-9]|\d{2,})\s*(?:days?|weeks?|months?|years?)\b|\b(?:weeks?|months?|years?)\s+ago\b/i.test(sourceTime);
   const price=valid?{amount,updatedAt:null,observedAt:capturedAt,sourceTime,source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",historical:old}:null;
+  const rating=fuelDaddyRating(p),stationUrl=fuelDaddyStationLink(p);
   const key="fueldaddy-"+id,previous=byId.get(key);
   if(previous){
    stats.duplicates++;
+   if(!previous.rating&&rating)previous.rating=rating;
+   if(!previous.stationUrl&&stationUrl)previous.stationUrl=stationUrl;
    const prior=previous.prices[fuel];
    // A bad duplicate must not suppress a valid price; conflicting valid
    // prices for one ID/grade are not silently resolved by guessing.
@@ -178,17 +192,17 @@ function fuelDaddyProbeResult(content,fuel="95"){
    else if(!prior&&price&&!conflicts.has(key))previous.prices={[fuel]:price};
    continue
   }
-  byId.set(key,{id:key,name,brand:brand||"Ανεξάρτητο",lat,lon,prices:price?{[fuel]:price}:{}});
+  byId.set(key,{id:key,name,brand:brand||"Ανεξάρτητο",lat,lon,rating,stationUrl,prices:price?{[fuel]:price}:{}});
  }
  const stations=[...byId.values()];
  for(const st of stations){if(st.prices[fuel]){const group=brands.get(st.brand)||brands.get("Χωρίς σήμα");if(group)group.priced++}}
  const accepted=stations.filter(st=>st.prices[fuel]).length;
- return {ok:accepted>0,status:accepted?"station-data":"no-validated-stations",returned:rows.length,validated:stations.length,accepted,unpriced:stations.length-accepted,clustered:false,hasTimestamp:stations.some(st=>Boolean(st.prices[fuel]?.sourceTime)),hasAddress:rows.some(p=>Boolean(p?.Address||p?.Street||p?.CompanyAddress||p?.FullAddress)),fields:rows.length?Object.keys(rows.find(p=>p&&typeof p==="object")||{}).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol)$/.test(k)):[],diagnostics:{...stats,grades:Object.fromEntries(grades),brands:Object.fromEntries(brands)},snapshot:accepted?{mode:"api",source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",city:"Πάτρα",capturedAt,declarationDatesVerified:false,partial:true,stations}:null};
+ return {ok:accepted>0,status:accepted?"station-data":"no-validated-stations",returned:rows.length,validated:stations.length,accepted,unpriced:stations.length-accepted,rated:stations.filter(st=>st.rating).length,clustered:false,hasTimestamp:stations.some(st=>Boolean(st.prices[fuel]?.sourceTime)),hasAddress:rows.some(p=>Boolean(p?.Address||p?.Street||p?.CompanyAddress||p?.FullAddress)),fields:rows.length?Object.keys(rows.find(p=>p&&typeof p==="object")||{}).filter(k=>/^(GasStationGid|CompanyName|CompanyBrand|FuelPrice|FuelType|Latitude|Longtitude|TimeUpdatedString|Address|Street|CompanyAddress|FullAddress|InternalUrl|CurrencySymbol|AverageRating|TotalRatings)$/.test(k)):[],diagnostics:{...stats,grades:Object.fromEntries(grades),brands:Object.fromEntries(brands)},snapshot:accepted?{mode:"api",source:"FuelDaddy",sourceUrl:"https://www.fueldaddy.gr/patra-patreon-achaias-greece",city:"Πάτρα",capturedAt,declarationDatesVerified:false,partial:true,stations}:null};
 }
 async function fuelDaddyResult(request,ctx,fuel="95"){
  if(!Object.hasOwn(fuelDaddyCodes,fuel))return {ok:false,status:"unsupported-fuel",fuel};
  const origin=new URL(request.url).origin,cache=caches.default;
- const key=new Request(origin+"/api/_fueldaddy_v6?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v6?fuel="+fuel);
+ const key=new Request(origin+"/api/_fueldaddy_v7?fuel="+fuel),lastGood=new Request(origin+"/api/_fueldaddy_last_good_v7?fuel="+fuel);
  try{const hit=await cache.match(key);if(hit)return {...await hit.json(),cached:true}}catch{}
  if(fuelDaddyProbePending.has(fuel))return fuelDaddyProbePending.get(fuel);
  const task=(async()=>{
@@ -237,7 +251,7 @@ async function fuelDaddyResult(request,ctx,fuel="95"){
 async function fuelDaddyProbe(request,ctx){
  const selected=new URL(request.url).searchParams.get("fuel")||"95";
  const {snapshot,...diagnostic}=await fuelDaddyResult(request,ctx,selected);
- return json(diagnostic)
+ return json({...diagnostic,requestedFuelCode:fuelDaddyCodes[selected]||null})
 }
 async function fuelDaddySupplement(request,env,ctx){
  if(env.FUELDADDY_ENABLED==="0")return null;
