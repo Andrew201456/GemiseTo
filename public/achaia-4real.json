@@ -3,7 +3,7 @@
   "source": "4real.gr",
   "sourceUrl": "https://www.4real.gr/FuelPrices/public/times/achaia/brand",
   "city": "Αχαΐα",
-  "capturedAt": "2026-12-02T09:42:26.915453+00:00",
+  "capturedAt": "2026-12-02T09:47:28.677935+00:00",
   "declarationDatesVerified": false,
   "partial": true,
   "priceHash": "c0bb3e5e76b1f8843e6a3ac9a6846cd92db4a07bce4aa060d31ac9e3122baaa2",
@@ -18,7 +18,7 @@
         "diesel": {
           "amount": 2.129,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -31,12 +31,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.857,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -49,12 +49,12 @@
         "95": {
           "amount": 1.78,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.79,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -67,12 +67,12 @@
         "95": {
           "amount": 1.939,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.989,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -85,12 +85,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.259977,
@@ -106,17 +106,17 @@
         "95": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.805,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.205,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -129,12 +129,12 @@
         "95": {
           "amount": 1.887,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.918,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -147,17 +147,17 @@
         "95": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.898,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.298,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -170,12 +170,12 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2154685,
@@ -191,12 +191,12 @@
         "95": {
           "amount": 1.84,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.85,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -209,17 +209,17 @@
         "95": {
           "amount": 1.778,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.198,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -232,12 +232,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -250,12 +250,12 @@
         "95": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2306825,
@@ -271,12 +271,12 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -289,12 +289,12 @@
         "95": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.858,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -307,12 +307,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.999,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -325,12 +325,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2817768,
@@ -346,17 +346,17 @@
         "95": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.929,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.298,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -369,12 +369,12 @@
         "95": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -387,7 +387,7 @@
         "diesel": {
           "amount": 1.878,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2159781,
@@ -403,12 +403,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -421,12 +421,12 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -439,7 +439,7 @@
         "diesel": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -452,12 +452,12 @@
         "95": {
           "amount": 1.869,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -470,17 +470,17 @@
         "95": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.188,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -493,12 +493,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -511,12 +511,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2763012,
@@ -532,17 +532,17 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.319,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -555,12 +555,12 @@
         "95": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.959,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -573,12 +573,12 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -591,12 +591,12 @@
         "95": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2327739,
@@ -612,12 +612,12 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.889,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -630,12 +630,12 @@
         "95": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2130784,
@@ -651,12 +651,12 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.919,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2360999,
@@ -672,12 +672,12 @@
         "95": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.969,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -690,12 +690,12 @@
         "95": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -708,17 +708,17 @@
         "95": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2096404,
@@ -734,17 +734,17 @@
         "95": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2601176,
@@ -760,12 +760,12 @@
         "95": {
           "amount": 1.815,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2611909,
@@ -781,12 +781,12 @@
         "95": {
           "amount": 1.86,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.93,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -799,17 +799,17 @@
         "95": {
           "amount": 1.838,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.185,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.277151,
@@ -825,12 +825,12 @@
         "95": {
           "amount": 1.77,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.78,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2616261,
@@ -846,12 +846,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -864,12 +864,12 @@
         "95": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.828,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2131534,
@@ -885,12 +885,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.937,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -903,17 +903,17 @@
         "95": {
           "amount": 1.779,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "lpg": {
           "amount": 1.159,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -926,12 +926,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       }
     },
@@ -944,12 +944,12 @@
         "95": {
           "amount": 1.809,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         },
         "diesel": {
           "amount": 1.824,
           "updatedAt": null,
-          "observedAt": "2026-12-02T09:42:26.915453+00:00"
+          "observedAt": "2026-12-02T09:47:28.677935+00:00"
         }
       },
       "lat": 38.2224536,
