@@ -1,0 +1,31 @@
+name: 4real price source check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-4real.yml'
+      - 'scripts/probe_4real.py'
+  schedule:
+    - cron: '37 */12 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: fourreal-price-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install HTML parser
+        run: python3 -m pip install beautifulsoup4==4.13.4
+      - name: Test parser and check public price source
+        run: python3 scripts/probe_4real.py
+      - name: Save diagnostic summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: fourreal-diagnostics
+          path: 4real-probe.json
+          retention-days: 7
+          if-no-files-found: error
