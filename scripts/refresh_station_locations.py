@@ -8,7 +8,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "public" / "achaia-stations-osm.json"
 QUERY = '[out:json][timeout:35];nwr["amenity"="fuel"](37.75,21.28,38.42,22.53);out center;'
-ENDPOINTS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+ENDPOINTS = ("https://overpass.private.coffee/api/interpreter",)
 def main():
     data = None
     for endpoint in ENDPOINTS:
@@ -21,7 +21,7 @@ def main():
                 break
             data = None
         except (OSError, ValueError) as exc:
-            print("Inventory endpoint unavailable:", type(exc).__name__)
+            print("Inventory endpoint unavailable:", type(exc).__name__, str(exc)[:180])
     if data is None:
         raise SystemExit("No valid OSM inventory; previous file unchanged")
     rows = []
