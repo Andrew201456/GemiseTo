@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import unicodedata
+import urllib.parse
 import urllib.error
 import urllib.request
 import urllib.robotparser
@@ -31,7 +32,7 @@ def get(url):
             raise ValueError("Response too large")
         return raw, response.headers.get("Last-Modified")
 
-def check_robots():
+def check_robots(url=URL):
     parser = urllib.robotparser.RobotFileParser()
     try:
         raw, _ = get("https://www.4real.gr/robots.txt")
@@ -40,7 +41,7 @@ def check_robots():
             return
         raise
     parser.parse(raw.decode("utf-8-sig").splitlines())
-    if not parser.can_fetch(UA, URL):
+    if not parser.can_fetch(UA, url):
         raise PermissionError("robots.txt disallows collection")
 
 def clean(text):
@@ -210,11 +211,24 @@ def main():
     check_robots()
     raw, last_modified = get(URL)
     rows = parse(raw)
-    # Inspect only public markup for explicitly provided location attributes.
+    # A single public station link from the table, to inspect its location metadata.
     soup = BeautifulSoup(raw, "html.parser")
-    sample = next((tr for tr in soup.find_all("tr") if "Παπανδρέου 84" in tr.get_text(" ", strip=True) and len(tr.find_all("td", recursive=False)) == 8), None)
-    if sample:
-        print("Public station row location markup:", json.dumps([{ "tag": t.name, "attributes": {k:str(v)[:250] for k,v in t.attrs.items() if k.startswith("data-") or k in ("href","onclick","id","class")}} for t in [sample, *sample.find_all(True)] if t.attrs], ensure_ascii=False)[:1800])
+    link = soup.find("a", href=re.compile(r"^/FuelPrices/public/show-fuel-prices\?.*selected=\d+"))
+    if link:
+        selected = urllib.parse.urljoin(URL, link["href"])
+        try:
+            check_robots(selected)
+            detail, _ = get(selected)
+            doc = BeautifulSoup(detail, "html.parser")
+            scripts = [tag.get("src") for tag in doc.find_all("script") if tag.get("src")]
+            print("Public station page script paths:", json.dumps(scripts, ensure_ascii=False)[:1800])
+            for tag in doc.find_all("script"):
+                code = tag.string or ""
+                # Only extract geographic coordinate pairs and their immediate context.
+                for match in list(re.finditer(r"(?<!\d)3[678]\.\d{3,}\s*[,;]\s*2[12]\.\d{3,}", code))[:3]:
+                    print("Coordinate context:", code[max(0,match.start()-45):match.end()+45].replace("\n"," "))
+        except (ValueError, PermissionError, OSError) as exc:
+            print("Public detail unavailable:", type(exc).__name__)
     if not 100 <= len(rows) <= 350:
         raise ValueError("Unexpected number of station rows: " + str(len(rows)))
     report = summarize(rows, last_modified)
