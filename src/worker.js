@@ -1,6 +1,57 @@
 const fuels={"95":{fuel:"petrol_95_e5"},"98":{fuel:"petrol_98_e5"},"diesel":{fuelFamily:"diesel"},"lpg":{fuelFamily:"lpg"}};
 const json=(data,status=200,cache="no-store")=>Response.json(data,{status,headers:{"Cache-Control":cache,"X-Content-Type-Options":"nosniff"}});
-const visibleFuelTypes=["95","98","100","diesel","premiumdiesel","lpg"];
+const visibleFuelTypes=["95","98","100","98_100","diesel","premiumdiesel","lpg"];
+/* Small Patras-only pilot using the documented Pumperly integration API.
+ * No direct FuelGR scraper, geographic sweeps or persistent database imports.
+ * Set PUMPERLY_ENABLED=0 to disable this pilot.
+ */
+const pumperlyCodes={"95":"E5","98_100":"E5_98","diesel":"B7","lpg":"LPG"};
+const pumperlyTTL=3600;
+const pumperlyPending=new Map();
+const patrasCenter={lat:38.2466,lon:21.7346};
+function patrasDistance(lat,lon){
+ const rad=Math.PI/180,dlat=(lat-patrasCenter.lat)*rad,dlon=(lon-patrasCenter.lon)*rad;
+ const a=Math.sin(dlat/2)**2+Math.cos(lat*rad)*Math.cos(patrasCenter.lat*rad)*Math.sin(dlon/2)**2;
+ return 6371*2*Math.asin(Math.sqrt(Math.min(1,a)));
+}
+function parsePumperly(d,fuel,now=Date.now()){
+ if(d?.type!=="FeatureCollection"||!Array.isArray(d.features)||d.features.length>50)return null;
+ const rows=new Map();
+ for(const f of d.features){
+  const p=f?.properties,c=f?.geometry?.coordinates;
+  if(f?.type!=="Feature"||f.geometry?.type!=="Point"||!Array.isArray(c)||c.length<2||p?.country!=="GR"||p.fuelType!==pumperlyCodes[fuel]||p.currency!=="EUR")continue;
+  const [lon,lat]=c,amount=p.price,stamp=Date.parse(p.reportedAt);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||patrasDistance(lat,lon)>8||!Number.isFinite(amount)||amount<.1||amount>5||!Number.isFinite(stamp)||stamp>now+300000||typeof p.id!=="string"||!p.id.trim())continue;
+  const id="pumperly-"+p.id,observedAt=new Date(stamp).toISOString();
+  const old=rows.get(id);if(old&&Date.parse(old.prices[fuel].observedAt)>=stamp)continue;
+  rows.set(id,{id,name:String(p.brand||p.name||"Πρατήριο").slice(0,200),street:String(p.address||"").slice(0,300),city:String(p.city||"").slice(0,100),lat,lon,prices:{[fuel]:{amount,updatedAt:null,observedAt,source:"Pumperly",sourceUrl:"https://pumperly.com"}}});
+ }
+ if(!rows.size)return null;
+ // An old upstream confirmation must never be treated as a fresh declaration.
+ const all=[...rows.values()],fresh=all.filter(st=>now-Date.parse(st.prices[fuel].observedAt)<=86400000);
+ const stations=fresh.length?fresh:all;
+ const capturedAt=new Date(Math.min(...stations.map(st=>Date.parse(st.prices[fuel].observedAt)))).toISOString();
+ return {mode:"api",source:"Pumperly",sourceUrl:"https://pumperly.com",city:"Πάτρα (πιλοτικά, έως 8 km)",capturedAt,declarationDatesVerified:false,partial:true,stale:!fresh.length,stations};
+}
+async function pumperlySnapshot(request,env,ctx,fuel){
+ if(env.PUMPERLY_ENABLED==="0"||!Object.hasOwn(pumperlyCodes,fuel))return null;
+ const key=new Request(new URL(request.url).origin+"/api/_pumperly_patra_v1?fuel="+fuel),cache=caches.default;
+ try{const hit=await cache.match(key);if(hit){const d=await hit.json();return d?.stations?.length?{...d,stale:Date.now()-Date.parse(d.capturedAt)>86400000}:null}}catch{}
+ if(pumperlyPending.has(fuel))return pumperlyPending.get(fuel);
+ const task=(async()=>{
+  let result=null;
+  try{
+   const q=new URLSearchParams({lat:String(patrasCenter.lat),lon:String(patrasCenter.lon),radius_km:"8",fuel:pumperlyCodes[fuel],limit:"50"});
+   const res=await fetch("https://pumperly.com/api/stations/nearest?"+q,{headers:{Accept:"application/geo+json, application/json"},signal:AbortSignal.timeout(4500)});
+   if(res.ok)result=parsePumperly(await res.json(),fuel);
+  }catch{}
+  // Cache negative responses too; prevent repeated requests if unavailable.
+  try{ctx.waitUntil(cache.put(key,json(result||{stations:[]},200,"public, max-age="+(result?pumperlyTTL:600))).catch(()=>{}))}catch{}
+  return result;
+ })().finally(()=>pumperlyPending.delete(fuel));
+ pumperlyPending.set(fuel,task);return task;
+}
+
 function availableFuelTypes(snapshot){
  const rows=Array.isArray(snapshot?.stations)?snapshot.stations:[];
  return visibleFuelTypes.filter(fuel=>rows.some(s=>{const amount=s.prices?.[fuel]?.amount;return typeof amount==="number"&&Number.isFinite(amount)&&amount>0}));
@@ -30,8 +81,8 @@ async function fourrealSnapshot(request,env,ctx){
 }
 async function fuelCatalog(request,env,ctx){
  const origin=new URL(request.url).origin;
- const live=await fourrealSnapshot(request,env,ctx);
- const liveTypes=availableFuelTypes(live);
+ const [live,premium]=await Promise.all([fourrealSnapshot(request,env,ctx),pumperlySnapshot(request,env,ctx,"98_100")]);
+ const liveTypes=[...availableFuelTypes(live),...availableFuelTypes(premium)];
  for(const path of ["/patra-live.json","/patra.json"]){
   try{
    const response=await env.ASSETS.fetch(new Request(origin+path));
@@ -66,7 +117,9 @@ async function handle(request,env,ctx){
  if(url.pathname!=="/api/prices")return env.ASSETS.fetch(request);
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
  const fuel=url.searchParams.get("fuel")||"95";
- if(!["95","98","100","diesel","superdiesel","premiumdiesel","lpg"].includes(fuel))return json({error:"Άγνωστο καύσιμο"},400);
+ if(!["95","98","100","98_100","diesel","superdiesel","premiumdiesel","lpg"].includes(fuel))return json({error:"Άγνωστο καύσιμο"},400);
+ const pilot=await pumperlySnapshot(request,env,ctx,fuel);
+ if(pilot&&!pilot.stale)return json(pilot,200,"public, max-age=300");
  if(fourrealFuels.includes(fuel)){
   const snapshot=await fourrealSnapshot(request,env,ctx);
   if(snapshot){
@@ -87,6 +140,7 @@ async function handle(request,env,ctx){
    }
   }
  }catch{}
+ if(pilot)return json(pilot,200,"public, max-age=300");
  if(!Object.hasOwn(fuels,fuel))return json({error:"Δεν υπάρχει εγκεκριμένη ροή για αυτό το καύσιμο."},503);
  if(!env.PETROMAP_API_KEY)return json({error:"Δεν έχει ενεργοποιηθεί η αυτόματη ενημέρωση."},503);
  const cacheKey=new Request(url.origin+"/api/prices?fuel="+fuel);
