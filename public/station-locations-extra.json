@@ -1,0 +1,78 @@
+{
+  "source": "Individual published station-map links",
+  "checkedAt": "2026-12-02",
+  "stations": [
+    {
+      "id": "4real-de905454144a66b009e2",
+      "name": "SHELL",
+      "street": "Μεγάλου Αλεξάνδρου 99, Πάτρα",
+      "lat": 38.2200392,
+      "lon": 21.7482167,
+      "locationSource": "https://petromap.eu/el/station/shell-dimos-patreon-4c9ac8"
+    },
+    {
+      "id": "4real-75aa11f6a73c1ab3d88a",
+      "name": "SHELL",
+      "street": "Ε.Ο. Πατρών-Αθηνών 93, Πάτρα",
+      "lat": 38.2704886,
+      "lon": 21.756616,
+      "locationSource": "https://petromap.eu/el/station/shell-dimos-patreon-15603d"
+    },
+    {
+      "id": "4real-13d528580dfdd2d2d347",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Γεροκωστοπούλου 12, Πάτρα",
+      "lat": 38.2471168,
+      "lon": 21.7339269,
+      "locationSource": "https://petromap.eu/el/station/aegean-dimos-patreon-125dfa"
+    },
+    {
+      "id": "4real-21be02d65084813435f5",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Ε.Ο. Πατρών-Πύργου 1, Πάτρα",
+      "lat": 38.2056872,
+      "lon": 21.710961,
+      "locationSource": "https://petromap.eu/el/station/aegean-dimos-patreon-9a634d"
+    },
+    {
+      "id": "4real-6dc9247c40b573db5436",
+      "name": "ΑΙΓΑΙΟ (AEGEAN)",
+      "street": "Κανελλοπούλου 17, Πάτρα",
+      "lat": 38.2778466,
+      "lon": 21.7524718,
+      "locationSource": "https://petromap.eu/el/station/aegean-dimos-patreon-789c2a"
+    },
+    {
+      "id": "4real-95f31cc8fe6b510fe7b2",
+      "name": "BP",
+      "street": "Ε.Ο. Πατρών-Αθηνών 105, Πάτρα",
+      "lat": 38.2724112,
+      "lon": 21.7580236,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-551a8c"
+    },
+    {
+      "id": "4real-2b94b934b3f5e7461e1f",
+      "name": "BP",
+      "street": "Ε.Ο. Πατρών-Αθηνών 6, Πάτρα",
+      "lat": 38.2584838,
+      "lon": 21.7483477,
+      "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-50988f"
+    },
+    {
+      "id": "4real-66851fd7334aed74fe55",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ε.Ο. Πατρών-Αθηνών 130, Πάτρα",
+      "lat": 38.2727925,
+      "lon": 21.759191,
+      "locationSource": "https://petromap.eu/station/independent-dimos-patreon-14603c"
+    },
+    {
+      "id": "4real-eb50eed1cb738ab3b0db",
+      "name": "ΑΝΕΞΑΡΤΗΤΟ ΠΡΑΤΗΡΙΟ",
+      "street": "Ε.Ο. Πατρών-Αθηνών 152, Πάτρα",
+      "lat": 38.2750219,
+      "lon": 21.7615925,
+      "locationSource": "https://petromap.eu/station/independent-dimos-patreon-1705c6"
+    }
+  ]
+}
