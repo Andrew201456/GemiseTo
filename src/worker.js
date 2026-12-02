@@ -116,7 +116,7 @@ async function fuelCatalog(request,env,ctx){
  */
 const fuelDaddyCodes={"95":"unleaded95","98":"unleaded98","100":"unleaded100","diesel":"diesel","premiumdiesel":"dieselextra","lpg":"autogaslpg"};
 const fuelDaddyProbePending=new Map();
-const fuelDaddyProbeTTL=3600;
+const fuelDaddyProbeTTL=6*60*60; // Six-hour cache per fuel and cache location; reuse existing cache keys.
 // Normalize provider display strings without guessing a missing price.
 function fuelDaddyText(value){
  return String(value??"").replace(/<[^>]*>/g,"").replace(/&(?:nbsp|#160|#8239);/gi," ").replace(/&(?:euro|#8364|#x20ac);/gi,"€").trim();
