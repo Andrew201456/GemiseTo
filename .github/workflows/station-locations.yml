@@ -1,0 +1,30 @@
+name: Station coordinate inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/station-locations.yml'
+      - 'scripts/refresh_station_locations.py'
+  schedule:
+    - cron: '15 4 1 * *'
+permissions:
+  contents: write
+concurrency:
+  group: station-location-inventory
+  cancel-in-progress: false
+jobs:
+  locations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/refresh_station_locations.py
+      - name: Save coordinate inventory
+        run: |
+          git add public/achaia-stations-osm.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update OSM fuel station coordinates"
+          git pull --rebase
+          git push
