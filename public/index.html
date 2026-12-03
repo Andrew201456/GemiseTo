@@ -298,7 +298,7 @@ function updateBrandOptions(rows){
   const label=input.parentElement;label.classList.toggle('is-selected',input.checked);label.querySelector('.filter-brand-count').textContent=String(counts.get(k)||0);
  }
  $('brandFilterAll').checked=selectedBrands===null;$('brandFilterAll').indeterminate=selectedBrands!==null&&selectedBrands.size>0;
- $('brandFilterSummary').textContent=selectedBrands===null?'Πρατήρια: Όλα':selectedBrands.size===1?'Πρατήρια: '+(brandChoices.get([...selectedBrands][0])||'1 επιλογή'):'Πρατήρια: '+selectedBrands.size;
+ $('brandFilterSummary').textContent=selectedBrands===null?'Εταιρείες: Όλες':selectedBrands.size===1?'Εταιρεία: '+(brandChoices.get([...selectedBrands][0])||'1 επιλογή'):'Εταιρείες: '+selectedBrands.size;
 }
 function stationRating(s,withLink=false){
  const r=s.rating;if(!r||!Number.isFinite(r.average)||r.average<=0||r.average>5||!Number.isSafeInteger(r.count)||r.count<=0)return null;
