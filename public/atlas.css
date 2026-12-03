@@ -1633,3 +1633,153 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce) {
  .price-pin .pin-inner.pin-located {animation:none;transition:none}
 }
+
+
+/* Mobile-first visual reset: a flat, compact masthead, a two-control
+   toolbar and a focused station directory. Desktop is unchanged. */
+.mobile-stats-toggle {display:none}
+@media (max-width:819px) {
+ .app-header .brand .wordmark {font-size:1.2rem;line-height:1.05;font-weight:790;letter-spacing:-.05em}
+ .app-header .brand img {width:32px;height:32px;border-radius:9px}
+ .app-header .brand .last-update {font-size:.64rem;line-height:1.2;margin-top:3px}
+ .app-header :is(#mapTheme,#refresh) {width:40px;height:40px;min-height:40px;background:var(--ui-well);border:0;border-radius:12px}
+ .app-header .header-actions {gap:4px}
+ .app-header .glass-navigation .app-nav {
+  padding:0;gap:12px;border:0;border-radius:0;background:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ .app-header .glass-navigation .app-nav::before {display:none}
+ .app-header .glass-navigation .app-nav button {
+  position:relative;min-height:40px;padding:3px 2px 6px;border-radius:0;gap:5px;
+  background:transparent;font-size:.81rem;font-weight:650;line-height:1.2;color:var(--muted);
+ }
+ .app-header .glass-navigation .app-nav button[aria-pressed=true] {
+  background:transparent;color:var(--ink);font-weight:750;
+ }
+ .app-header .glass-navigation .app-nav button[aria-pressed=true]::after {
+  content:"";position:absolute;bottom:0;left:8px;right:8px;height:3px;border-radius:3px;background:var(--accent);
+ }
+ .app-header .glass-navigation .app-nav button svg {width:16px;height:16px}
+ .mobile-fuel-slot:not([hidden]) {width:clamp(124px,37vw,168px)}
+ .mobile-fuel-slot #compactFuel {
+  height:40px;min-height:40px;border:0;border-radius:10px;background:var(--ui-well);
+  padding:5px 8px;box-shadow:none;font-size:16px;font-weight:650;
+ }
+ #listView {
+  padding:0 12px 14px;background:var(--canvas);
+ }
+ #listView .list-tools {
+  display:flex;flex-direction:column;gap:8px;padding:11px 0 8px;margin:0;
+  background:var(--canvas);border:0;
+ }
+ #listView .list-head {gap:7px;margin:0}
+ #listView .list-head h2 {font-size:1.18rem;line-height:1.2;letter-spacing:-.04em}
+ #listView #listCount {font-size:.75rem;color:var(--muted);padding:0 2px}
+ #listView #stationScope {height:36px;font-size:16px;max-width:56%;background:var(--ui-well);border:0;border-radius:9px}
+ #listView .toolbar {gap:6px;min-width:0}
+ #listView .toolbar :is(input,select) {height:42px;min-height:42px;font-size:16px;border:0;border-radius:10px;background:var(--ui-well)}
+ #listView .toolbar select {width:min(43%,158px);padding-inline:7px}
+ #listView .station-search input {padding-left:34px}
+ #listView .station-search svg {left:11px}
+ #listView .list-filter-line {margin:0;gap:2px 8px}
+ #listView .price-filter {font-size:.76rem;min-height:28px}
+ #listView .list-filter-line .source {font-size:.62rem;line-height:1.35}
+ #listView .sample-warning {
+  background:transparent;padding:5px 0 8px;margin:0;font-size:.7rem;
+  border-radius:0;border-bottom:1px solid var(--ui-divider);
+ }
+ #listView .station-list {
+  grid-template-columns:1fr;gap:0;border-radius:15px;overflow:hidden;
+  background:var(--surface);
+ }
+ #listView .station {
+  position:relative;grid-template-columns:40px minmax(0,1fr) auto;align-items:start;
+  gap:7px 10px;padding:13px 10px 11px;border:0;border-bottom:1px solid var(--ui-divider);
+  background:transparent;border-radius:0;box-shadow:none;
+ }
+ #listView .station:last-child {border-bottom:0}
+ #listView .station-band-low::before {
+  content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 3px 3px 0;background:var(--ui-green);
+ }
+ #listView .list-logo {width:40px;height:40px;border-radius:10px}
+ #listView .station-name {font-size:.94rem;line-height:1.25;font-weight:770}
+ #listView .station-address {font-size:.75rem;margin-top:3px;line-height:1.4;font-weight:500}
+ #listView .station-product {font-size:.69rem;color:var(--muted);font-weight:500}
+ #listView .station time {font-size:.64rem;line-height:1.4;margin-top:4px}
+ #listView .station-quote {
+  min-width:65px;align-items:flex-end;gap:3px;padding:0 0 0 3px;box-shadow:none;
+  background:transparent;border:0;
+ }
+ #listView .station-quote .price {font-size:1.48rem;line-height:1;letter-spacing:-.055em;font-weight:800}
+ #listView .station-unit {font-size:.61rem}
+ #listView .station-price-tag {padding:2px 0;font-size:.59rem;background:transparent}
+ #listView .station-band-low .station-price-tag {background:transparent}
+ #listView .station-actions {grid-column:2/-1;gap:5px;padding:2px 0 0}
+ #listView .station-actions :is(a,button) {
+  min-height:40px;height:auto;padding:5px 3px;border:0;border-radius:9px;
+  background:var(--ui-well);font-size:.7rem;font-weight:650;gap:4px;
+ }
+ #listView .station-actions .map-link {background:var(--ui-action);color:var(--blue-ink)}
+ #listView .station-actions svg {width:14px;height:14px}
+ #listView .list-catalog {grid-column:1/-1;margin-top:2px;padding:9px;border-radius:11px}
+ #listView .directory-empty {border:0;background:transparent}
+ .station-sheet:not([hidden]) {border-radius:20px 20px 0 0;box-shadow:0 -8px 26px #00000035}
+ .station-sheet-header {padding-top:13px}
+}
+@media (max-width:819px) and (min-height:471px) {
+ body.compact-portrait .app-header {
+  grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "nav fuel";
+  gap:5px 12px;padding:max(4px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px));
+  border-bottom:0;
+ }
+ body.compact-portrait .app-header .glass-navigation {width:100%;justify-self:stretch}
+ body.compact-portrait .app-header .glass-navigation .app-nav {width:100%;gap:8px}
+ body.compact-portrait .app-header .glass-navigation .app-nav button {min-height:40px;font-size:.81rem;padding:3px 1px 6px;gap:5px}
+ body.compact-portrait .app-header .glass-navigation .app-nav button svg {width:15px;height:15px}
+ body.compact-portrait .workspace {padding:0;gap:0}
+ body.compact-portrait .market-panel {
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;gap:6px 8px;padding:5px max(12px,env(safe-area-inset-right,0px)) 9px max(12px,env(safe-area-inset-left,0px));
+  margin:0;border:0;border-radius:0;background:var(--canvas);box-shadow:none;
+ }
+ body.compact-portrait .market-panel:has(.brand-filter[open]) {z-index:25}
+ body.compact-portrait .map-filter-bar {display:block;position:static;margin:0;min-width:0}
+ body.compact-portrait .brand-filter {position:static;width:100%}
+ body.compact-portrait .map-filter-bar .brand-filter summary {
+  height:42px;min-height:42px;border:0;background:var(--ui-well);border-radius:10px;
+  padding:6px 9px;font-size:.78rem;
+ }
+ body.compact-portrait .brand-filter-menu {top:48px;left:12px;right:12px;max-height: min(52dvh,350px)}
+ body.compact-portrait .mobile-stats-toggle {
+  display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;min-width:0;
+  height:42px;padding:4px 9px;background:var(--ui-well);border:0;border-radius:10px;color:var(--ink);
+ }
+ .mobile-stats-copy {display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.05}
+ .mobile-stats-copy>small {font-size:.61rem;color:var(--muted);font-weight:600;white-space:nowrap}
+ .mobile-stats-copy strong {font-size:1.12rem;font-weight:800;color:var(--ui-green);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+ .mobile-stats-copy>span small {font-size:.61rem;color:var(--muted)}
+ .mobile-stats-toggle svg {width:16px;height:16px;color:var(--muted);transition:transform .18s ease}
+ .mobile-stats-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+ body.compact-portrait .market-stats {display:none;grid-column:1/-1;margin:0;padding:5px 0;background:var(--surface);border-radius:10px;gap:0}
+ body.compact-portrait.mobile-stats-expanded .market-stats {display:grid}
+ body.compact-portrait .market-stats .head-stat {min-height:39px}
+ body.compact-portrait .market-stats .head-stat small {font-size:.6rem}
+ body.compact-portrait[data-view=map] .map-card {margin:0;border:0;border-radius:0}
+ body.compact-portrait[data-view=map] .workspace {padding-bottom:env(safe-area-inset-bottom,0px)}
+ body.compact-portrait[data-view=list] .workspace {padding-bottom:env(safe-area-inset-bottom,0px)}
+ body.compact-portrait #listView .list-tools {padding-top:4px}
+}
+@media (max-width:365px) {
+ body.compact-portrait .app-header {column-gap:8px}
+ body.compact-portrait .app-header .glass-navigation .app-nav {gap:5px}
+ body.compact-portrait .app-header .glass-navigation .app-nav button {font-size:.76rem;gap:3px}
+ body.compact-portrait .app-header .glass-navigation .app-nav button svg {display:none}
+ .mobile-fuel-slot:not([hidden]) {width:124px}
+ #listView .station {grid-template-columns:35px minmax(0,1fr) auto;gap:6px 7px;padding:11px 8px}
+ #listView .list-logo {width:35px;height:35px}
+ #listView .station-quote .price {font-size:1.3rem}
+ #listView .station-actions {grid-column:1/-1}
+}
+@media (max-width:819px) and (prefers-reduced-motion:reduce) {
+ .mobile-stats-toggle svg {transition:none}
+}
