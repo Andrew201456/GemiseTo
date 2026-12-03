@@ -954,3 +954,79 @@ body[data-view=map] #mapView {animation:gemise-panel .20s ease-out}
  @keyframes gemise-sheet-in {from{transform:translateY(100%);opacity:.85}to{transform:translateY(0);opacity:1}}
 }
 @media (max-width:819px) and (prefers-reduced-motion:reduce) {.station-sheet:not([hidden]) {animation:none}}
+
+
+/* GemiseTo glass navigation: one always-available theme control alongside
+   the existing two-segment navigation, not over the map or directory. */
+:root {
+ --glass-shell:linear-gradient(155deg,#ffffffc9,#edf2f67d 46%,#dce7f1a6);
+ --glass-rim:#ffffffd9;
+ --glass-edge:#a9bfd455;
+ --glass-lens:linear-gradient(150deg,#ffffffee 0%,#ffffffa6 38%,#e0ecf7b3 70%,#ffffffd9);
+ --glass-lens-edge:#ffffffed;
+ --glass-specular:#ffffffef;
+ --glass-depth:0 4px 12px #2b4a6922,inset 0 1px 1px #ffffffdf,inset 0 -1px 2px #a4b9ce33;
+ --glass-ink:#214566;
+}
+body[data-map-theme=dark] {
+ --glass-shell:linear-gradient(155deg,#6585a139,#29445e3b 48%,#11273e7d);
+ --glass-rim:#c1def04a;
+ --glass-edge:#0c192d90;
+ --glass-lens:linear-gradient(150deg,#b2d8fa50 0%,#719bc636 34%,#2949618c 70%,#789dc04a);
+ --glass-lens-edge:#c6e4ff60;
+ --glass-specular:#c6e8ff80;
+ --glass-depth:0 5px 16px #00000030,inset 0 1px 1px #b4ddff43,inset 0 -1px 2px #07132280;
+ --glass-ink:#e0f1ff;
+}
+.glass-navigation {display:flex;align-items:center;gap:7px;min-width:0;justify-self:center}
+.glass-navigation .app-nav {
+ border:1px solid var(--glass-rim);border-radius:999px;background:var(--glass-shell);
+ box-shadow:var(--glass-depth);padding:4px;gap:3px;
+ -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+}
+.glass-navigation .app-nav::before {
+ box-sizing:border-box;border-radius:999px;background:var(--glass-lens);
+ border:1px solid var(--glass-lens-edge);width:calc((100% - 11px)/2);
+ box-shadow:0 2px 6px var(--glass-edge),inset 0 1px 1px var(--glass-specular),inset 0 -2px 4px var(--glass-edge);
+ transition:transform .32s cubic-bezier(.22,.85,.25,1.08);
+}
+.glass-navigation .app-nav button {border-radius:999px;font-weight:720;min-height:36px}
+.glass-navigation .app-nav button[aria-pressed=true] {color:var(--glass-ink)}
+.glass-theme {
+ position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;
+ padding:0;border:1px solid var(--glass-rim);border-radius:50%;
+ color:var(--glass-ink);background:var(--glass-shell);box-shadow:var(--glass-depth);
+ -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+ -webkit-tap-highlight-color:transparent;transition:transform .2s ease,box-shadow .2s ease;
+}
+.glass-theme::before {content:"";position:absolute;inset:2px;pointer-events:none;border-radius:50%;border-top:1px solid var(--glass-specular);opacity:.7}
+.glass-theme svg {width:19px;height:19px;transition:transform .22s ease}
+.glass-theme:active {transform:scale(.91)}
+@media (hover:hover) {.glass-theme:hover svg {transform:rotate(12deg) scale(1.08)}}
+@media (max-width:819px) {
+ .glass-navigation {gap:5px}
+ .glass-navigation .app-nav {padding:3px;gap:2px}
+ .glass-navigation .app-nav::before {width:calc((100% - 8px)/2)}
+ .glass-navigation .app-nav button {min-height:35px;padding-inline:7px}
+ .glass-theme {width:38px;height:38px}
+ .glass-theme svg {width:17px;height:17px}
+ .app-header .brand {min-width:0;gap:5px}
+ .app-header .brand .wordmark {font-size:clamp(.85rem,3.8vw,1.1rem)}
+}
+@media (max-width:390px) {
+ .glass-navigation .app-nav button svg {display:none}
+ .glass-navigation .app-nav button {padding-inline:6px}
+ .glass-navigation {gap:4px}
+ .glass-theme {width:35px;height:35px}
+ .app-header .brand img {width:27px;height:27px}
+ .app-header #refresh {width:34px;min-height:34px}
+}
+@media (max-width:350px) {
+ .app-header .brand img {display:none}
+ .glass-navigation .app-nav button {padding-inline:5px}
+ .app-header .brand .wordmark {font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce) {
+ .glass-navigation .app-nav::before,.glass-theme,.glass-theme svg {transition:none}
+ .glass-theme:active,.glass-theme:hover svg {transform:none}
+}
