@@ -281,8 +281,18 @@ body[data-map-theme=light] #mapTheme .theme-moon{display:inline}
  .leaflet-top.leaflet-left{top:48px}
 }
 @media(prefers-reduced-motion:reduce){.brand-filter[open] .brand-filter-menu{animation:none}.brand-option,.brand-filter summary,.map-controls button,.app-nav button,.station-actions button,.filter-done{transition:none}}
+/* Compact, real last-success timestamp; keep the primary controls unchanged. */
+.last-update{display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;color:#a6bad0;font-size:10px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.last-update svg{width:12px;height:12px;flex-shrink:0}
+.last-update time{color:#d5e4f2}
+@media(min-width:751px){.app-header .last-update{margin-left:4px;flex:0 0 auto}}
+@media(max-width:750px){
+ .app-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:5px;row-gap:2px}
+ .app-header .last-update{grid-column:1/-1;justify-self:end;padding-right:2px;font-size:10px}
+ .app-header .map-head-stats{min-width:0}
+}
 </style></head><body data-view="map" data-map-theme="dark">
-<header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><div class="map-head-stats" aria-label="Στατιστικά τιμών"><span class="head-count"><strong id="count">—</strong><small>Πρατήρια</small></span><span class="head-stat min-stat"><small>Min</small><strong id="min">—</strong></span><span class="head-stat avg-stat"><small>Μ.Ο.</small><strong id="avg">—</strong></span><span class="head-stat max-stat"><small>Max</small><strong id="max">—</strong></span></div><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button></header>
+<header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><div class="map-head-stats" aria-label="Στατιστικά τιμών"><span class="head-count"><strong id="count">—</strong><small>Πρατήρια</small></span><span class="head-stat min-stat"><small>Min</small><strong id="min">—</strong></span><span class="head-stat avg-stat"><small>Μ.Ο.</small><strong id="avg">—</strong></span><span class="head-stat max-stat"><small>Max</small><strong id="max">—</strong></span></div><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button><div class="last-update" id="lastUpdate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ενημέρωση: <time id="lastUpdateTime">—</time></span></div></header>
 <div id="syncStatus" class="sync-status" hidden data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
 <main><section class="summary-panel"><div class="fuel-selector"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div></div></section>
 <div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><div class="filter-menu-head"><div><strong>Πρατήρια</strong><small>Επίλεξε τις εταιρείες που θέλεις</small></div><button id="brandFilterDone" type="button" class="filter-done" aria-label="Κλείσιμο φίλτρων">✓</button></div><div class="filter-menu-actions"><label class="filter-all"><input id="brandFilterAll" type="checkbox" checked> Όλα</label><button id="brandFilterNone" type="button">Κανένα</button></div><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div><div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button id="mapTheme" type="button" aria-label="Φωτεινός χάρτης" title="Φωτεινός χάρτης" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
@@ -458,7 +468,7 @@ function stationRating(s,withLink=false){
  const r=s.rating;if(!r||!Number.isFinite(r.average)||r.average<=0||r.average>5||!Number.isSafeInteger(r.count)||r.count<=0)return null;
  const line=el('div','station-rating'),star=el('span','rating-star','★');star.setAttribute('aria-hidden','true');
  line.append(star,el('strong','',r.average.toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/5'),el('span','','('+r.count.toLocaleString('el-GR')+')'));
- line.title='Αξιολογήσεις FuelDaddy';
+ line.title='Αξιολογήσεις πρατηρίου';
  if(withLink&&s.stationUrl){try{const u=new URL(s.stationUrl);if(u.protocol==='https:'&&['www.fueldaddy.gr','fueldaddy.gr'].includes(u.hostname)){const a=el('a','review-link','Κριτικές ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';line.append(a)}}catch{}}
  return line;
 }
@@ -744,7 +754,7 @@ function drawCatalog(station,table,note,snapshots,loading){
   for(const p of offer.entries){
    const value=el('div','catalog-value',priceFmt.format(p.amount)+' €');
    if(p.product&&norm(p.product)!==norm(label))value.prepend(el('small','catalog-product',p.product));
-   const date=p.source==='FuelDaddy'&&p.sourceTime?'FuelDaddy · '+p.sourceTime:p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):p.observedAt?(p.source==='Pumperly'?'Επιβεβαίωση Pumperly ':p.source==='4real.gr'?'Λήψη 4real ':p.source==='FuelDaddy'?'Λήψη FuelDaddy ':'Λήψη ')+dateLabel(p.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση';
+   const date=p.source==='FuelDaddy'&&p.sourceTime?p.sourceTime:p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):p.observedAt?(p.source==='Pumperly'?'Επιβεβαίωση Pumperly ':p.source==='4real.gr'?'Λήψη 4real ':p.source==='FuelDaddy'?'Λήψη ':'Λήψη ')+dateLabel(p.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση';
    value.append(el('small','catalog-date',(offer.historical?'Παλιά τιμή · ':'')+date));values.append(value)
   }
   row.append(info,values);table.append(row)
@@ -865,7 +875,7 @@ function render(){
   info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));const rating=stationRating(s);if(rating)info.append(rating);
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
-  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.source==='FuelDaddy'&&s.prices?.[fuel]?.sourceTime?'FuelDaddy · '+s.prices[fuel].sourceTime:s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη FuelDaddy ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
+  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.source==='FuelDaddy'&&s.prices?.[fuel]?.sourceTime?s.prices[fuel].sourceTime:s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
   info.append(el('time','',label+(!hasLocation(s)?(s.locationUnverified?' · Μη επιβεβαιωμένη θέση':' · Άγνωστη θέση'):'')));
   const value=s.hasPrice?s.amount:null;right.append(el('div','price',Number.isFinite(value)?priceFmt.format(value)+' €':'—'));
   const actions=el('div','station-actions');
@@ -905,7 +915,15 @@ function describeSync(d,selected,now=Date.now()){
  if(count&&d?.mode==='api'&&!d.stale&&validStamp&&now-stamp<=86400000)return {state:'success'};
  return {state:'error'};
 }
+function updateLastUpdate(selected){
+ const stamp=readLastSuccessful(selected),time=$('lastUpdateTime'),wrap=$('lastUpdate');
+ const value=stamp?syncTime(stamp,true):'—';
+ time.textContent=value;
+ if(stamp)time.setAttribute('datetime',new Date(stamp).toISOString());else time.removeAttribute('datetime');
+ wrap.title=stamp?'Τελευταία επιτυχής λήψη τιμών για το επιλεγμένο καύσιμο: '+value:'Δεν υπάρχει προηγούμενη επιτυχής λήψη για το επιλεγμένο καύσιμο';
+}
 function showSync(state,title,detail=''){
+ updateLastUpdate(fuel);
  const e=$('syncStatus'),failed=state==='error'||state==='warning';
  e.dataset.state=failed?'error':state;e.hidden=!failed;
  if(failed){
@@ -920,7 +938,7 @@ function updateSync(d,selected){showSync(describeSync(d,selected).state)}
 function markStatus(message,live){for(const id of ['status','listStatus']){const dot=el('span','dot'+(live?' live':''));$(id).replaceChildren(dot,document.createTextNode(message))}}
 async function loadDirect(){
  lastDataCheck=Date.now();const seq=++sequence,selected=fuel;controller?.abort();controller=new AbortController();const signal=controller.signal;
- $('refresh').disabled=true;showSync('busy','Ενημέρωση FuelDaddy…');data=directFeeds.get(selected)||null;render();
+ $('refresh').disabled=true;showSync('busy','Ενημέρωση…');data=directFeeds.get(selected)||null;render();
  document.querySelectorAll('[data-fuel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fuel===fuel)));
  try{
   const response=await fetch('/api/prices?fuel='+encodeURIComponent(selected),{signal,cache:'no-cache'});
@@ -929,9 +947,9 @@ async function loadDirect(){
   if(next.source!=='FuelDaddy'||!Array.isArray(next.stations)||!next.stations.some(st=>priceOK(st.prices?.[selected])))throw Error('invalid');
   if(seq!==sequence||signal.aborted)return;
   data=next;directFeeds.set(selected,next);rememberPopupFeed(selected,next);
-  markStatus('FuelDaddy · '+dateLabel(next.capturedAt),!next.stale);
- }catch(e){if(signal.aborted||seq!==sequence)return;data=directFeeds.has(selected)?{...directFeeds.get(selected),stale:true}:null;markStatus('Μη διαθέσιμες τιμές FuelDaddy',false)}
- finally{if(seq===sequence){loadedFuel=selected;$('refresh').disabled=false;updateSync(data,selected);render();$('source').replaceChildren();const a=el('a','','FuelDaddy');a.href='https://www.fueldaddy.gr/patra-patreon-achaias-greece';a.target='_blank';a.rel='noopener noreferrer';$('source').append(document.createTextNode('Πηγή: '),a,document.createTextNode(' · Πιλοτικά, Πάτρα. Η ώρα λήψης δεν είναι ώρα δήλωσης.'))}}
+  markStatus('Λήψη · '+dateLabel(next.capturedAt),!next.stale);
+ }catch(e){if(signal.aborted||seq!==sequence)return;data=directFeeds.has(selected)?{...directFeeds.get(selected),stale:true}:null;markStatus('Μη διαθέσιμες τιμές',false)}
+ finally{if(seq===sequence){loadedFuel=selected;$('refresh').disabled=false;updateSync(data,selected);render();$('source').replaceChildren();const a=el('a','','Πηγή δεδομένων ↗');a.href='https://www.fueldaddy.gr/patra-patreon-achaias-greece';a.target='_blank';a.rel='noopener noreferrer';$('source').append(a,document.createTextNode(' · Η ώρα λήψης δεν είναι ώρα δήλωσης.'))}}
 }
 async function load(){
  if(fuelDaddyOnly)return loadDirect();
