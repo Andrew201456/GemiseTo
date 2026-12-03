@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-7"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-8"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -648,7 +648,13 @@ function render(){
  const filtered=rows.filter(s=>(!$('pricedOnly').checked||s.hasPrice)&&norm(s.name+' '+s.street+' '+(s.city||'')+' '+(s.operator||'')).includes(q));
  filtered.sort((a,b)=>Number(b.hasPrice)-Number(a.hasPrice)||(a.hasPrice&&b.hasPrice?(sort==='recent'?((Date.parse(b.updatedAt||b.observedAt)||0)-(Date.parse(a.updatedAt||a.observedAt)||0)||a.amount-b.amount):sort==='expensive'?b.amount-a.amount:a.amount-b.amount):a.name.localeCompare(b.name,'el')));
  $('listCount').textContent=String(filtered.length);renderBestPrices(rows,bands);renderFuelMap(rows,all,bands);
- const list=$('stations');list.replaceChildren();if(!filtered.length){list.append(el('div','empty','Δεν βρέθηκε πρατήριο.'));return}
+ const list=$('stations');list.replaceChildren();if(!filtered.length){
+  const empty=el('div','empty directory-empty'),symbol=el('span','empty-symbol','⌕');
+  symbol.setAttribute('aria-hidden','true');
+  empty.append(symbol,el('strong','','Δεν βρέθηκαν πρατήρια'),el('p','',q||$('pricedOnly').checked?'Δοκίμασε άλλη αναζήτηση ή άλλαξε τα φίλτρα.':'Δεν υπάρχουν αποτελέσματα για την τρέχουσα επιλογή.'));
+  if(q||$('pricedOnly').checked){const reset=el('button','empty-reset','Καθαρισμός αναζήτησης');reset.type='button';reset.onclick=()=>{$('query').value='';$('pricedOnly').checked=false;render();$('query').focus()};empty.append(reset)}
+  list.append(empty);return
+ }
  for(const s of filtered){
   const band=!s.hasPrice?'unknown':s.isHistorical?'historical':priceBand(s.amount,bands);
   const card=el('article','station station-band-'+band+(band==='unknown'?' no-price':band==='historical'?' historical':band==='low'?' cheapest':'')),info=el('div','station-info'),right=el('div','right station-quote');

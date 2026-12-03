@@ -776,3 +776,103 @@ body[data-map-theme=dark] {
  #listView .station-quote .price {font-size:1.12rem}
  #listView .station-actions :is(a,button) {font-size:.67rem;gap:4px}
 }
+
+
+/* Interaction polish. A moving selection pill, restrained lighting, and
+   responsive tactile controls. No changes to the tile layer or price pins. */
+:root {
+ --nav-track:#e8ecef;--nav-pill:#ffffff;--nav-pill-line:#d8e1e9;
+ --nav-active:#194778;--nav-shadow:0 2px 6px #19314b1c;
+ --control-sheen:#ffffff80;--ambient: #d7e8ee70;
+}
+body[data-map-theme=dark] {
+ --nav-track:#0e1c2b;--nav-pill:#29445c;--nav-pill-line:#45617a;
+ --nav-active:#e2f5ff;--nav-shadow:0 2px 8px #00000038;
+ --control-sheen:#b3d4ff0b;--ambient:#214a5945;
+}
+.app-nav {
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ background:var(--nav-track);gap:3px;padding:4px;
+ box-shadow:inset 0 1px 5px #00000012;
+}
+.app-nav::before {
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:4px;bottom:4px;left:4px;
+ width:calc((100% - 11px)/2);
+ background:linear-gradient(160deg,var(--control-sheen),transparent),var(--nav-pill);
+ border:1px solid var(--nav-pill-line);border-radius:10px;
+ box-shadow:var(--nav-shadow);transform:translateX(0);
+ transition:transform .28s cubic-bezier(.22,.75,.22,1);
+}
+body[data-view=list] .app-nav::before {transform:translateX(calc(100% + 3px))}
+.app-nav button {position:relative;justify-content:center;min-width:0;white-space:nowrap;box-shadow:none}
+.app-nav button[aria-pressed=true],body[data-map-theme=dark] .app-nav button[aria-pressed=true] {
+ background:transparent;color:var(--nav-active);box-shadow:none;
+}
+.app-nav button svg {transition:transform .22s ease}
+.app-nav button[aria-pressed=true] svg {transform:scale(1.07)}
+.workspace {background:radial-gradient(ellipse at 8% 2%,var(--ambient),transparent 54%),var(--canvas)}
+.market-panel {border-color:var(--border);box-shadow:var(--chrome-shadow),inset 0 1px 0 var(--control-sheen)}
+.market-stats .head-stat {box-shadow:inset 0 1px 0 var(--control-sheen)}
+.market-stats .min-stat .min-figure strong {text-shadow:0 1px 1px var(--stat-green-glow)}
+.brand-filter summary::after,.best-dock summary::after {transition:transform .19s ease}
+.brand-filter[open] .brand-filter-menu {animation:gemise-dropdown .18s ease-out both}
+.best-dock[open] .best-dock-body {animation:gemise-dropdown .18s ease-out both}
+@keyframes gemise-dropdown {from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gemise-panel {from{opacity:.82}to{opacity:1}}
+body[data-view=list] #listView {animation:gemise-panel .20s ease-out}
+body[data-view=map] #mapView {animation:gemise-panel .20s ease-out}
+#listView .station {
+ box-shadow:0 2px 7px #00000009,inset 0 1px 0 var(--control-sheen);
+}
+#listView .station-band-low {box-shadow:inset 3px 0 0 var(--green),0 3px 10px #0e593e13}
+#listView .station-quote {box-shadow:inset 0 1px 0 var(--control-sheen)}
+#listView .station-actions :is(a,button),.icon-button,.map-controls button,.tabs button {
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .13s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+#listView .station-actions :is(a,button):active,.tabs button:not(:disabled):active {transform:scale(.97)}
+#listView .list-catalog:not([hidden]) {animation:gemise-dropdown .16s ease-out both}
+#listView .price-filter {gap:6px;user-select:none}
+#listView .price-filter input[type=checkbox] {
+ appearance:none;width:29px;height:17px;border-radius:20px;position:relative;
+ border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:background .16s ease;
+}
+#listView .price-filter input[type=checkbox]::before {
+ content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;
+ border-radius:50%;background:var(--muted);transition:transform .16s ease,background .16s ease;
+}
+#listView .price-filter input[type=checkbox]:checked {background:var(--blue);border-color:var(--blue)}
+#listView .price-filter input[type=checkbox]:checked::before {transform:translateX(12px);background:white}
+#listView .directory-empty {
+ grid-column:1/-1;min-height:180px;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;gap:8px;
+}
+#listView .directory-empty strong {color:var(--ink);font-size:.92rem}
+#listView .directory-empty p {font-size:.75rem;color:var(--muted);max-width:290px}
+#listView .empty-symbol {
+ width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+ font-size:1.75rem;background:var(--blue-soft);color:var(--blue-ink);line-height:1;
+}
+#listView .empty-reset {border:1px solid var(--selected-border);background:var(--blue-soft);color:var(--blue-ink);border-radius:9px;padding:8px 12px;font-size:.74rem;font-weight:650}
+@media (hover:hover) {
+ .app-nav button:not([aria-pressed=true]):hover {color:var(--ink)}
+ .icon-button:not(:disabled):hover,.map-controls button:not(:disabled):hover {box-shadow:0 3px 12px #163a6126}
+ #listView .station-actions .map-link:hover {border-color:var(--hover-border);box-shadow:0 2px 6px #143c6a14}
+}
+@media (max-width:819px) {
+ .app-nav {padding:3px;gap:2px}
+ .app-nav::before {top:3px;bottom:3px;left:3px;width:calc((100% - 8px)/2);border-radius:9px}
+ body[data-view=list] .app-nav::before {transform:translateX(calc(100% + 2px))}
+ .app-nav button {padding-inline:6px}
+ .app-nav button svg {width:14px;height:14px}
+ #listView .station-actions :is(a,button) {min-height:39px}
+}
+@media (max-width:350px) {.app-nav button {padding-inline:4px}}
+@media (prefers-reduced-motion:reduce) {
+ .app-nav::before,.app-nav button svg,.brand-filter summary::after,.best-dock summary::after,
+ #listView .price-filter input[type=checkbox],#listView .price-filter input[type=checkbox]::before,
+ #listView .station-actions :is(a,button),.icon-button,.map-controls button,.tabs button {transition:none}
+ .brand-filter[open] .brand-filter-menu,.best-dock[open] .best-dock-body,
+ body[data-view=list] #listView,body[data-view=map] #mapView,#listView .list-catalog:not([hidden]) {animation:none}
+ #listView .station-actions :is(a,button):active,.tabs button:not(:disabled):active {transform:none}
+}
