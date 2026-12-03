@@ -337,6 +337,13 @@ async function fetchFuelDaddyOnly(request,env,ctx){
  if(url.pathname==="/api/stations")return json({source:"FuelDaddy",exclusive:true,stations:[]},200,"public, max-age=300");
  const fuel=url.searchParams.get("fuel")||"95";
  if(!Object.hasOwn(fuelDaddyCodes,fuel))return json({error:"Μη υποστηριζόμενο καύσιμο FuelDaddy",source:"FuelDaddy",exclusive:true},400);
+ if(fuel==="diesel"||fuel==="premiumdiesel"){
+  try{
+   const r=await env.ASSETS.fetch(new Request(url.origin+"/official-diesel-20261203.json"));
+   if(r.ok){const d=await r.json();if(d.manualOfficial===true&&Array.isArray(d.stations)&&d.stations.some(s=>Number.isFinite(s.prices?.[fuel]?.amount)))return json({...d,exclusive:true,stale:Date.now()-Date.parse(d.manualDate+"T23:59:59+02:00")>86400000},200,"public, max-age=300")}
+  }catch{}
+  return json({error:"Δεν είναι διαθέσιμη η προσωρινή εισαγωγή Diesel.",source:"Παρατηρητήριο Τιμών Υγρών Καυσίμων",exclusive:true},503);
+ }
  const d=await fuelDaddyResult(request,ctx,fuel);
  if(!d.snapshot?.stations?.length)return json({error:"Δεν επιβεβαιώθηκαν τιμές για αυτό το καύσιμο.",source:"FuelDaddy",exclusive:true,status:d.status},503);
  return json({...d.snapshot,exclusive:true,stale:Boolean(d.snapshot.stale)||Date.now()-Date.parse(d.snapshot.capturedAt)>86400000},200,"public, max-age=300");
