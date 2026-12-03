@@ -876,3 +876,29 @@ body[data-view=map] #mapView {animation:gemise-panel .20s ease-out}
  body[data-view=list] #listView,body[data-view=map] #mapView,#listView .list-catalog:not([hidden]) {animation:none}
  #listView .station-actions :is(a,button):active,.tabs button:not(:disabled):active {transform:none}
 }
+
+
+/* Mobile directory: one scroll surface for the filters and station list.
+   The app header remains accessible; the full-size map layout is untouched. */
+@media (max-width:819px) {
+ body[data-view=list] .workspace {
+  display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+ }
+ body[data-view=list] .market-panel {
+  margin-bottom:7px;overflow:visible;min-height:0;
+  overscroll-behavior-y:auto;
+ }
+ body[data-view=list] .layout {display:block;min-height:0;height:auto}
+ body[data-view=list] #listView {
+  overflow:visible;min-height:0;height:auto;overscroll-behavior-y:auto;
+  padding-bottom:12px;
+ }
+ body[data-view=list] #listView .list-tools {
+  position:relative;top:auto;
+ }
+ /* Keep a visible filter menu over the directory while it is open. */
+ body[data-view=list] .market-panel:has(.brand-filter[open]) {
+  position:relative;z-index:25;
+ }
+}
