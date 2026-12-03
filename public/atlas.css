@@ -428,3 +428,81 @@ body[data-map-theme=light] #listTheme .theme-moon {display:inline}
 .pin-logo {width:37px;height:37px;flex:0 0 37px;border-radius:4px}
 .pin-price {flex:0 0 17px;min-width:40px;max-width:42px;font-size:11px}
 .brand-mark .brand-image {padding:0;object-fit:contain;filter:none;background:#fff}
+
+/* Mobile refinement. Semantic prices in both themes, with iPhone safe-area clearance. */
+:root {
+ --stat-low-bg:#e8f7ed;--stat-low-fg:#11633d;--stat-low-line:#b4dcc3;
+ --stat-mid-bg:#edf2ff;--stat-mid-fg:#284b9c;--stat-mid-line:#c9d6f4;
+ --stat-high-bg:#fff0ee;--stat-high-fg:#a13239;--stat-high-line:#efc8c8;
+}
+body[data-map-theme=dark] {
+ --stat-low-bg:#163b31;--stat-low-fg:#a2e8bf;--stat-low-line:#346c55;
+ --stat-mid-bg:#203751;--stat-mid-fg:#aacfff;--stat-mid-line:#43668b;
+ --stat-high-bg:#3e2634;--stat-high-fg:#ffb1b8;--stat-high-line:#744553;
+}
+.market-stats .min-stat,body[data-map-theme=dark] .market-stats .min-stat {background:var(--stat-low-bg);color:var(--stat-low-fg);border:1px solid var(--stat-low-line)}
+.market-stats .avg-stat {background:var(--stat-mid-bg);color:var(--stat-mid-fg);border-color:var(--stat-mid-line)}
+.market-stats .max-stat {background:var(--stat-high-bg);color:var(--stat-high-fg);border-color:var(--stat-high-line)}
+.market-stats :is(.min-stat,.avg-stat,.max-stat) small,.market-stats .min-unit {color:inherit;opacity:.86}
+.market-stats .head-count strong {color:var(--ink)}
+.market-stats .head-stat strong {font-variant-numeric:tabular-nums}
+.station-panel,.market-panel,.best-dock-body,.brand-filter-menu {-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+@media (max-width:819px) {
+ .app-header {
+   padding-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));
+   padding-bottom:7px;column-gap:7px;row-gap:5px;
+ }
+ .brand img {width:32px;height:32px;border-radius:9px}
+ .brand strong {font-size:1rem;font-weight:750;line-height:1.2}
+ .brand #regionLabel {font-size:.64rem}
+ .app-nav {padding:3px;gap:2px;border-radius:13px}
+ .app-nav button {min-height:36px;border-radius:9px;white-space:nowrap}
+ .app-nav button[aria-pressed=true] {background:var(--blue-soft);color:var(--blue-ink)}
+ .icon-button {border-radius:11px}
+ .last-update {font-size:.66rem;gap:4px;line-height:1.2}
+ .workspace {gap:7px;padding-top:7px}
+ .market-panel {padding:8px;border-radius:15px;box-shadow:none}
+ .map-filter-bar {gap:6px;grid-template-columns:1.12fr 1fr}
+ #compactFuel,.brand-filter summary {min-height:40px;border-radius:11px;font-size:.81rem;font-weight:650;background:var(--canvas)}
+ #compactFuel {font-size:16px;padding:7px 8px;letter-spacing:-.025em}
+ .brand-filter summary {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .brand-filter-menu {left:0;right:0;border-radius:15px;padding:11px;max-height: min(52dvh,360px)}
+ .brand-option {min-height:48px;border-radius:10px;grid-template-columns:27px minmax(0,1fr);gap:5px}
+ .filter-logo {width:27px;height:27px}
+ .filter-brand-name {font-size:.72rem}
+ .market-stats {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+ .market-stats .head-stat {min-height:53px;padding:6px 5px;border-radius:10px;justify-content:center;align-items:center;text-align:center;gap:3px;line-height:1.15}
+ .market-stats .head-stat small {font-size:clamp(.53rem,2.4vw,.64rem);font-weight:650;white-space:nowrap;letter-spacing:-.02em}
+ .market-stats .head-stat strong {font-size:clamp(.96rem,4.2vw,1.15rem);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.03em}
+ .market-stats .min-figure {display:block}
+ .market-stats .min-unit {display:none}
+ .map-card,.station-panel {border-radius:15px}
+ .map-controls {top:9px;right:9px;gap:5px}
+ .map-controls button {width:39px;height:39px;border-radius:11px}
+ .map-meta {font-size:.61rem;padding:5px 8px}
+ .best-dock>summary {min-height:40px;border-radius:12px}
+ .best-dock-body {border-radius:15px}
+ .station-panel {padding:0 8px 10px}
+ .list-tools {padding:9px 0 7px}
+ .station-list {gap:5px}
+ .station {padding:8px 7px;grid-template-columns:37px minmax(0,1fr) auto;gap:7px;border-radius:11px}
+ .list-logo {width:37px;height:37px}
+ .station-name {font-size:.8rem;line-height:1.25}
+ .station .price {font-size:1.12rem}
+ .station-actions :is(a,button) {width:32px;height:34px;border-radius:8px}
+}
+@media (max-width:819px) and (display-mode:standalone) and (orientation:portrait) {
+ .app-header {padding-top:max(36px,calc(env(safe-area-inset-top,0px) + 14px))}
+}
+@media (max-width:350px) {
+ .app-header {column-gap:4px;padding-inline:6px}
+ .brand {gap:4px}.brand img {width:27px;height:27px}.brand strong {font-size:.87rem}
+ .app-nav button {padding:5px 4px;font-size:.65rem}
+ .market-stats {gap:3px}.market-stats .head-stat {padding-inline:3px}
+ .market-panel {padding:6px}.market-stats .head-stat small {font-size:.53rem}
+ #compactFuel {font-size:14px}
+}
+@media (max-height:470px) and (max-width:819px) {
+ .app-header {padding-top:max(7px,calc(env(safe-area-inset-top,0px) + 5px))}
+ .market-stats .head-stat {min-height:41px;padding:4px}
+}
