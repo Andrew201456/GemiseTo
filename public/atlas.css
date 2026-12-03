@@ -363,3 +363,62 @@ body[data-map-theme=light] #mapTheme .theme-moon {display:inline}
   .desktop-rankings .best-row:hover {background:var(--blue-soft)}
   body[data-view=list] .desktop-rankings {display:none}
 }
+
+/* Unified appearance: map, sidebar, filters, list, popups and browser chrome. */
+:root {
+  --app-font:"Noto Sans",Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --station-surface:#fafaf7;--station-cheap:#f1f8f2;--station-cheap-border:#b9daca;
+  --selected-border:#b7c8f2;--hover-border:#9eb4e8;--notice:#98501e;
+  --error-bg:#fae9e9;--error-border:#eccace;--error-ink:#842334;
+  --star:#99630a;--map-credit-bg:#fffefae6;--pin-green:#15714d;--pin-red:#a5363c;
+}
+html:has(body[data-map-theme=dark]) {color-scheme:dark;background:#0b1422}
+body[data-map-theme=dark] {
+  color-scheme:dark;
+  --canvas:#0b1422;--surface:#142235;--ink:#e7eff8;--muted:#a6bad0;--border:#30465e;
+  --blue:#315d9c;--blue-ink:#a9d2ff;--blue-soft:#203b56;--green:#9be5b9;--red:#ffa3a8;
+  --shadow:0 12px 30px #00000036;--station-surface:#18293c;--station-cheap:#1a3534;
+  --station-cheap-border:#3b6b5b;--selected-border:#52769b;--hover-border:#6d93b5;
+  --notice:#edbb88;--error-bg:#3a202c;--error-border:#73434f;--error-ink:#ffc0c5;
+  --star:#f4c368;--map-credit-bg:#142235e6;
+}
+body {font-family:var(--app-font);font-weight:400}
+button,input,select,summary {font-family:inherit}
+#fuelMap,.leaflet-container,.leaflet-popup-content,.leaflet-tooltip {font-family:var(--app-font)}
+.brand strong,.market-panel h1,.list-head h2,.head-stat strong,.price {letter-spacing:-.018em}
+.brand strong,.market-panel h1 {font-weight:800}
+.station {background:var(--station-surface)}
+.station.cheapest {background:var(--station-cheap);border-color:var(--station-cheap-border)}
+.brand-option.is-selected,.catalog-selected,.station-actions button[aria-expanded=true],#bestDockList {border-color:var(--selected-border)}
+.sample-warning,.catalog-old .catalog-value {color:var(--notice)}
+.station-rating .rating-star {color:var(--star)}
+.sync-status {background:var(--error-bg);border-color:var(--error-border);color:var(--error-ink)}
+.leaflet-control-scale-line {background:var(--map-credit-bg);color:var(--ink);border-color:var(--muted)}
+.leaflet-container .leaflet-control-attribution {background:var(--map-credit-bg);color:var(--muted)}
+.leaflet-container .leaflet-control-attribution a {color:var(--blue-ink)}
+body[data-map-theme=dark] .min-stat {background:linear-gradient(135deg,#203b55,#1a293b);border:1px solid #41627f}
+body[data-map-theme=dark] .app-nav button[aria-pressed=true] {background:var(--blue-soft)}
+body[data-map-theme=dark] .leaflet-popup-content-wrapper {box-shadow:0 6px 24px #0006}
+body[data-map-theme=dark] .direct-more {border-color:var(--border)!important;background:var(--canvas)!important}
+.list-theme {margin-left:auto;width:36px;min-height:36px}
+#listTheme .theme-moon,body[data-map-theme=light] #listTheme .theme-sun {display:none}
+body[data-map-theme=light] #listTheme .theme-moon {display:inline}
+@media (hover:hover) {
+  :is(.icon-button,.map-controls button,.station-actions :is(a,button),.best-row,.tabs button:not([aria-pressed=true])):hover {border-color:var(--hover-border)}
+}
+/* Explicit logo boxes prevent SVGs/images from stretching implicit grid tracks.
+   Brand graphics remain white-backed and unfiltered in both themes. */
+.brand-mark {position:relative;display:block;flex:0 0 auto;overflow:hidden;background:#fff;color:#17243a;min-width:0;min-height:0;isolation:isolate}
+.brand-mark .brand-badge,.brand-mark .brand-image {
+  position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  min-width:0;min-height:0;object-fit:contain;filter:none;padding:1px;
+}
+.brand-mark .brand-badge[hidden],.brand-mark .brand-image[hidden] {display:none!important}
+.pin-inner {width:38px;height:51px;flex-shrink:0;gap:1px}
+.pin-logo {width:33px;height:33px;flex:0 0 33px;border:1px solid #cbd4e3;border-radius:4px}
+.pin-price {flex:0 0 17px;min-width:36px;max-width:38px;color:#2549a2;background:#fffefa;border-color:#cbd4e3;border-top-color:currentColor;font:800 10px/14px var(--app-font);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.pin-low {color:var(--pin-green);background:#edf8ef}
+.pin-high {color:var(--pin-red)}
+.pin-historical,.pin-unknown {color:#5b677b}
+.brand-mark.list-logo,.brand-mark.popup-logo {border-color:#cbd4e3}
+@media (max-width:819px) {.list-theme {min-height:34px;width:34px}}
