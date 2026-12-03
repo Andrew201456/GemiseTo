@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Καύσιμα · Πάτρα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-2"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Καύσιμα · Πάτρα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-3"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -182,9 +182,9 @@ const brandIcons=[
  {match:/^(elin|ελιν)/i,label:'ELIN',short:'ELIN',slug:'elinoil',color:'#17629c',accent:'#edb42f'},
  {match:/^(eteka|ετεκα)/i,label:'ETEKA',short:'ETEKA',slug:'eteka',color:'#1e4277',accent:'#e5b829'},
  {match:/^(revoil|ρεβοιλ)/i,label:'REVOIL',short:'REVOIL',slug:'revoil',color:'#17644e',accent:'#73ba4a'},
- {match:/^(cyclon|κυκλον)/i,label:'CYCLON',short:'CYCLON',color:'#21549a',accent:'#efc526'},
+ {match:/^(cyclon|κυκλον)/i,label:'CYCLON',short:'CYCLON',slug:'cyclon',color:'#21549a',accent:'#efc526'},
  {match:/^(silk\s*oil|σιλκ)/i,label:'SILKOIL',short:'SILK',color:'#913936',accent:'#e2a72d'},
- {match:/^(jet\s*oil|τζετοι)/i,label:'JETOIL',short:'JET',color:'#17654d',accent:'#e44235'},
+ {match:/^(jet\s*oil|τζετοι)/i,label:'JETOIL',short:'JET',slug:'jetoil',color:'#17654d',accent:'#e44235'},
  {match:/^km\s*oil/i,label:'KMOIL',short:'KM',color:'#365d82',accent:'#86b8de'},
  {match:/^(ka\s*oil|κα\s*oil)/i,label:'KA Oil',short:'KA',color:'#365d82',accent:'#86b8de'}
 ];
@@ -240,12 +240,12 @@ function localBrandBadge(b){
  }
  return svg
 }
-// Optional originals are requested at most once per brand per page, never replacing a working badge until decoded.
+// Same-origin logo images are requested once per brand. Keep the fallback until a real local image loads.
 const brandLogoCache=new Map();
 function originalBrandLogo(b){
  if(!b.slug)return Promise.resolve(null);
  if(!brandLogoCache.has(b.slug))brandLogoCache.set(b.slug,new Promise(resolve=>{
-  const img=new Image();const url='https://petromap.eu/logos/'+b.slug+'.svg';
+  const img=new Image();const url='/brand-logos/'+b.slug+'.png?v=1';
   let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);img.onload=null;img.onerror=null;resolve(value)};
   const timer=setTimeout(()=>finish(null),4500);
   img.referrerPolicy='no-referrer';img.onload=()=>finish(img.naturalWidth>0&&img.naturalHeight>0?url:null);img.onerror=()=>finish(null);img.src=url;
@@ -603,7 +603,7 @@ function renderFuelMap(rows,all,bands){
   const inner=el('div','pin-inner'+(!has?' no-price':'')),brand=stationLogo(s,'pin-logo');
   const label=has?s.amount.toFixed(3):'—';
   const price=el('div','pin-price pin-'+(muted?(has?'historical':'unknown'):priceBand(s.amount,bands)),label);inner.append(brand,price);
-  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[38,51],iconAnchor:[19,51],popupAnchor:[0,-51]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(priceBand(s.amount,bands)==='low'?700:0):0});
+  const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[42,55],iconAnchor:[21,55],popupAnchor:[0,-55]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(priceBand(s.amount,bands)==='low'?700:0):0});
   const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});marker.on('popupopen',()=>catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()}));mapMarkers.set(String(s.id),marker);
  }
  renderMapClusters();

@@ -422,3 +422,9 @@ body[data-map-theme=light] #listTheme .theme-moon {display:inline}
 .pin-historical,.pin-unknown {color:#5b677b}
 .brand-mark.list-logo,.brand-mark.popup-logo {border-color:#cbd4e3}
 @media (max-width:819px) {.list-theme {min-height:34px;width:34px}}
+
+/* Use full-color local brand marks; keep the price label separate. */
+.pin-inner {width:42px;height:55px;gap:1px}
+.pin-logo {width:37px;height:37px;flex:0 0 37px;border-radius:4px}
+.pin-price {flex:0 0 17px;min-width:40px;max-width:42px;font-size:11px}
+.brand-mark .brand-image {padding:0;object-fit:contain;filter:none;background:#fff}
