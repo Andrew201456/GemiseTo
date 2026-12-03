@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-12"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-13"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -7,9 +7,10 @@
   </div>
   <div class="glass-navigation"><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><button id="mapTheme" class="glass-theme" type="button" aria-label="Φωτεινός χάρτης" title="Φωτεινός χάρτης" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div>
   <div class="header-actions">
-    <div class="last-update" id="lastUpdate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ενημέρωση: <time id="lastUpdateTime">—</time></span></div>
+    <div class="last-update" id="lastUpdate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="update-prefix">Ενημέρωση: </span><time id="lastUpdateTime">—</time></span></div>
     <button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button>
   </div>
+  <div class="mobile-fuel-slot" hidden></div>
 </header>
 <div id="syncStatus" class="sync-status" hidden data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
 <main class="workspace">
@@ -148,6 +149,31 @@ function validRows(){return (data?.stations||[]).flatMap(s=>{const p=s.prices?.[
 
 const PATRA=[38.2466,21.7346];let fuelMap=null,mapLayer=null,mapMarkers=new Map(),mapSignature='',lastMapBounds='',mapRows=[],pendingMapFit=false,activeView='map';
 const mobileMapLayout=window.matchMedia('(max-width: 819px)');
+const mobileFuelSlot=document.querySelector('.mobile-fuel-slot');
+const desktopFuelHome=$('compactFuel').parentElement;
+const desktopThemeHome=$('mapTheme').parentElement;
+const headerActions=document.querySelector('.header-actions');
+const brandTitle=document.querySelector('.brand > div');
+function arrangeCompactHeader(){
+ const mobile=mobileMapLayout.matches, map=activeView==='map';
+ const selector=$('compactFuel'),theme=$('mapTheme'),update=$('lastUpdate'),refresh=$('refresh');
+ const fuelHome=mobile&&map?mobileFuelSlot:desktopFuelHome;
+ if(selector.parentElement!==fuelHome){
+  if(fuelHome===mobileFuelSlot)fuelHome.append(selector);
+  else fuelHome.insertBefore(selector,$('brandFilter'));
+ }
+ mobileFuelSlot.hidden=!(mobile&&map);
+ const themeHome=mobile?headerActions:desktopThemeHome;
+ if(theme.parentElement!==themeHome){
+  if(mobile)headerActions.insertBefore(theme,refresh);else desktopThemeHome.append(theme);
+ }
+ const updateHome=mobile?brandTitle:headerActions;
+ if(update.parentElement!==updateHome){
+  if(mobile)brandTitle.append(update);else headerActions.insertBefore(update,refresh);
+ }
+}
+arrangeCompactHeader();
+mobileMapLayout.addEventListener('change',arrangeCompactHeader);
 let selectedSheet=null,sheetCloseTimer=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function closeStationSheet({restoreFocus=false,animate=false}={}){
@@ -185,6 +211,7 @@ function setView(view,{scroll=true}={}){
  activeView=view;
  $('mapView').hidden=view!=='map';$('listView').hidden=view!=='list';
  document.body.dataset.view=view;
+ arrangeCompactHeader();
  document.querySelectorAll('button[data-view]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.view===view));if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(scroll&&view==='list'){workspace.scrollTop=0;$('listView').scrollTop=0;}
  if(view==='map'&&fuelMap){fuelMap.invalidateSize({pan:false});if(pendingMapFit){pendingMapFit=false;mapFit()}requestAnimationFrame(()=>{if(activeView==='map')fuelMap.invalidateSize({pan:false})})}
