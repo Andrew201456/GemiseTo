@@ -902,3 +902,55 @@ body[data-view=map] #mapView {animation:gemise-panel .20s ease-out}
   position:relative;z-index:25;
  }
 }
+
+
+/* Mobile map: reclaim the bottom of the viewport and move station detail out
+   of Leaflet's clipped popup pane. Desktop and the directory are unchanged. */
+.station-sheet {display:none}
+@media (max-width:819px) {
+ body[data-view=map] .workspace {
+  padding:4px 0 env(safe-area-inset-bottom,0px);
+  gap:4px;grid-template-rows:auto minmax(0,1fr);
+ }
+ body[data-view=map] .market-panel {
+  margin-inline:max(6px,env(safe-area-inset-left,0px));
+  padding:6px;border-radius:12px;
+ }
+ body[data-view=map] .market-stats {margin-top:5px;gap:4px}
+ body[data-view=map] .market-stats .head-stat {min-height:44px;padding:4px 3px;gap:2px}
+ body[data-view=map] .market-stats .head-stat strong {font-size:clamp(.94rem,4vw,1.12rem)}
+ body[data-view=map] #compactFuel,body[data-view=map] .brand-filter summary {min-height:37px}
+ body[data-view=map] .map-card {border-radius:0;border-inline:0;border-bottom:0}
+ body[data-view=map] .map-meta {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;
+ }
+ body[data-view=map] #bestDock,body[data-view=map] #centerMap {display:none}
+ body[data-view=map] .map-controls {right:max(9px,env(safe-area-inset-right,0px));gap:5px}
+ .station-sheet:not([hidden]) {
+  position:fixed;z-index:1100;left:0;right:0;bottom:0;
+  display:flex;flex-direction:column;max-height:min(76dvh,600px);
+  background:var(--surface);color:var(--ink);border:1px solid var(--border);
+  border-radius:20px 20px 0 0;box-shadow:0 -8px 36px #00000045;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  animation:gemise-sheet-in .23s cubic-bezier(.2,.8,.2,1) both;
+ }
+ .station-sheet-header {
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:17px max(13px,env(safe-area-inset-right,0px)) 8px max(13px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--border);flex:none;
+ }
+ .sheet-grip {position:absolute;top:6px;left:50%;transform:translateX(-50%);width:32px;height:4px;border-radius:10px;background:var(--border)}
+ .station-sheet-header strong {font-size:.82rem;font-weight:750}
+ #closeStationSheet {display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--border);border-radius:11px;background:var(--canvas);color:var(--ink)}
+ #closeStationSheet svg {width:17px;height:17px}
+ .station-sheet-content {min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px max(13px,env(safe-area-inset-right,0px)) 15px max(13px,env(safe-area-inset-left,0px))}
+ .station-sheet-content .station-popup {width:100%;max-width:none;font-size:.86rem}
+ .station-sheet-content .popup-logo {width:46px;height:46px;border-radius:10px}
+ .station-sheet-content .popup-head {padding-right:0;gap:10px}
+ .station-sheet-content .popup-head h3 {font-size:1.04rem}
+ .station-sheet-content .catalog-row {min-height:42px}
+ .station-sheet-content .popup-directions,.station-sheet-content .direct-more {min-height:42px}
+ .station-sheet-content .catalog-table {max-height:none;overflow:visible}
+ @keyframes gemise-sheet-in {from{transform:translateY(100%);opacity:.85}to{transform:translateY(0);opacity:1}}
+}
+@media (max-width:819px) and (prefers-reduced-motion:reduce) {.station-sheet:not([hidden]) {animation:none}}

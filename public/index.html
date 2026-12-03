@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-9"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-10"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -36,6 +36,10 @@
     <section id="listView" class="station-panel" hidden><div class="list-tools"><div class="list-head"><h2 id="stationHeading">Πρατήρια</h2><span id="listCount">0</span><button id="listTheme" class="icon-button list-theme" type="button" aria-label="Φωτεινός χάρτης" title="Φωτεινός χάρτης" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div><div class="toolbar"><div class="station-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" type="search" placeholder="Αναζήτηση πρατηρίου" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"></div><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option></select></div><div class="list-filter-line"><label class="price-filter"><input id="pricedOnly" type="checkbox"> Μόνο με τιμή</label><p id="listStatus" class="source" role="status"></p></div></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section>
   </div>
 </main>
+<section id="stationSheet" class="station-sheet" role="region" aria-label="Πληροφορίες επιλεγμένου πρατηρίου" hidden>
+  <div class="station-sheet-header"><span class="sheet-grip" aria-hidden="true"></span><strong>Πληροφορίες πρατηρίου</strong><button id="closeStationSheet" type="button" aria-label="Κλείσιμο πληροφοριών πρατηρίου" title="Κλείσιμο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="stationSheetContent" class="station-sheet-content" tabindex="0" aria-label="Τιμές και στοιχεία πρατηρίου"></div>
+</section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
 const $=id=>document.getElementById(id),priceFmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:3,maximumFractionDigits:3}),money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}),norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
 const fuelTypes=[['95','Αμόλυβδη 95'],['98','Αμόλυβδη 98'],['100','Αμόλυβδη 100'],['98_100','Αμόλυβδη 98–100'],['diesel','Diesel'],['premiumdiesel','Premium Diesel'],['lpg','LPG']];
@@ -143,9 +147,31 @@ async function refreshFuelCatalog(){
 function validRows(){return (data?.stations||[]).flatMap(s=>{const p=s.prices?.[fuel];return p&&typeof p.amount==='number'&&Number.isFinite(p.amount)&&p.amount>0?[{...s,amount:p.amount,updatedAt:p.updatedAt,observedAt:p.observedAt,source:p.source,sourceUrl:p.sourceUrl,product:p.product}]:[]})}
 
 const PATRA=[38.2466,21.7346];let fuelMap=null,mapLayer=null,mapMarkers=new Map(),mapSignature='',lastMapBounds='',mapRows=[],pendingMapFit=false,activeView='map';
+const mobileMapLayout=window.matchMedia('(max-width: 819px)');
+let selectedSheet=null;
+function closeStationSheet({restoreFocus=false}={}){
+ const previous=selectedSheet;selectedSheet=null;
+ $('stationSheet').hidden=true;$('stationSheetContent').replaceChildren();document.body.classList.remove('station-sheet-open');
+ if(previous){previous.inner.classList.remove('pin-selected');previous.marker.setZIndexOffset(previous.baseZ);
+  if(restoreFocus&&activeView==='map')previous.marker.getElement()?.focus({preventScroll:true})}
+}
+function openStationSheet(station,marker,inner,baseZ){
+ closeStationSheet();
+ if(activeView!=='map'||!mobileMapLayout.matches)return;
+ $('bestDock').open=false;
+ const catalog=makeCatalog(station),content=$('stationSheetContent');
+ selectedSheet={id:String(station.id),marker,inner,baseZ};
+ inner.classList.add('pin-selected');marker.setZIndexOffset(2400);
+ content.replaceChildren(catalog.pop);$('stationSheet').hidden=false;document.body.classList.add('station-sheet-open');
+ content.scrollTop=0;catalog.load();$('closeStationSheet').focus({preventScroll:true});
+}
+$('closeStationSheet').onclick=()=>closeStationSheet({restoreFocus:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedSheet){e.preventDefault();closeStationSheet({restoreFocus:true})}});
+
 function setView(view,{scroll=true}={}){
  if(!['map','list'].includes(view))return;
  const workspace=document.querySelector('.workspace');
+ if(view!=='map')closeStationSheet();
  if(view==='map')workspace.scrollTop=0;
  activeView=view;
  $('mapView').hidden=view!=='map';$('listView').hidden=view!=='list';
@@ -255,7 +281,7 @@ function stationLogo(s,cls){
 }
 function stationDirections(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hasLocation(s)?s.lat+','+s.lon:s.name+' '+s.street+' '+(s.city||'Πάτρα')+' Ελλάδα')}
 function mapFit(){if(!fuelMap||!mapRows.length)return;if(activeView!=='map'){pendingMapFit=true;return;}fuelMap.fitBounds(L.latLngBounds(mapRows.map(s=>[s.lat,s.lon])),{padding:[45,45],maxZoom:15})}
-function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(CLUSTER_OPEN_ZOOM,fuelMap.getZoom()),{animate:false});renderMapClusters();marker.openPopup();}
+function focusStation(id){const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;setView('map');fuelMap.invalidateSize({pan:false});fuelMap.setView(marker.getLatLng(),Math.max(CLUSTER_OPEN_ZOOM,fuelMap.getZoom()),{animate:false});renderMapClusters();if(mobileMapLayout.matches)marker.fire('click');else marker.openPopup();}
 function setMapTheme(theme,{persist=true}={}){
  const chosen=theme==='light'?'light':'dark';
  document.body.dataset.mapTheme=chosen;
@@ -269,7 +295,7 @@ function setMapTheme(theme,{persist=true}={}){
 let savedMapTheme='dark';try{savedMapTheme=localStorage.getItem('kafsima.mapTheme')||'dark'}catch{}
 setMapTheme(savedMapTheme,{persist:false});
 for(const id of ['mapTheme','listTheme'])$(id).onclick=()=>setMapTheme(document.body.dataset.mapTheme==='dark'?'light':'dark');
-function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.22,wheelDebounceTime:45,wheelPxPerZoomLevel:90,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
+function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.22,wheelDebounceTime:45,wheelPxPerZoomLevel:90,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);fuelMap.on('click',()=>{if(mobileMapLayout.matches)closeStationSheet()});if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
 
 const LOCATION_ALIASES={
  '4real-12dce964adb4fa7df022':'bp-akti',
@@ -586,7 +612,7 @@ function renderFuelMap(rows,all,bands){
  $('fitMap').disabled=!fuelMap||!mapped.length;if(!fuelMap)return;
  const low=all.length?Math.min(...all.map(s=>s.amount)):0,high=all.length?Math.max(...all.map(s=>s.amount)):0;
  const sig=JSON.stringify([fuel,data?.mode,data?.stale,low,high,bands,mapped.map(s=>[s.id,s.name,s.brand,s.street,s.lat,s.lon,s.hasPrice,s.amount,s.updatedAt,s.observedAt,s.knownPrice?.amount,s.rating?.average,s.rating?.count,s.stationUrl])]);if(sig===mapSignature)return;mapSignature=sig;
- mapLayer.clearLayers();mapMarkers.clear();
+ closeStationSheet();mapLayer.clearLayers();mapMarkers.clear();
  for(const s of mapped){
   const has=s.hasPrice,old=!has&&s.knownPrice,muted=!has||s.isHistorical;
   const band=muted?(has?'historical':'unknown'):priceBand(s.amount,bands);
@@ -594,10 +620,15 @@ function renderFuelMap(rows,all,bands){
   const label=has?s.amount.toFixed(3):'—';
   const price=el('div','pin-price pin-'+band,label);inner.append(brand,price);
   const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'price-pin',html:inner,iconSize:[42,52],iconAnchor:[21,52],popupAnchor:[0,-52]}),title:s.name+' '+(has?priceFmt.format(s.amount)+' €':old?'Παλαιά τιμή':'Χωρίς διαθέσιμη τιμή'),alt:s.name,keyboard:true,zIndexOffset:has&&!s.isHistorical?300+(priceBand(s.amount,bands)==='low'?700:0):0});
-  const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
   const baseZ=has&&!s.isHistorical?300+(band==='low'?700:0):0;
-  marker.on('popupopen',()=>{inner.classList.add('pin-selected');marker.setZIndexOffset(2400);catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()})});
-  marker.on('popupclose',()=>{inner.classList.remove('pin-selected');marker.setZIndexOffset(baseZ)});
+  if(mobileMapLayout.matches){
+   marker.on('click',()=>openStationSheet(s,marker,inner,baseZ));
+   marker.on('remove',()=>{if(selectedSheet?.marker===marker)closeStationSheet()});
+  }else{
+   const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
+   marker.on('popupopen',()=>{inner.classList.add('pin-selected');marker.setZIndexOffset(2400);catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()})});
+   marker.on('popupclose',()=>{inner.classList.remove('pin-selected');marker.setZIndexOffset(baseZ)});
+  }
   mapMarkers.set(String(s.id),marker);
  }
  renderMapClusters();
@@ -623,7 +654,7 @@ function placeBestDock(){
  bestDock.open=wide;
 }
 placeBestDock();
-wideMapLayout.addEventListener('change',placeBestDock);
+wideMapLayout.addEventListener('change',()=>{placeBestDock();closeStationSheet();mapSignature='';render();if(fuelMap&&activeView==='map')requestAnimationFrame(()=>fuelMap.invalidateSize({pan:false}))});
 function renderBestPrices(rows,bands){
  const candidates=rows.filter(s=>s.hasPrice&&!s.isHistorical&&Number.isFinite(s.amount)).sort((a,b)=>a.amount-b.amount||String(a.id).localeCompare(String(b.id)));
  $('bestDockPrice').textContent=candidates.length?candidates[0].amount.toFixed(3)+' €':'—';
