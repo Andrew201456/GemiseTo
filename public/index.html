@@ -1,351 +1,41 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c1729"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Καύσιμα · Πάτρα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><style>
-
-:root{color-scheme:dark;--bg:#0b1524;--surface:#121f30;--text:#f0f5fc;--muted:#a9bdd3;--line:#293e54;--accent:#78baff;--green:#94edc2}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--text);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
-button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #78baff;outline-offset:2px}a{color:#9bcfff;text-decoration:none}a:hover{text-decoration:underline}svg{width:21px;height:21px;flex-shrink:0}h1,h2,h3,p{margin:0}h2{font-size:19px}h3{font-size:15px}
-.app-header{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 24px 12px;border-bottom:1px solid var(--line);background:#101d2d;flex-shrink:0}.brand{display:flex;gap:9px;align-items:center}.brand>svg{width:32px;height:32px;color:#8abfff}.brand h1{font-size:23px;font-weight:780;letter-spacing:-.7px;line-height:1.05}.brand span{font-size:11px;color:var(--muted)}.app-nav{display:flex;align-items:center;gap:4px;padding:4px;background:#0a1422;border:1px solid #293d51;border-radius:12px;margin-left:auto}.app-nav button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;min-height:37px;padding:7px 17px;background:transparent;color:var(--muted);font-weight:650}.app-nav button[aria-pressed=true]{background:#263e59;color:white}.app-nav svg{width:18px;height:18px}.header-actions{display:flex;gap:6px}.icon-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:#1a2c41}.icon-button[aria-pressed=true]{background:#2b4665;color:#b9daff}.icon-button:disabled svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-main{flex:1;min-height:0;display:flex;flex-direction:column}.summary-panel{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:11px 24px;background:#101d2d;border-bottom:1px solid var(--line);flex-shrink:0}.tabs{display:flex;gap:6px;min-width:0;overflow:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto;min-height:39px;border:1px solid #2e435b;border-radius:10px;padding:9px 16px;background:#0c1828;color:#b2c7dc;font-size:13px;font-weight:700;white-space:nowrap;transition:background .16s}.tabs button[aria-pressed=true]{background:#daeaff;border-color:#daeaff;color:#10243f}.stats{display:flex;align-items:center;gap:20px;flex-shrink:0}.stat{display:grid;grid-template-columns:auto auto;column-gap:3px;align-items:baseline;line-height:1.05}.stat>span{grid-column:1/-1;color:var(--muted);font-size:10px;margin-bottom:4px}.stat strong{font-size:21px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:10px}.stat:first-child strong{color:var(--green)}
-.layout{flex:1;min-height:0;position:relative;display:flex}.map-card{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}.map-wrap{flex:1;min-height:0;position:relative;isolation:isolate;background:#d6dfd7}.map-wrap #fuelMap{position:absolute;inset:0;width:100%;height:100%;font-family:inherit}.map-fallback{padding:24px;color:#14243a}.map-controls{position:absolute;top:14px;right:14px;z-index:800;display:flex;flex-direction:column;gap:7px}.map-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #334b62;border-radius:12px;background:#12243a;color:white;box-shadow:0 3px 12px #0003}.map-key{position:absolute;z-index:750;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:11px;padding:8px 11px;background:#0d192bed;border:1px solid #344962;border-radius:22px;white-space:nowrap;color:#e3edf8;font-size:10px;box-shadow:0 3px 12px #0003}.map-key i{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:4px}.low{background:#159a62}.mid{background:#2c6fc3}.high{background:#c64e4a}.empty-pin{background:#8491a2}.map-meta{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 16px max(9px,env(safe-area-inset-bottom));background:#101d2d;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.map-meta>span{min-width:0}.dot{display:inline-block;width:6px;height:6px;background:#edb76b;border-radius:50%;margin-right:5px}.dot.live{background:var(--green)}.leaflet-control-attribution{font-size:10px}.leaflet-control-zoom a{color:#13283d!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102035;color:white}.leaflet-popup-content{font-family:inherit;min-width:170px}.leaflet-popup-content h3{margin:0 0 6px;font-size:16px}.leaflet-popup-content p{margin:4px 0;color:#b7c9dc;font-size:12px}.popup-price{font-size:24px;font-weight:800;margin:5px 0}.leaflet-popup-content a{color:#a7d2ff}.price-pin{background:transparent!important;border:0!important}.pin-inner{display:flex;align-items:center;justify-content:center;gap:3px;line-height:1;filter:drop-shadow(0 2px 2px #0005);width:max-content;margin:auto;background:#fff;border-radius:9px;padding:3px;position:relative;border:1px solid #d5dce7}.pin-inner:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 4px);width:7px;height:7px;background:white;transform:rotate(45deg);border-right:1px solid #d5dce7;border-bottom:1px solid #d5dce7}.brand-mark{display:grid;place-items:center;flex-shrink:0;background:#fff;color:var(--brand);border-radius:7px;overflow:hidden}.list-logo{width:42px;height:42px;border:1px solid #d3dce7}.pin-logo{width:24px;height:25px}.brand-image{object-fit:contain;max-width:90%;max-height:90%;display:block}.brand-fallback{font-weight:850;font-size:8px;line-height:1;text-align:center;padding:2px}.list-logo .brand-fallback{font-size:11px}.pin-price{color:white;background:var(--pin,#325f99);padding:7px 6px;border-radius:6px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative;z-index:1}.pin-low{--pin:#127c4f}.pin-mid{--pin:#245fa9}.pin-high{--pin:#b23f3a}.pin-unknown{--pin:#627184;font-size:10px}.pin-historical{--pin:#68788c}.pin-inner.no-price .pin-logo{width:22px;height:22px}.pin-inner.no-price .pin-price{padding:6px 5px}
-.station-panel{flex:1;min-width:0;min-height:0;overflow:auto;padding:20px 24px calc(24px + env(safe-area-inset-bottom));scrollbar-width:thin}.list-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.list-head span{font-size:12px;padding:4px 9px;border-radius:20px;background:#24394f;color:#c1d9f3}.toolbar{display:flex;gap:10px;max-width:800px}.toolbar input,.toolbar select,.litres,.official-import textarea,.official-import input[type=file]{min-width:0;border:1px solid var(--line);background:#111f31;border-radius:10px;padding:11px;color:inherit;font-size:16px}.toolbar input{flex:1}.toolbar select{width:148px}.price-filter{display:flex;align-items:center;gap:5px;margin:12px 0;color:var(--muted);font-size:12px}.price-filter input{accent-color:#74b7ff;width:17px;height:17px}.station-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}.station{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;background:#132135;border:1px solid var(--line);border-radius:12px;padding:12px}.station-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}.station-address,.station-product{color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}.station time{font-size:10px;color:#a8bed2;display:block;margin-top:4px}.right{display:flex;flex-direction:column;gap:5px;align-items:flex-end;text-align:right}.price{font-size:22px;font-weight:780;letter-spacing:-.5px;white-space:nowrap}.cheapest .price{color:var(--green)}.station.no-price .price,.station.historical .price{color:#9aaabd;font-size:18px}.station.no-price{opacity:.9}.show-map,.map-link,.price-source{font-size:11px}.show-map,.map-actions button,.refresh{background:#20364f;border:1px solid #354d68;border-radius:8px;padding:6px 9px;min-height:30px}.sample-warning,.source,.note{font-size:11px;color:var(--muted);margin:10px 0}.sample-warning{color:#f3c488}.empty{padding:24px;text-align:center;color:var(--muted)}.more-view{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:20px 24px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:1000px;align-self:center}.panel{background:#132237;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.more-view>details>summary{cursor:pointer;font-weight:700}.more-view>details>section,.more-view>details>div{margin-top:12px}.fuelmap-strip-head,.top,.calc-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.fuelmap-strip-head{font-size:12px;margin-bottom:8px}.fuelmap-widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.fuelmap-widget-box{background:#0d1a2b;border-radius:10px;padding:10px;min-width:0}.fuelmap-widget-box h3{margin-bottom:8px}iframe{border:0;display:block;max-width:100%;border-radius:9px}.live-widget,.fourreal-body iframe{width:100%;max-width:100%}.fourreal-body{display:grid;gap:8px}.links{display:grid;gap:8px;margin-top:10px}.links a{padding:9px;border:1px solid var(--line);border-radius:8px;font-size:12px}.official-import{display:grid;gap:9px}.official-import textarea,.official-import input[type=file],.litres{width:100%}.map-actions{display:flex;gap:6px;flex-wrap:wrap}.calc{display:grid;gap:8px;margin-top:12px}.calc-row{margin:6px 0}.calc-row span,.label{color:var(--muted)}.saving{color:var(--green)}body[data-view=more] .summary-panel,body[data-view=more] .layout{display:none}
-@media(min-width:950px){.app-header,.summary-panel{padding-left:32px;padding-right:32px}.app-nav{margin-left:auto}.stat{min-width:76px}.stats{gap:26px}}
-@media(max-width:750px){
- .app-header{gap:7px;padding:max(9px,env(safe-area-inset-top)) 10px 9px}.brand{gap:5px;min-width:0}.brand>svg{display:none}.brand h1{font-size:19px}.brand span{font-size:10px}.app-nav{gap:2px;padding:3px;border-radius:10px}.app-nav button{min-height:34px;padding:5px 8px;gap:4px;font-size:11px}.app-nav svg{width:15px;height:15px}.header-actions{gap:4px}.icon-button{width:35px;height:37px;border-radius:9px}.icon-button svg{width:18px;height:18px}
- .summary-panel{flex-direction:column;align-items:stretch;gap:9px;padding:8px 10px}.tabs{width:100%;gap:5px}.tabs button{flex:1 0 auto;padding:8px 12px;min-height:36px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center}.stat{justify-content:center;border-right:1px solid #2b3f53}.stat:last-child{border:0}.stat strong{font-size:20px}.stat>span{font-size:10px;margin-bottom:3px}
- .map-controls{top:9px;right:9px;gap:6px}.map-controls button{width:40px;height:40px}.map-key{bottom:20px;gap:7px;padding:7px 8px;font-size:9px;max-width:calc(100% - 12px)}.map-key i{width:7px;height:7px;margin-right:3px}.map-meta{flex-direction:column;align-items:flex-start;gap:3px;padding:6px 10px max(7px,env(safe-area-inset-bottom));font-size:10px;line-height:1.35}
- .station-panel,.more-view{padding:14px 10px calc(18px + env(safe-area-inset-bottom))}.toolbar select{width:122px}.toolbar input,.toolbar select{padding:10px 9px}.station{grid-template-columns:38px minmax(0,1fr) auto;padding:10px;gap:8px}.list-logo{width:36px;height:36px}.price{font-size:20px}.fuelmap-widgets{grid-template-columns:1fr}
-}
-@media(max-width:350px){.app-header{gap:5px;padding-left:7px;padding-right:7px}.brand h1{font-size:17px}.app-nav button{padding:5px 7px}.app-nav svg{display:none}.icon-button{width:32px}.map-key{gap:5px;font-size:8px}.stat strong{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* Station badges have their own bounded canvas; never inherit global SVG sizing. */
-.brand-mark{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:#fff;overflow:hidden}
-.brand-mark .brand-badge,.brand-mark .brand-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;flex:0 0 auto}
-.brand-mark .brand-image{padding:2px}
-.list-logo{width:46px;height:40px;border-radius:9px}
-.station{grid-template-columns:46px minmax(0,1fr) auto}
-.pin-inner{width:96px;min-height:34px;padding:3px;gap:3px}
-.pin-logo,.pin-inner.no-price .pin-logo{width:39px;height:27px;border-radius:6px}
-.pin-price{flex:1;min-width:0;text-align:center;padding:7px 4px;font-size:12px}
-.pin-inner.no-price{width:52px;min-height:34px}
-.pin-inner.no-price .pin-logo{width:29px;height:24px}
-.pin-inner.no-price .pin-price{font-size:10px;padding:6px 3px}
-.app-nav button,.tabs button,.icon-button{transition:background .16s, color .16s, transform .16s}
-.app-nav button:active,.tabs button:active,.icon-button:active{transform:scale(.97)}
-@media(max-width:750px){
- .list-logo{width:40px;height:36px}.station{grid-template-columns:40px minmax(0,1fr) auto}
- .app-header{gap:6px}.app-nav button{padding:5px 7px}.summary-panel{gap:7px}
- .map-meta{gap:2px;padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
-}
-@media(max-width:350px){.app-nav button{padding:5px 6px}}
-@media(prefers-reduced-motion:reduce){.app-nav button,.tabs button,.icon-button{transition:none}}
-
-/* Kafsima interface v3 — mobile-first navigation, compact map chrome. */
-:root{--bg:#0b1423;--surface:#142235;--text:#eff6ff;--muted:#a9bdd3;--line:#263b50;--accent:#8cc9ff;--green:#99efc4;--nav-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-body{background:radial-gradient(ellipse at 12% 0%,#172b43 0%,var(--bg) 62%);font-size:14px}
-.app-header{background:linear-gradient(110deg,#142438,#101c2e);padding:13px 24px;min-height:66px;gap:14px}
-.brand{gap:10px;flex-shrink:0}.app-emblem{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#c5e5ff;background:linear-gradient(145deg,#305477,#1c344f);border:1px solid #456b8e;box-shadow:inset 0 1px 0 #ffffff17}
-.app-emblem svg{width:24px;height:24px}.brand h1{font-size:21px;letter-spacing:-.6px}.brand span{font-size:11px;display:block;margin-top:3px}
-.app-nav{background:#0b1727b3;border:1px solid #344d6633;border-radius:15px;gap:4px;padding:4px}
-.app-nav button{min-width:106px;min-height:40px;padding:8px 14px;border-radius:11px;gap:8px;font-size:13px;transition:background .22s,color .22s,transform .15s,box-shadow .22s}
-.app-nav button[aria-pressed=true]{background:linear-gradient(145deg,#355574,#223a55);box-shadow:inset 0 1px 0 #ffffff1a,0 2px 6px #0002;color:#edf7ff}
-.header-actions{margin-left:0}.icon-button{width:44px;height:44px;border-radius:14px;background:#1a2c41;border-color:#344b63}
-.summary-panel{padding:10px 24px;gap:18px;background:#101c2de8;border-bottom:1px solid #263c50}
-.fuel-selector{min-width:0;max-width:100%;flex:1}.tabs{gap:5px;width:max-content;max-width:100%;padding:4px;border-radius:15px;background:#0a1422;border:1px solid #263b51}
-.tabs button{border:0;min-height:38px;border-radius:10px;padding:9px 18px;font-size:13px;background:transparent;color:#a8bed6}
-.tabs button[aria-pressed=true]{background:#b6dcff;color:#10243b;box-shadow:0 2px 9px #0003}
-.stats{gap:12px;align-items:stretch}.stat{min-width:95px;align-content:center;justify-content:center;min-height:54px;padding:7px 13px;border:1px solid #2a4057;border-radius:13px;background:#15263a}
-.stat:first-child{background:#142c2b;border-color:#315247}.stat>span{font-size:10px;letter-spacing:.1px;margin-bottom:5px}.stat strong{font-size:22px;letter-spacing:-.75px}.stat small{font-size:10px}
-.map-card{padding:10px 12px 0;gap:0}.map-wrap{border-radius:18px;overflow:hidden;border:1px solid #354c5e}
-.map-controls{top:12px;right:12px}.map-controls button{border-radius:13px;background:#102239ed;box-shadow:0 4px 14px #0003;border-color:#405770}
-.map-key{bottom:24px;gap:10px;background:#101e31eb;border-color:#48627a;box-shadow:0 3px 14px #0003;padding:8px 11px;font-size:10px;backdrop-filter:blur(12px)}
-.map-meta{background:transparent;border:0;padding:8px 4px;gap:10px;font-size:11px;line-height:1.35}.map-meta>span{min-width:0;overflow-wrap:anywhere}
-.leaflet-bar{border:0!important;box-shadow:0 3px 14px #0003!important;border-radius:12px!important;overflow:hidden}.leaflet-bar a{width:36px!important;height:36px!important;line-height:36px!important;background:#f9fbfe!important}.leaflet-bar a:hover{background:#e8f2ff!important}
-.pin-inner{border-radius:10px;filter:drop-shadow(0 2px 3px #16233455)}.pin-price{border-radius:7px}.pin-inner.no-price{opacity:.94}
-.leaflet-popup-content-wrapper{border:1px solid #3b536d;border-radius:17px;box-shadow:0 9px 28px #0005}.leaflet-popup-content{margin:16px;min-width:185px;max-width:250px}.leaflet-container a.leaflet-popup-close-button{color:#d2e6fb!important}
-.popup-head{display:flex;align-items:center;gap:10px;padding-right:10px}.popup-head>div{min-width:0}.popup-head h3{margin:0;font-size:15px;overflow-wrap:anywhere}.popup-head p{overflow-wrap:anywhere}.popup-logo{width:42px;height:36px;flex-shrink:0}.popup-price{font-size:27px;letter-spacing:-1px}.station-popup .popup-directions{display:block;text-align:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:#284968;border:1px solid #41698d;font-weight:700;color:#e5f3ff}
-.station-panel{padding:0 20px 20px}.list-tools{position:sticky;top:0;z-index:5;padding:17px 0 9px;background:var(--bg);border-bottom:1px solid #24384d;margin-bottom:12px}
-.list-head{margin-bottom:12px}.list-head h2{font-size:22px;letter-spacing:-.6px}.list-head span{font-variant-numeric:tabular-nums;background:#223a53;color:#c3e3ff;padding:5px 10px}
-.toolbar{gap:8px;max-width:none}.toolbar input,.toolbar select,.litres,.official-import textarea,.official-import input[type=file]{background:#111e30;border-color:#2d465f;border-radius:12px;min-height:44px}
-.price-filter{width:max-content;margin:10px 0 4px;padding:5px 9px;border-radius:9px;background:#16263a;max-width:100%}.list-tools .source{margin:5px 0 0}
-.station-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px}
-.station{background:linear-gradient(140deg,#17263b,#122033);border-color:#2b4056;border-radius:16px;padding:13px;gap:12px;min-height:92px}
-.station.cheapest{border-color:#345d50;background:linear-gradient(140deg,#192e33,#142436)}.station.no-price{opacity:1}.station.no-price .price{color:#a1b4c8}
-.station-name{font-size:14px;letter-spacing:.05px}.station-address,.station-product{font-size:12px}.station time{font-size:10px;line-height:1.4}.right{gap:6px}.price{font-size:23px}
-.show-map{border-radius:9px;background:#243c57;border-color:#405d79;padding:6px 10px;min-height:34px}.map-link{color:#b4d7f7;padding:2px 0}
-.more-view{padding:22px;gap:10px}.more-heading{margin:4px 0 8px}.more-heading h2{font-size:25px;letter-spacing:-.6px}.more-heading p{color:var(--muted);font-size:12px;margin-top:4px}
-.more-view>details{border-radius:16px;padding:0;background:#142236;overflow:hidden}.more-view>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:17px 16px;font-size:15px;min-height:56px}.more-view>details>summary::-webkit-details-marker{display:none}.more-view>details>summary:after{content:'';width:8px;height:8px;border-right:2px solid #9db9d6;border-bottom:2px solid #9db9d6;transform:rotate(45deg);margin:0 3px 4px 0;transition:transform .2s}.more-view>details[open]>summary:after{transform:rotate(225deg);margin-top:5px}.more-view>details[open]>summary{background:#1b3047;border-bottom:1px solid #2e465d}.more-view>details>section,.more-view>details>div{margin:10px}.more-view .panel .panel{border-radius:12px}
-@media(min-width:751px){.summary-panel,.app-header{padding-left:28px;padding-right:28px}.map-meta{padding-left:8px;padding-right:8px}.more-view{max-width:850px}}
-@media(max-width:750px){
- body{padding-bottom:var(--nav-bottom)}
- .app-header{padding:max(9px,env(safe-area-inset-top)) 14px 9px;min-height:56px;justify-content:space-between;gap:10px}
- .brand{gap:9px}.app-emblem{width:35px;height:35px;border-radius:11px}.app-emblem svg{width:21px;height:21px}.brand h1{font-size:20px}.brand span{font-size:10px;margin-top:2px}.header-actions{margin-left:auto}.icon-button{width:40px;height:40px;border-radius:12px}
- .app-nav{position:fixed;z-index:1100;bottom:calc(9px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;gap:4px;margin:0;border:1px solid #53718d80;border-radius:24px;background:#16273be8;box-shadow:0 5px 24px #0005,inset 0 1px 0 #ffffff12;backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%)}
- .app-nav button{min-width:0;min-height:52px;padding:5px 4px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-radius:18px;font-size:11px;line-height:1.2;color:#9eb4cd}
- .app-nav svg{display:block;width:21px;height:21px}.app-nav button[aria-pressed=true]{color:#e4f3ff;background:linear-gradient(145deg,#365879,#28435e);box-shadow:inset 0 1px 0 #ffffff25,0 2px 8px #0003}
- .summary-panel{padding:8px 12px 9px;gap:7px}.fuel-selector{width:100%;flex:none}.tabs{width:100%;padding:3px;gap:3px;border-radius:12px}.tabs button{flex:1 0 auto;min-height:34px;padding:7px 11px;font-size:12px;border-radius:9px}
- .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat,.stat:last-child{min-width:0;min-height:48px;padding:5px 4px;border:1px solid #2a4057;border-radius:11px;column-gap:2px}.stat:first-child{border-color:#315247}.stat strong{font-size:20px}.stat>span{font-size:10px;margin-bottom:4px}.stat small{font-size:9px}
- .map-card{padding:6px 7px 0}.map-wrap{border-radius:14px}.map-controls{top:8px;right:8px;gap:6px}.map-controls button{width:39px;height:39px;border-radius:12px}.map-key{bottom:20px;gap:6px;font-size:9px;padding:7px 8px}.map-meta{padding:6px 4px 2px;font-size:10px;gap:2px;line-height:1.3}
- .station-panel{padding:0 12px 10px}.list-tools{padding-top:12px}.list-head h2{font-size:20px}.toolbar select{width:120px}.toolbar input,.toolbar select{padding:9px 8px;font-size:16px}
- .station-list{grid-template-columns:1fr;gap:8px}.station{padding:11px 9px;gap:8px;grid-template-columns:40px minmax(0,1fr) auto;min-height:88px;border-radius:14px}.price{font-size:20px}.station-name{font-size:13px}.station-address,.station-product{font-size:11px}.show-map{min-height:34px;padding:5px 8px}
- .more-view{padding:16px 12px 12px}.more-heading h2{font-size:23px}.more-view>details>summary{padding:15px 13px}.more-view>details>section,.more-view>details>div{margin:8px}
-}
-@media(max-width:350px){.app-header{padding-left:10px;padding-right:10px}.app-nav{width:calc(100% - 16px)}.stat strong{font-size:18px}.stat small{font-size:8px}.tabs button{padding:7px 9px}.map-key{gap:4px;font-size:8px}.toolbar select{width:108px}}
-@media(prefers-reduced-motion:reduce){.app-nav button,.more-view>details>summary:after{transition:none!important}}
-
-/* Full-screen map/list. The only chrome is the compact view/fuel selector and refresh. */
-.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-body{padding:0!important;height:100dvh;overflow:hidden}
-.app-header{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:0;padding:max(5px,env(safe-area-inset-top)) 10px 5px;background:#101d2d;border-bottom:1px solid #2a4057}
-.app-nav{position:static;transform:none;width:auto;margin:0;display:flex;grid-template-columns:none;flex:0 0 auto;gap:2px;padding:2px;border-radius:10px;background:#0b1524;border:1px solid #2a4057;box-shadow:none;backdrop-filter:none}
-.app-nav button{min-width:0;min-height:36px;padding:5px 9px;display:flex;flex-direction:row;gap:5px;border-radius:8px;font-size:12px}
-.app-nav svg{display:block;width:17px;height:17px}
-#compactFuel{min-width:0;max-width:180px;flex:1 1 130px;height:40px;padding:0 6px;border:1px solid #324c65;border-radius:10px;background:#16283b;font-size:13px;font-weight:650;color:#eff6ff}
-#refresh{flex:0 0 40px;width:40px;height:40px;border-radius:10px}
-.summary-panel{display:none!important}
-.map-card{padding:0;gap:0}.map-wrap{border:0;border-radius:0}
-.map-meta{display:none}.map-key{bottom:calc(20px + env(safe-area-inset-bottom,0px));font-size:9px;padding:6px 8px;gap:6px}
-.map-controls{top:8px;right:8px}.map-controls button{width:39px;height:39px}
-.leaflet-bottom{margin-bottom:env(safe-area-inset-bottom,0px)}
-.station-panel{padding:0 14px max(12px,env(safe-area-inset-bottom));width:100%;height:100%;overflow:auto}
-.list-tools{padding:10px 0 7px;margin-bottom:8px}.list-head{margin-bottom:8px}.list-head h2{font-size:19px}.toolbar{gap:7px}.price-filter{margin:6px 0 3px}.list-tools .source{font-size:10px;margin:3px 0}
-.list-catalog{grid-column:1/-1;border-top:1px solid #30455d;padding-top:10px;min-width:0}
-.catalog-title{font-size:13px;font-weight:750;margin:12px 0 5px;color:#c2d7ee}
-.catalog-table{display:grid;gap:2px}.catalog-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:33px;padding:6px 8px;border-radius:7px;background:#192a3e;border:1px solid transparent}
-.catalog-selected{border-color:#52799b}.catalog-name{font-size:11px;font-weight:650;color:#dcecff;overflow-wrap:anywhere}.catalog-values{min-width:0;flex:0 1 66%;text-align:right}.catalog-value{font-size:15px;line-height:1.15;font-weight:800;white-space:normal;color:#a6f0ca;font-variant-numeric:tabular-nums}.catalog-value+.catalog-value{margin-top:5px;border-top:1px solid #395068;padding-top:5px}
-.catalog-value small{display:block;font-size:9px;font-weight:500;line-height:1.25;color:#aabdd2;white-space:normal;overflow-wrap:anywhere}.catalog-old .catalog-value{color:#eac18b}.catalog-missing{color:#9baec2;font-size:13px}.catalog-note{font-size:10px!important;line-height:1.3;margin:7px 0!important}
-.leaflet-popup-content{max-width:min(310px,calc(100vw - 54px));margin:12px}.leaflet-popup-scrolled{border:0!important;overflow-y:auto!important;overscroll-behavior:contain}.station-popup .popup-directions{margin-top:8px;padding:8px}
-@media(min-width:751px){.app-header{justify-content:flex-start;padding:7px 14px}.app-nav button{padding:5px 13px}.station-panel{padding-inline:20px}}
-@media(max-width:750px){.app-header{padding-inline:6px}.app-nav button{padding:5px 7px}.station-panel{padding-inline:8px}.station-list{grid-template-columns:1fr}.station{padding:9px 8px;gap:7px;min-height:84px}.toolbar select{width:115px}.toolbar input,.toolbar select{min-height:40px}.map-key{max-width:calc(100% - 12px)}}
-@media(max-width:350px){.app-nav button{font-size:11px;padding:4px 5px}.app-nav svg{display:none}#compactFuel{font-size:12px}#refresh{flex-basis:36px;width:36px}.app-header{gap:4px}}
-
-/* Compact source and sync status, visible in both full-screen views. */
-.sync-status{display:flex;align-items:center;gap:7px;flex-shrink:0;min-height:26px;padding:4px 12px;background:#101d2d;border-bottom:1px solid #293e54;color:#a9bdd3;font-size:11px;line-height:1.35;min-width:0}
-.sync-status .sync-symbol{display:grid;place-items:center;flex:none;width:15px;height:15px;font-size:13px;font-weight:800;line-height:1}
-.sync-status[data-state=success]{color:#a0e8c1}.sync-status[data-state=warning]{color:#efc38f}.sync-status[data-state=error]{color:#ffb1ad}.sync-status[data-state=busy]{color:#9bcfff}
-.sync-status .sync-main{font-weight:650;flex:none}.sync-status .sync-detail{min-width:0;overflow-wrap:anywhere;color:inherit;opacity:.85}
-.sync-status .sync-detail:empty{display:none}.sync-status[data-state=busy] .sync-symbol{animation:spin 1s linear infinite}
-#refresh[data-sync=success]{color:#94edc2}#refresh[data-sync=warning]{color:#efc38f}#refresh[data-sync=error]{color:#ffb1ad}
-@media(max-width:600px){.sync-status{font-size:10px;padding:4px 9px;gap:5px;flex-wrap:wrap;row-gap:1px}.sync-status .sync-detail{flex:1 1 120px}.sync-status .sync-main{flex:0 1 auto}}
-@media(prefers-reduced-motion:reduce){.sync-status[data-state=busy] .sync-symbol{animation:none}}
-
-.brand-filter{position:relative;z-index:1100;flex-shrink:0;background:#101d2d;border-bottom:1px solid var(--line);padding:5px 16px}
-.brand-filter summary{display:flex;align-items:center;gap:7px;cursor:pointer;width:max-content;max-width:100%;padding:5px 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12px;font-weight:650;list-style:none}
-.brand-filter summary::-webkit-details-marker{display:none}.brand-filter summary:after{content:'⌄';margin-left:4px;color:var(--muted)}
-.brand-filter[open] summary:after{content:'⌃'}
-.brand-filter-menu{position:absolute;top:calc(100% + 4px);left:16px;max-width:calc(100vw - 32px);width:320px;max-height:min(46vh,350px);overflow:auto;background:#15273b;border:1px solid #3b526c;border-radius:13px;padding:10px;box-shadow:0 12px 30px #0007}
-.brand-filter-menu label{display:flex;gap:9px;align-items:center;padding:8px 7px;border-radius:7px;font-size:13px;cursor:pointer}.brand-filter-menu label:hover{background:#263e59}
-.brand-filter-menu input{accent-color:#78baff;width:17px;height:17px;margin:0;flex-shrink:0}.brand-filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.brand-filter-options label{overflow-wrap:anywhere}
-.station-rating{display:flex;gap:5px;align-items:center;font-size:12px;margin:4px 0;color:var(--muted)}.station-rating .rating-star{color:#f5bf55;font-size:15px}.station-rating strong{color:inherit}.leaflet-popup-content .station-rating{color:inherit}.review-link{font-size:12px;text-decoration:underline}
-.fuel-cluster{background:transparent!important;border:0!important}.fuel-cluster-count{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#193854;color:#fff;border:2px solid #8cc6ff;box-shadow:0 2px 8px #0008,0 0 0 4px #3979b346;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
-.fuel-cluster-count:hover{background:#285981}
-@media(max-width:600px){.brand-filter{padding:4px 10px}.brand-filter-menu{left:10px;max-width:calc(100vw - 20px)}}
-/* Reserve space above the controls, including iPhone standalone safe area. */
-@media(max-width:750px){
- .app-header{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 10px));padding-bottom:7px;flex-shrink:0}
-}
-@media(max-width:750px) and (display-mode:standalone){
- .app-header{padding-top:max(34px,calc(env(safe-area-inset-top,0px) + 10px))}
-}
-@media(max-width:750px) and (orientation:landscape){
- .app-header{padding-top:max(9px,calc(env(safe-area-inset-top,0px) + 6px))}
-}
-/* Compact station rows: retain the existing data and actions, but avoid tall button stacks. */
-.station-list{gap:4px;align-items:start}
-.station{grid-template-columns:37px minmax(0,1fr) auto;min-height:0;padding:7px 8px;gap:7px;border-radius:9px;align-items:center}
-.station .list-logo{width:37px;height:33px;border-radius:7px}
-.station-name{font-size:13px;line-height:1.2}
-.station-address,.station-product{margin-top:2px;font-size:11px;line-height:1.25}
-.station time{margin-top:2px;font-size:10px;line-height:1.25}
-.station .station-rating{margin:2px 0;gap:3px;font-size:11px;line-height:1.2}
-.station .rating-star{font-size:13px}
-.station .right{gap:3px;min-width:0}
-.station .price{font-size:21px;line-height:1.1}
-.station.no-price .price,.station.historical .price{font-size:17px}
-.station-actions{display:flex;align-items:center;justify-content:flex-end;gap:3px}
-.station-actions .show-map,.station-actions .map-link{width:29px;height:29px;min-height:29px;padding:0;display:grid;place-items:center;border:1px solid #405d79;border-radius:7px;background:#20364f;color:#b4d7f7;flex:none}
-.station-actions svg{width:15px;height:15px}
-.station-actions .show-map[aria-expanded=true]{background:#365c83;color:#fff}
-.station .list-catalog{padding-top:6px}
-@media(max-width:750px){
- .station-list{gap:3px}.station{padding:6px 7px;gap:6px;grid-template-columns:34px minmax(0,1fr) auto}
- .station .list-logo{width:34px;height:30px}
- .station .price{font-size:20px}
- .station-actions .show-map,.station-actions .map-link{width:30px;height:30px}
-}
-/* Map-first layout, compact vertical station signs and restrained dark basemap.
-   Filter only the tile pane, leaving all brand colors and prices untouched. */
-:root{--map-chrome:#0a1018}
-.app-header{background:var(--map-chrome);border-bottom:1px solid #293747;gap:8px;justify-content:space-between;padding:8px 14px;min-height:0}
-.app-nav{border:0;background:transparent;padding:0;gap:3px;box-shadow:none}
-.app-nav button{width:38px;min-height:38px;padding:0;justify-content:center;border-radius:8px;background:transparent;box-shadow:none;color:#b1bfce}
-.app-nav button[aria-pressed=true]{background:#26394d;color:#fff;box-shadow:none}
-.app-nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.app-nav svg{display:block;width:21px;height:21px}
-.map-head-stats{display:flex;align-items:center;justify-content:center;gap:16px;flex:1;min-width:0}
-.head-stat,.head-count{display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-.head-stat small,.head-count small{font-size:10px;font-weight:650;color:#d4deeb}
-.head-stat strong{font-size:15px;letter-spacing:-.3px}.head-count strong{font-size:17px}
-.min-stat strong{color:#69d98b}.avg-stat strong{color:#85b5ff}.max-stat strong{color:#ff8585}
-#refresh{border:0;background:transparent;flex-basis:36px;width:36px;height:38px}
-main{position:relative}
-.map-filter-bar{display:flex;align-items:center;gap:6px;flex-shrink:0;padding:5px 10px;background:var(--map-chrome);border-bottom:1px solid #253747;position:relative;z-index:1100}
-#compactFuel{flex:0 1 auto;width:auto;max-width:180px;height:31px;background:#1a293b;border:1px solid #35495d;border-radius:7px;font-size:12px;padding:0 5px}
-.brand-filter{padding:0;border:0;background:none;min-width:0}
-.brand-filter summary{height:31px;padding:5px 8px;border-radius:7px;border-color:#35495d;white-space:nowrap;font-size:12px;max-width:190px;overflow:hidden}
-.brand-filter-menu{left:0;max-width:calc(100vw - 20px)}
-body[data-view=map] .map-filter-bar{position:absolute;top:8px;left:8px;right:auto;max-width:calc(100% - 104px);border:0;padding:0;background:none;gap:5px}
-body[data-view=map] .map-filter-bar #compactFuel,body[data-view=map] .brand-filter summary{background:#102030ed;border-color:#6b8193;box-shadow:0 2px 6px #0005}
-body[data-view=map] .brand-filter-menu{left:auto;right:0}
-.map-wrap{background:#253a50}
-#fuelMap .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) saturate(.78) brightness(.83) contrast(.92)}
-#fuelMap .leaflet-tile-pane .leaflet-tile{outline:1px solid transparent}
-.map-controls{top:8px;right:8px;gap:5px}
-.map-controls button{width:33px;height:33px;border-radius:8px;background:#102030ed;border-color:#6b8193;box-shadow:0 2px 6px #0005}
-.map-controls button svg{width:18px;height:18px}
-.leaflet-top.leaflet-left{top:44px}
-.leaflet-bar a{width:28px!important;height:28px!important;line-height:28px!important;background:#102030ed!important;color:#e8f0fb!important;border-color:#6b8193!important}
-.map-key{display:none}
-.leaflet-control-scale-line{background:#102030d9;color:#fff;border-color:#a6b8ca}
-.leaflet-control-attribution{background:#102030e8!important;color:#c5d6e5!important;font-size:9px!important}
-.leaflet-control-attribution a{color:#a6ceff!important}
-.price-pin .pin-inner{width:38px;height:51px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 1px 2px #0008)}
-.price-pin .pin-inner:after{display:none}
-.price-pin .pin-logo,.price-pin .pin-inner.no-price .pin-logo{width:33px;height:33px;border-radius:3px;border:1px solid #c5ced8;overflow:hidden}
-.price-pin .pin-logo .brand-image,.price-pin .pin-logo .brand-badge{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.price-pin .pin-price,.price-pin .pin-inner.no-price .pin-price{height:17px;min-width:36px;line-height:15px;padding:0 2px;background:#fff;color:var(--sign-price,#59687a);border:1px solid #c5ced8;border-top:2px solid var(--sign-price,#59687a);border-radius:1px;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;text-align:center}
-.price-pin .pin-low{--sign-price:#167b25}.price-pin .pin-mid{--sign-price:#1d42c4}.price-pin .pin-high{--sign-price:#c72026}.price-pin .pin-historical,.price-pin .pin-unknown{--sign-price:#64748b}
-.fuel-cluster-count{width:30px;height:30px;background:#18384e;border:1px solid #b1c8da;box-shadow:0 1px 5px #0008;font-size:12px}
-@media(min-width:751px){.app-header{padding:8px 18px}.map-head-stats{flex:0 1 auto;margin:0 auto;gap:22px}.head-stat strong{font-size:17px}}
-@media(max-width:750px){
- .app-header{padding:max(9px,calc(env(safe-area-inset-top,0px) + 6px)) 7px 6px;gap:5px}
- .app-nav{gap:1px}.app-nav button{width:34px;min-height:36px}
- .map-head-stats{gap:clamp(5px,2vw,12px)}.head-stat strong{font-size:14px}.head-count strong{font-size:15px}
- .head-stat small,.head-count small{font-size:9px}#refresh{flex-basis:32px;width:32px}
- body[data-view=map] .map-filter-bar{max-width:calc(100% - 94px)}
- body[data-view=map] .map-filter-bar #compactFuel{max-width:145px}
- body[data-view=map] .brand-filter summary{max-width:132px}
- body[data-view=map] .brand-filter-menu{right:auto;left:0;width:min(270px,calc(100vw - 140px))}
-}
-@media(max-width:750px) and (display-mode:standalone){.app-header{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 6px))}}
-@media(max-width:350px){.head-stat strong{font-size:12px}.head-count small{font-size:8px}.app-nav button{width:30px}.map-head-stats{gap:4px}body[data-view=map] .map-filter-bar #compactFuel{max-width:118px}body[data-view=map] .brand-filter summary{max-width:112px}}
-/* Switch the same OSM tiles between light and dark without reloading map data. */
-body[data-map-theme=light] #fuelMap .leaflet-tile-pane{filter:none}
-body[data-map-theme=light] .map-wrap{background:#d6dfd7}
-#mapTheme .theme-moon{display:none}
-body[data-map-theme=light] #mapTheme .theme-sun{display:none}
-body[data-map-theme=light] #mapTheme .theme-moon{display:inline}
-/* Responsive filter panel, native momentum scrolling, light transitions. */
-.station-panel,.brand-filter-menu,.leaflet-popup-scrolled{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
-.station-panel{scrollbar-gutter:stable}
-.station-list{contain:layout style}
-.price-pin .pin-inner{filter:none}
-.price-pin .pin-logo,.price-pin .pin-price{box-shadow:0 1px 2px #0005}
-#compactFuel,body[data-view=map] .map-filter-bar #compactFuel,.brand-filter summary,body[data-view=map] .brand-filter summary{
- height:35px;background:#17283bef;border:1px solid #536a82;border-radius:11px;box-shadow:0 2px 6px #0003;font-weight:650;
-}
-#compactFuel{padding-inline:8px;color:#e8f2ff}
-.brand-filter summary{padding-inline:10px;transition:background .16s,border-color .16s}
-.brand-filter[open] summary{background:#244661!important;border-color:#84b9ed!important}
-.brand-filter summary:after{font-size:14px;line-height:1}
-.brand-filter{position:static}
-.map-filter-bar{z-index:1100}
-.brand-filter-menu,body[data-view=map] .brand-filter-menu{
- position:absolute;top:calc(100% + 7px);left:0;right:auto;width:min(330px,calc(100vw - 20px));max-width:calc(100vw - 20px);
- max-height:min(65dvh,460px);padding:11px;background:#142438;border:1px solid #425b74;border-radius:17px;box-shadow:0 9px 28px #0007;
- overflow:auto;transform-origin:top left;
-}
-.brand-filter[open] .brand-filter-menu{animation:filterEnter .16s ease-out}
-@keyframes filterEnter{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.filter-menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 9px}
-.filter-menu-head strong{font-size:16px;display:block;letter-spacing:-.3px}.filter-menu-head small{font-size:11px;color:#9eb4c9}
-.filter-done{width:32px;height:32px;flex-shrink:0;border:1px solid #557c9c;background:#294b69;color:#d7efff;font-size:16px;border-radius:10px}
-.filter-menu-actions{display:flex;justify-content:space-between;gap:6px;align-items:center;border-bottom:1px solid #2e4359;padding-bottom:7px;margin-bottom:8px}
-.brand-filter-menu .filter-all,.filter-menu-actions>button{padding:7px 10px;border:1px solid #384e66;border-radius:9px;min-height:34px;background:#1a2e43;color:#c5d9ec;font-size:12px}
-.brand-filter-options{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.brand-filter-menu label.brand-option{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 12px;gap:5px;min-height:45px;padding:6px;border:1px solid #2d4359;border-radius:10px;background:#101e30;color:#a8bed2;transition:background .15s,border-color .15s}
-.brand-filter-menu label.brand-option.is-selected{background:#213b52;border-color:#527c9e;color:#eef6ff}
-.brand-option input{position:absolute;opacity:0;width:1px;height:1px}
-.brand-option:focus-within{outline:2px solid #81b9ee;outline-offset:1px}
-.brand-option .filter-logo{width:28px;height:28px;border-radius:6px;overflow:hidden}
-.filter-brand-name{font-size:11px;line-height:1.15;overflow-wrap:anywhere;font-weight:700}
-.filter-brand-count{position:absolute;right:5px;bottom:2px;font-size:8px;color:#9eb4c9;line-height:1}
-.brand-option:after{content:'';width:11px;height:11px;border:1px solid #7990a7;border-radius:4px;align-self:start;margin-top:3px}
-.brand-option.is-selected:after{content:'✓';font-size:9px;font-weight:800;text-align:center;line-height:10px;color:#122638;background:#95c7f5;border-color:#95c7f5}
-.map-controls button,.app-nav button,.station-actions button,.filter-done{transition:background .15s,opacity .15s}
-.map-controls button:active,.filter-done:active,.station-actions button:active{opacity:.72}
-@media(max-width:750px){
- body[data-view=map] .map-filter-bar{max-width:calc(100% - 88px)}
- .brand-filter-menu,body[data-view=map] .brand-filter-menu{width:min(330px,calc(100vw - 20px));max-width:calc(100vw - 20px)}
- .leaflet-top.leaflet-left{top:48px}
-}
-@media(prefers-reduced-motion:reduce){.brand-filter[open] .brand-filter-menu{animation:none}.brand-option,.brand-filter summary,.map-controls button,.app-nav button,.station-actions button,.filter-done{transition:none}}
-/* Compact, real last-success timestamp; keep the primary controls unchanged. */
-.last-update{display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;color:#a6bad0;font-size:10px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
-.last-update svg{width:12px;height:12px;flex-shrink:0}
-.last-update time{color:#d5e4f2}
-@media(min-width:751px){.app-header .last-update{margin-left:4px;flex:0 0 auto}}
-@media(max-width:750px){
- .app-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:5px;row-gap:2px}
- .app-header .last-update{grid-column:1/-1;justify-self:end;padding-right:2px;font-size:10px}
- .app-header .map-head-stats{min-width:0}
-}
-/* Kafsima map cockpit: one compact command bar, crisp price tags and an optional best-price dock. */
-:root{--accent:#8cc9ff;--surface:#102033;--line:#293f55}
-.app-header{background:linear-gradient(115deg,#101e30,#0b1420 65%);border-bottom-color:#2a4057}
-.app-nav{padding:3px;background:#0a1422;border:1px solid #293d51;border-radius:13px}
-.app-nav button{border-radius:9px}
-.app-nav button[aria-pressed=true]{background:linear-gradient(145deg,#355b7e,#21384f);box-shadow:inset 0 1px 0 #ffffff20}
-.head-stat strong{font-weight:780}.head-count{padding-right:7px;border-right:1px solid #304357}
-.last-update{color:#8299b1}
-#refresh{border-radius:10px;background:#142438}
-body[data-view=map] .map-filter-bar{top:10px;left:10px;gap:6px}
-#compactFuel,body[data-view=map] .map-filter-bar #compactFuel,.brand-filter summary,body[data-view=map] .brand-filter summary{
- border-radius:12px;border-color:#516b83;background:linear-gradient(145deg,#253b50f5,#122335f5);height:37px
-}
-.brand-filter[open] summary{box-shadow:0 0 0 2px #8cc9ff25}
-.map-controls{top:10px;right:10px;gap:5px}
-.map-controls button{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#253b50f5,#122335f5);border-color:#516b83}
-.price-pin .pin-logo,.price-pin .pin-inner.no-price .pin-logo{border-radius:5px;box-shadow:0 2px 4px #0005}
-.price-pin .pin-price,.price-pin .pin-inner.no-price .pin-price{border-radius:4px;font-size:11px;font-weight:850}
-.price-pin .pin-low{--sign-price:#117a35;background:#edfdf2;border-color:#5fa979;border-top-color:#117a35}
-.price-pin .pin-mid{--sign-price:#234d93}.price-pin .pin-high{--sign-price:#a7383e}
-.best-dock{position:absolute;left:10px;bottom:calc(33px + env(safe-area-inset-bottom,0px));z-index:850;max-width:calc(100% - 20px);color:#eaf3ff}
-.best-dock>summary{display:flex;align-items:center;gap:7px;min-height:40px;padding:8px 11px;background:#132638f5;border:1px solid #52748c;border-radius:13px;box-shadow:0 3px 12px #0004;list-style:none;cursor:pointer;font-size:12px;font-weight:650;width:max-content;max-width:100%}
-.best-dock>summary::-webkit-details-marker{display:none}
-.best-dock>summary svg{width:17px;height:17px;color:#90dcb9}
-.best-dock>summary strong{font-size:13px;color:#bcebd2;border-left:1px solid #466277;padding-left:8px;font-variant-numeric:tabular-nums}
-.best-dock>summary:after{content:'⌃';font-size:13px;color:#aac0d5}
-.best-dock[open]>summary:after{content:'⌄'}
-.best-dock-body{position:absolute;bottom:calc(100% + 7px);left:0;width:min(330px,calc(100vw - 24px));max-height: min(52dvh,370px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;background:#132438;border:1px solid #476079;border-radius:17px;box-shadow:0 8px 30px #0007}
-.best-dock[open] .best-dock-body{animation:filterEnter .16s ease-out}
-.best-dock-title{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
-.best-dock-title strong{font-size:15px}.best-dock-title small{font-size:10px;color:#a6bad0}
-.best-row{display:grid;grid-template-columns:16px 31px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;text-align:left;background:#1a3045;border:1px solid #2e465d;border-radius:9px;margin:4px 0;padding:7px 6px;min-height:47px}
-.best-rank{font-size:11px;color:#91aac3;text-align:center}.best-logo{width:31px;height:28px;border-radius:5px}
-.best-name{display:flex;flex-direction:column;min-width:0}.best-name strong{font-size:12px;overflow-wrap:anywhere}.best-name small{font-size:10px;color:#a7bacd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.best-value{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#c0d8f6}.best-value.low{color:#9fe0b9}.best-value.high{color:#f3a5a9}
-.best-empty{font-size:12px;padding:10px;color:#adbed0}
-#bestDockList{width:100%;margin-top:7px;min-height:35px;border:1px solid #426783;background:#203d56;border-radius:9px;color:#d9ecff;font-weight:650;font-size:12px}
-#bestDockList span{margin-left:5px}
-.list-tools{background:#0b1524;border-bottom-color:#31465a}
-.station{background:linear-gradient(125deg,#17283d,#111e30);border-color:#2b4157;border-radius:12px}
-.station.cheapest{background:linear-gradient(125deg,#1b3337,#142638);border-color:#3b6859}
-.station.cheapest .price{color:#a7edc1}
-.station .station-actions .show-map,.station .station-actions .map-link{border-radius:8px}
-.leaflet-popup-content-wrapper{border-radius:19px;border-color:#537089;box-shadow:0 10px 32px #0007}
-.catalog-row{border-radius:9px;min-height:35px;background:#1c3045}.catalog-selected{background:#25405a;border-color:#4d7696}
-@media(min-width:751px){.app-header{padding-block:10px}.map-head-stats{gap:26px}.best-dock{left:16px}.map-controls{right:16px}.map-controls button{width:40px;height:40px}}
-@media(max-width:750px){.app-header{column-gap:4px}.app-nav{padding:2px}.head-count{padding-right:3px}.map-head-stats{gap:clamp(4px,1.8vw,10px)}.best-dock>summary{min-height:37px;padding:7px 9px}.leaflet-top.leaflet-left{top:51px}}
-@media(max-width:350px){.head-count{border:0;padding:0}.app-nav button{width:28px}}
-@media(prefers-reduced-motion:reduce){.best-dock[open] .best-dock-body{animation:none}}
-</style></head><body data-view="map" data-map-theme="dark">
-<header class="app-header"><span id="regionLabel" class="sr-only">Αχαΐα</span><nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav><div class="map-head-stats" aria-label="Στατιστικά τιμών"><span class="head-count"><strong id="count">—</strong><small>Πρατήρια</small></span><span class="head-stat min-stat"><small>Min</small><strong id="min">—</strong></span><span class="head-stat avg-stat"><small>Μ.Ο.</small><strong id="avg">—</strong></span><span class="head-stat max-stat"><small>Max</small><strong id="max">—</strong></span></div><button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button><div class="last-update" id="lastUpdate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ενημέρωση: <time id="lastUpdateTime">—</time></span></div></header>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f3ef"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Καύσιμα · Πάτρα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="stylesheet" href="/atlas.css"></head><body data-view="map" data-map-theme="dark">
+<header class="app-header">
+  <div class="brand">
+    <img src="/icon-192.png" alt="" width="42" height="42">
+    <div><strong>Καύσιμα</strong><span id="regionLabel">Πάτρα</span></div>
+  </div>
+  <nav class="app-nav" aria-label="Πλοήγηση"><button data-view="map" aria-controls="mapView" aria-pressed="true" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></svg><span>Χάρτης</span></button><button data-view="list" aria-controls="listView" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Πρατήρια</span></button></nav>
+  <div class="header-actions">
+    <div class="last-update" id="lastUpdate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ενημέρωση: <time id="lastUpdateTime">—</time></span></div>
+    <button class="icon-button" id="refresh" type="button" aria-label="Ανανέωση" title="Ανανέωση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.6-4L20 8M4 16l2.9 3A7 7 0 0 0 18.5 15"/></svg></button>
+  </div>
+</header>
 <div id="syncStatus" class="sync-status" hidden data-state="busy" role="status" aria-live="polite" aria-atomic="true"><span id="syncSymbol" class="sync-symbol" aria-hidden="true">↻</span><span id="syncMain" class="sync-main">Φόρτωση τιμών…</span><span id="syncDetail" class="sync-detail"></span></div>
-<main><section class="summary-panel"><div class="fuel-selector"><div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div></div></section>
-<div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel" aria-label="Καύσιμο στον χάρτη"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><div class="filter-menu-head"><div><strong>Πρατήρια</strong><small>Επίλεξε τις εταιρείες που θέλεις</small></div><button id="brandFilterDone" type="button" class="filter-done" aria-label="Κλείσιμο φίλτρων">✓</button></div><div class="filter-menu-actions"><label class="filter-all"><input id="brandFilterAll" type="checkbox" checked> Όλα</label><button id="brandFilterNone" type="button">Κανένα</button></div><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div><div class="layout"><section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button id="mapTheme" type="button" aria-label="Φωτεινός χάρτης" title="Φωτεινός χάρτης" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div><details class="best-dock" id="bestDock"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14h18M6 9l5 4 4-5 5 5m-4 0h4V9"/></svg><span>Οικονομικότερα</span><strong id="bestDockPrice">—</strong></summary><div class="best-dock-body"><div class="best-dock-title"><strong>Κορυφαίες τιμές</strong><small>€/λίτρο · Επιλεγμένο καύσιμο</small></div><div id="bestDockRows"></div><button id="bestDockList" type="button">Όλα τα πρατήρια στη λίστα <span aria-hidden="true">→</span></button></div></details><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span></div></section>
-<section id="listView" class="station-panel" hidden><div class="list-tools"><div class="list-head"><h2 id="stationHeading">Πρατήρια</h2><span id="listCount">0</span></div><div class="toolbar"><input id="query" type="search" placeholder="Αναζήτηση πρατηρίου" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option></select></div><label class="price-filter"><input id="pricedOnly" type="checkbox"> Μόνο με διαθέσιμη τιμή</label><p id="listStatus" class="source" role="status"></p></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section></div></main>
+<main class="workspace">
+  <aside class="market-panel" aria-label="Καύσιμα και φίλτρα">
+    <h1>Τιμές καυσίμων</h1>
+    <div class="fuel-selector">
+      <h2>Τύπος καυσίμου</h2>
+      <div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div>
+    </div>
+    <div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><div class="filter-menu-head"><div><strong>Πρατήρια</strong><small>Επίλεξε τις εταιρείες που θέλεις</small></div><button id="brandFilterDone" type="button" class="filter-done" aria-label="Κλείσιμο φίλτρων">✓</button></div><div class="filter-menu-actions"><label class="filter-all"><input id="brandFilterAll" type="checkbox" checked> Όλα</label><button id="brandFilterNone" type="button">Κανένα</button></div><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div>
+    <div class="market-stats" aria-label="Στατιστικά τιμών">
+      <div class="head-stat min-stat">
+        <small>Χαμηλότερη</small>
+        <div class="min-figure"><strong id="min">—</strong><span class="min-unit">€/λίτρο</span></div>
+      </div>
+      <div class="head-stat avg-stat"><small>Μέση</small><strong id="avg">—</strong></div>
+      <div class="head-stat max-stat"><small>Υψηλότερη</small><strong id="max">—</strong></div>
+      <div class="head-stat head-count"><small>Με τιμή</small><strong id="count">—</strong></div>
+    </div>
+    <div class="desktop-rankings"></div>
+  </aside>
+  <div class="layout">
+    <section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button id="mapTheme" type="button" aria-label="Φωτεινός χάρτης" title="Φωτεινός χάρτης" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div><details class="best-dock" id="bestDock"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14h18M6 9l5 4 4-5 5 5m-4 0h4V9"/></svg><span>Οικονομικότερα</span><strong id="bestDockPrice">—</strong></summary><div class="best-dock-body"><div class="best-dock-title"><strong>Κορυφαίες τιμές</strong><small>€/λίτρο · Επιλεγμένο καύσιμο</small></div><div id="bestDockRows"></div><button id="bestDockList" type="button">Όλα τα πρατήρια στη λίστα <span aria-hidden="true">→</span></button></div></details></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div></section>
+    <section id="listView" class="station-panel" hidden><div class="list-tools"><div class="list-head"><h2 id="stationHeading">Πρατήρια</h2><span id="listCount">0</span></div><div class="toolbar"><input id="query" type="search" placeholder="Αναζήτηση πρατηρίου" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option></select></div><label class="price-filter"><input id="pricedOnly" type="checkbox"> Μόνο με διαθέσιμη τιμή</label><p id="listStatus" class="source" role="status"></p></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section>
+  </div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
 const $=id=>document.getElementById(id),priceFmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:3,maximumFractionDigits:3}),money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}),norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
 const fuelTypes=[['95','Αμόλυβδη 95'],['98','Αμόλυβδη 98'],['100','Αμόλυβδη 100'],['98_100','Αμόλυβδη 98–100'],['diesel','Diesel'],['premiumdiesel','Premium Diesel'],['lpg','LPG']];
@@ -434,7 +124,6 @@ function availableTypes(snapshot){
 }
 function renderFuelTabs(){
  const tabs=$('fuelTabs');const buttons=fuelTypes.filter(([k])=>availableFuels.has(k));
- tabs.style.setProperty('--fuel-count',String(Math.max(1,buttons.length)));
  tabs.replaceChildren(...buttons.map(([k,label])=>{const b=el('button','',label);b.type='button';b.dataset.fuel=k;b.setAttribute('aria-pressed',String(k===fuel));return b}));
  $('compactFuel').replaceChildren(...buttons.map(([k,label])=>{const o=el('option','',label);o.value=k;return o}));$('compactFuel').value=fuel;
 }
@@ -924,6 +613,17 @@ function stationAction(tag,cls,label,kind){
  const paths={map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15',directions:'m3 11 18-8-8 18-3-7-7-3z',prices:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1'};
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',paths[kind]);svg.append(path);n.append(svg);return n;
 }
+const wideMapLayout=window.matchMedia('(min-width: 820px)');
+const bestDock=$('bestDock');
+const mapWrap=bestDock.parentElement;
+const desktopRankings=document.querySelector('.desktop-rankings');
+function placeBestDock(){
+ const wide=wideMapLayout.matches;
+ (wide?desktopRankings:mapWrap).append(bestDock);
+ bestDock.open=wide;
+}
+placeBestDock();
+wideMapLayout.addEventListener('change',placeBestDock);
 function renderBestPrices(rows,bands){
  const candidates=rows.filter(s=>s.hasPrice&&!s.isHistorical&&Number.isFinite(s.amount)).sort((a,b)=>a.amount-b.amount||String(a.id).localeCompare(String(b.id)));
  $('bestDockPrice').textContent=candidates.length?candidates[0].amount.toFixed(3)+' €':'—';
@@ -936,11 +636,11 @@ function renderBestPrices(rows,bands){
   const name=el('span','best-name'),value=el('strong','best-value '+priceBand(s.amount,bands),s.amount.toFixed(3)+' €');
   name.append(el('strong','',s.name),el('small','',s.street&&s.street!==s.name?s.street:'Πάτρα'));
   button.append(el('span','best-rank',String(i+1)),stationLogo(s,'best-logo'),name,value);
-  button.onclick=()=>{$('bestDock').open=false;if(hasLocation(s)&&fuelMap)focusStation(String(s.id));else{setView('list');$('sort').value='cheap';render()}};
+  button.onclick=()=>{if(!wideMapLayout.matches)bestDock.open=false;if(hasLocation(s)&&fuelMap)focusStation(String(s.id));else{setView('list');$('sort').value='cheap';render()}};
   box.append(button)
  });
 }
-$('bestDockList').onclick=()=>{$('bestDock').open=false;setView('list');$('sort').value='cheap';render()};
+$('bestDockList').onclick=()=>{if(!wideMapLayout.matches)bestDock.open=false;setView('list');$('sort').value='cheap';render()};
 function render(){
  $('regionLabel').textContent=!fuelDaddyOnly&&(data?.source==='4real.gr'||data?.manualOfficial||inventory.length)?'Αχαΐα':'Πάτρα';
  $('sampleWarning').hidden=data?.mode!=='snapshot';$('stationHeading').textContent='Πρατήρια '+$('regionLabel').textContent;
@@ -1033,6 +733,7 @@ async function loadDirect(){
  finally{if(seq===sequence){loadedFuel=selected;$('refresh').disabled=false;updateSync(data,selected);render();$('source').replaceChildren();const a=el('a','','Πηγή δεδομένων ↗');a.href='https://www.fueldaddy.gr/patra-patreon-achaias-greece';a.target='_blank';a.rel='noopener noreferrer';$('source').append(a,document.createTextNode(' · Η ώρα λήψης δεν είναι ώρα δήλωσης.'))}}
 }
 async function load(){
+ $('compactFuel').value=fuel;
  if(fuelDaddyOnly)return loadDirect();
  lastDataCheck=Date.now();const seq=++sequence,selected=fuel;controller?.abort();controller=new AbortController();const signal=controller.signal;
  $('refresh').disabled=true;showSync('busy','Ενημέρωση τιμών…');if(loadedFuel!==selected)data=null;render();markStatus('Ανανέωση…',false);const inventoryTask=refreshInventory(signal);
