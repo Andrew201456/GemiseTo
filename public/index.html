@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-11"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-12"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -148,12 +148,21 @@ function validRows(){return (data?.stations||[]).flatMap(s=>{const p=s.prices?.[
 
 const PATRA=[38.2466,21.7346];let fuelMap=null,mapLayer=null,mapMarkers=new Map(),mapSignature='',lastMapBounds='',mapRows=[],pendingMapFit=false,activeView='map';
 const mobileMapLayout=window.matchMedia('(max-width: 819px)');
-let selectedSheet=null;
-function closeStationSheet({restoreFocus=false}={}){
+let selectedSheet=null,sheetCloseTimer=null;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function closeStationSheet({restoreFocus=false,animate=false}={}){
+ const sheet=$('stationSheet'),content=$('stationSheetContent');
+ if(sheetCloseTimer!==null){clearTimeout(sheetCloseTimer);sheetCloseTimer=null}
  const previous=selectedSheet;selectedSheet=null;
- $('stationSheet').hidden=true;$('stationSheetContent').replaceChildren();document.body.classList.remove('station-sheet-open');
  if(previous){previous.inner.classList.remove('pin-selected');previous.marker.setZIndexOffset(previous.baseZ);
   if(restoreFocus&&activeView==='map')previous.marker.getElement()?.focus({preventScroll:true})}
+ const finish=()=>{sheetCloseTimer=null;sheet.hidden=true;sheet.classList.remove('is-closing');sheet.inert=false;content.replaceChildren();document.body.classList.remove('station-sheet-open')};
+ // Immediate teardown for filter changes, data refresh, resize and tab navigation.
+ // User-initiated dismissal gets a short exit animation. Cancel it on re-selection.
+ if(animate&&previous&&!sheet.hidden&&mobileMapLayout.matches&&!reducedMotion.matches){
+  sheet.classList.add('is-closing');sheet.inert=true;
+  sheetCloseTimer=setTimeout(finish,260);
+ }else finish();
 }
 function openStationSheet(station,marker,inner,baseZ){
  closeStationSheet();
@@ -165,8 +174,8 @@ function openStationSheet(station,marker,inner,baseZ){
  content.replaceChildren(catalog.pop);$('stationSheet').hidden=false;document.body.classList.add('station-sheet-open');
  content.scrollTop=0;catalog.load();$('closeStationSheet').focus({preventScroll:true});
 }
-$('closeStationSheet').onclick=()=>closeStationSheet({restoreFocus:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedSheet){e.preventDefault();closeStationSheet({restoreFocus:true})}});
+$('closeStationSheet').onclick=()=>closeStationSheet({restoreFocus:true,animate:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedSheet){e.preventDefault();closeStationSheet({restoreFocus:true,animate:true})}});
 
 function setView(view,{scroll=true}={}){
  if(!['map','list'].includes(view))return;
@@ -295,7 +304,7 @@ function setMapTheme(theme,{persist=true}={}){
 let savedMapTheme='dark';try{savedMapTheme=localStorage.getItem('kafsima.mapTheme')||'dark'}catch{}
 setMapTheme(savedMapTheme,{persist:false});
 $('mapTheme').onclick=()=>setMapTheme(document.body.dataset.mapTheme==='dark'?'light':'dark');
-function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.22,wheelDebounceTime:45,wheelPxPerZoomLevel:90,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);fuelMap.on('click',()=>{if(mobileMapLayout.matches)closeStationSheet()});if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
+function initFuelMap(){try{if(!window.L)throw Error('Leaflet unavailable');fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.22,wheelDebounceTime:45,wheelPxPerZoomLevel:90,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:true}).setView(PATRA,13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);fuelMap.on('zoomend',renderMapClusters);fuelMap.on('click',()=>{if(mobileMapLayout.matches&&selectedSheet)closeStationSheet({animate:true})});if(window.ResizeObserver)new ResizeObserver(()=>fuelMap.invalidateSize({pan:false})).observe($('fuelMap'));$('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13)}catch{$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}}
 
 const LOCATION_ALIASES={
  '4real-12dce964adb4fa7df022':'bp-akti',

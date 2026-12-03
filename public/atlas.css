@@ -1030,3 +1030,112 @@ body[data-map-theme=dark] {
  .glass-navigation .app-nav::before,.glass-theme,.glass-theme svg {transition:none}
  .glass-theme:active,.glass-theme:hover svg {transform:none}
 }
+
+
+/* Motion polish — brief, purposeful transitions around user interactions.
+   No continuous animation of the map, tiles or unselected price markers. */
+:root {
+ --motion-spring:cubic-bezier(.16,1,.3,1);
+ --motion-exit:cubic-bezier(.4,0,.7,1);
+ --close-surface:#eaf0f6;
+ --close-line:#cbd6e2;
+ --close-ink:#27405b;
+}
+body[data-map-theme=dark] {
+ --close-surface:#273c53;
+ --close-line:#456079;
+ --close-ink:#e7f2ff;
+}
+@keyframes gemise-pin-select {
+ 0% {transform:scale(1)}
+ 45% {transform:scale(var(--pin-overshoot))}
+ 75% {transform:scale(var(--pin-settle))}
+ 100% {transform:scale(var(--pin-target))}
+}
+.price-pin .pin-inner.pin-selected {
+ --pin-target:1.16;--pin-overshoot:1.27;--pin-settle:1.12;
+ animation:gemise-pin-select .38s var(--motion-spring) both;
+}
+@keyframes gemise-detail-in {
+ from {opacity:0;transform:translateY(7px)}
+ to {opacity:1;transform:translateY(0)}
+}
+@keyframes gemise-popup-in {
+ from {opacity:0;transform:translateY(9px) scale(.96)}
+ to {opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes gemise-row-in {
+ from {opacity:0;transform:translateY(5px)}
+ to {opacity:1;transform:translateY(0)}
+}
+.station-popup .catalog-row {
+ animation:gemise-row-in .26s var(--motion-spring) both;
+ transition:background .18s ease,border-color .18s ease;
+}
+.station-popup .catalog-row:nth-child(2) {animation-delay:24ms}
+.station-popup .catalog-row:nth-child(3) {animation-delay:48ms}
+.station-popup .catalog-row:nth-child(4) {animation-delay:72ms}
+.station-popup .catalog-row:nth-child(5) {animation-delay:96ms}
+.station-popup .catalog-row:nth-child(n+6) {animation-delay:120ms}
+.station-popup .popup-directions,.station-popup .direct-more {
+ transition:transform .17s var(--motion-spring),background .18s ease,border-color .18s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.station-popup :is(.popup-directions,.direct-more):active {transform:scale(.97)}
+.glass-navigation .app-nav button:active {transform:scale(.96)}
+.glass-navigation .app-nav button {transition:transform .2s var(--motion-spring),color .18s ease}
+@media (min-width:820px) {
+ .leaflet-popup-content-wrapper {animation:gemise-popup-in .3s var(--motion-spring) both;transform-origin:50% 100%}
+ .leaflet-popup-content .station-popup .popup-head {padding-right:37px;min-height:40px}
+ #fuelMap .leaflet-popup a.leaflet-popup-close-button {
+  top:7px;right:7px;width:36px;height:36px;display:grid;place-items:center;
+  border-radius:12px;background:var(--close-surface);border:1px solid var(--close-line);
+  color:var(--close-ink);font:500 27px/1 system-ui,sans-serif;
+  text-decoration:none;transition:background .16s ease,transform .18s var(--motion-spring);
+ }
+ #fuelMap .leaflet-popup a.leaflet-popup-close-button:active {transform:scale(.91)}
+}
+@media (max-width:819px) {
+ .price-pin .pin-inner.pin-selected {
+  --pin-target:1.10;--pin-overshoot:1.21;--pin-settle:1.07;
+ }
+ .station-sheet:not([hidden]) {
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -10px 40px #00000050,inset 0 1px 0 var(--glass-specular);
+  animation:gemise-sheet-spring .38s var(--motion-spring) both;
+ }
+ @keyframes gemise-sheet-spring {
+  0% {transform:translateY(100%);opacity:.88}
+  100% {transform:translateY(0);opacity:1}
+ }
+ .station-sheet.is-closing:not([hidden]) {
+  animation:gemise-sheet-out .24s var(--motion-exit) both;
+  pointer-events:none;
+ }
+ @keyframes gemise-sheet-out {
+  from {transform:translateY(0);opacity:1}
+  to {transform:translateY(100%);opacity:.7}
+ }
+ .station-sheet-header {padding-top:15px;padding-bottom:7px}
+ .station-sheet-header strong {font-size:.87rem;letter-spacing:-.01em}
+ #closeStationSheet {
+  width:46px;height:46px;border-radius:15px;
+  background:var(--close-surface);border:1px solid var(--close-line);color:var(--close-ink);
+  box-shadow:inset 0 1px 0 var(--control-sheen),0 2px 6px #0000000e;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--motion-spring),background .18s ease;
+ }
+ #closeStationSheet svg {width:23px;height:23px}
+ #closeStationSheet:active {transform:scale(.88)}
+ .station-sheet-content>.station-popup {animation:gemise-detail-in .28s var(--motion-spring) both}
+ .station-sheet-content .popup-logo {box-shadow:0 2px 7px #00000018}
+ .station-sheet-content .popup-directions,.station-sheet-content .direct-more {min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .price-pin .pin-inner.pin-selected,.station-popup .catalog-row,.leaflet-popup-content-wrapper,
+ .station-sheet:not([hidden]),.station-sheet.is-closing:not([hidden]),.station-sheet-content>.station-popup {animation:none}
+ .station-popup .popup-directions,.station-popup .direct-more,.glass-navigation .app-nav button,
+ #closeStationSheet,#fuelMap .leaflet-popup a.leaflet-popup-close-button {transition:none}
+ .station-popup :is(.popup-directions,.direct-more):active,.glass-navigation .app-nav button:active,
+ #closeStationSheet:active,#fuelMap .leaflet-popup a.leaflet-popup-close-button:active {transform:none}
+}
