@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-14"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-15"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -20,7 +20,7 @@
       <h2>Τύπος καυσίμου</h2>
       <div id="fuelTabs" class="tabs" role="group" aria-label="Καύσιμο"><button data-fuel="95" aria-pressed="true">95</button><button data-fuel="100" aria-pressed="false">100</button><button data-fuel="diesel" aria-pressed="false">Diesel</button><button data-fuel="lpg" aria-pressed="false">LPG</button></div>
     </div>
-    <div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Πρατήρια: Όλα</summary><div class="brand-filter-menu"><div class="filter-menu-head"><div><strong>Πρατήρια</strong><small>Επίλεξε τις εταιρείες που θέλεις</small></div><button id="brandFilterDone" type="button" class="filter-done" aria-label="Κλείσιμο φίλτρων">✓</button></div><div class="filter-menu-actions"><label class="filter-all"><input id="brandFilterAll" type="checkbox" checked> Όλα</label><button id="brandFilterNone" type="button">Κανένα</button></div><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div>
+    <div class="map-filter-bar"><label class="sr-only" for="compactFuel">Καύσιμο</label><select id="compactFuel"><option value="95">Αμόλυβδη 95</option><option value="100">Αμόλυβδη 100</option><option value="diesel">Diesel</option><option value="premiumdiesel">Premium Diesel</option><option value="lpg">LPG</option></select><details class="brand-filter" id="brandFilter"><summary id="brandFilterSummary">Εταιρείες: Όλες</summary><div class="brand-filter-menu"><div class="filter-menu-head"><div><strong>Πρατήρια</strong><small>Επίλεξε τις εταιρείες που θέλεις</small></div><button id="brandFilterDone" type="button" class="filter-done" aria-label="Κλείσιμο φίλτρων">✓</button></div><div class="filter-menu-actions"><label class="filter-all"><input id="brandFilterAll" type="checkbox" checked> Όλα</label><button id="brandFilterNone" type="button">Κανένα</button></div><div class="brand-filter-options" id="brandFilterOptions"></div></div></details></div>
     <div class="market-stats" aria-label="Στατιστικά τιμών">
       <div class="head-stat min-stat">
         <small class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l7 7 4-4 5 5m0-5v5h-5"/></svg><span>Χαμηλότερη</span></small>
@@ -160,20 +160,23 @@ function onViewportChange(){
 }
 function rowsInViewport(rows,bounds){return bounds?rows.filter(s=>hasLocation(s)&&bounds.contains([s.lat,s.lon])):rows;}
 const mobileMapLayout=window.matchMedia('(max-width: 819px)');
+const bottomNavLayout=window.matchMedia('(max-width: 819px) and (min-height: 471px)');
 const mobileFuelSlot=document.querySelector('.mobile-fuel-slot');
 const desktopFuelHome=$('compactFuel').parentElement;
 const desktopThemeHome=$('mapTheme').parentElement;
 const headerActions=document.querySelector('.header-actions');
 const brandTitle=document.querySelector('.brand > div');
+const headerHome=document.querySelector('.app-header');
+const navShell=document.querySelector('.glass-navigation');
 function arrangeCompactHeader(){
- const mobile=mobileMapLayout.matches;
+ const mobile=mobileMapLayout.matches,bottom=bottomNavLayout.matches;
  const selector=$('compactFuel'),theme=$('mapTheme'),update=$('lastUpdate'),refresh=$('refresh');
- const fuelHome=mobile?mobileFuelSlot:desktopFuelHome;
+ const fuelHome=mobile&&!bottom?mobileFuelSlot:desktopFuelHome;
  if(selector.parentElement!==fuelHome){
   if(fuelHome===mobileFuelSlot)fuelHome.append(selector);
   else fuelHome.insertBefore(selector,$('brandFilter'));
  }
- mobileFuelSlot.hidden=!mobile;
+ mobileFuelSlot.hidden=!(mobile&&!bottom);
  const themeHome=mobile?headerActions:desktopThemeHome;
  if(theme.parentElement!==themeHome){
   if(mobile)headerActions.insertBefore(theme,refresh);else desktopThemeHome.append(theme);
@@ -182,9 +185,13 @@ function arrangeCompactHeader(){
  if(update.parentElement!==updateHome){
   if(mobile)brandTitle.append(update);else headerActions.insertBefore(update,refresh);
  }
+ const navHome=bottom?document.body:headerHome;
+ if(navShell.parentElement!==navHome){if(bottom)navHome.insertBefore(navShell,$('stationSheet'));else navHome.insertBefore(navShell,headerActions)}
+ document.body.classList.toggle('bottom-navigation',bottom);
 }
 arrangeCompactHeader();
 mobileMapLayout.addEventListener('change',arrangeCompactHeader);
+bottomNavLayout.addEventListener('change',arrangeCompactHeader);
 let selectedSheet=null,sheetCloseTimer=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function closeStationSheet({restoreFocus=false,animate=false}={}){
@@ -228,7 +235,7 @@ function setView(view,{scroll=true}={}){
  if(view==='list')render();
  if(view==='map'&&fuelMap){fuelMap.invalidateSize({pan:false});if(pendingMapFit){pendingMapFit=false;mapFit()}requestAnimationFrame(()=>{if(activeView==='map'){fuelMap.invalidateSize({pan:false});onViewportChange();}})}
 }
-document.querySelector('.app-header').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b&&b.dataset.view!==activeView)setView(b.dataset.view)});
+navShell.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b&&b.dataset.view!==activeView)setView(b.dataset.view)});
 
 function hasLocation(s){return Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat>=-90&&s.lat<=90&&s.lon>=-180&&s.lon<=180}
 // A fair, conservative price ranking: do not split equal prices or mark historical values green.
@@ -755,7 +762,7 @@ function render(){
  for(const s of filtered){
   const band=!s.hasPrice?'unknown':s.isHistorical?'historical':priceBand(s.amount,bands);
   const card=el('article','station station-band-'+band+(band==='unknown'?' no-price':band==='historical'?' historical':band==='low'?' cheapest':'')),info=el('div','station-info'),right=el('div','right station-quote');
-  info.append(el('div','station-name',s.name),el('div','station-address',s.street||'Αχαΐα'));const rating=stationRating(s);if(rating)info.append(rating);
+  info.append(el('div','station-name',s.name),el('div','station-address',s.street||s.city||'Άγνωστη διεύθυνση'));const rating=stationRating(s);if(rating)info.append(rating);
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
   const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.source==='FuelDaddy'&&s.prices?.[fuel]?.sourceTime?s.prices[fuel].sourceTime:s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
