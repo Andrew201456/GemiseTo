@@ -58,18 +58,19 @@
    invalidateSize(){native.resize();return map},
    closePopup(){map.activePopup?.remove();map.activePopup=null;return map},
    on(names,fn){for(const name of names.split(' '))native.on(name,fn);return map},
-   setTheme(t){native.setStyle(style(t))},
+   setTheme(t){if(t!==theme){theme=t;native.setStyle(style(t))}},
    remove(){map.closePopup();native.remove()},
   };
   const layers=new Set();
   const layer={getLayers:()=>[...layers],hasLayer:m=>layers.has(m),addLayer(m){if(!layers.has(m)){layers.add(m);m._add(map)}},removeLayer(m){if(layers.delete(m))m._remove()},clearLayers(){for(const m of [...layers])layer.removeLayer(m)}};
-  let ready=false,failed=false;
-  const timer=setTimeout(()=>{if(!ready)fail()},16000);
-  function fail(){if(failed)return;failed=true;clearTimeout(timer);onFailure(map,layer)}
+  let ready=false,failed=false,timer=null,rejectLoad;
+  function fail(reason){if(failed)return;failed=true;clearTimeout(timer);if(!ready)rejectLoad(Error(reason));onFailure(map,layer)}
   const loaded=new Promise((resolve,reject)=>{
+   rejectLoad=reject;
+   timer=setTimeout(()=>{if(!ready)fail('Mapbox load timeout')},16000);
    native.once('load',()=>{if(failed)return;ready=true;clearTimeout(timer);resolve({map,layer})});
-   native.on('error',e=>{const status=e.error?.status;if(!ready&&(status===401||status===403||status===404)||ready&&(status===401||status===403)){fail();reject(Error('Mapbox unavailable'))}});
-   native.getCanvas().addEventListener('webglcontextlost',()=>{fail();reject(Error('WebGL unavailable'))},{once:true});
+   native.on('error',e=>{const status=e.error?.status??e.error?.statusCode;if(status===401||status===403||(!ready&&status===404))fail('Mapbox unavailable')});
+   native.getCanvas().addEventListener('webglcontextlost',()=>fail('WebGL unavailable'),{once:true});
   });
   return {map,layer,loaded};
  }
