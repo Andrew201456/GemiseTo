@@ -1983,19 +1983,3 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .station-streetview .streetview-legal a {color:var(--blue-ink)}
 @media (max-width:819px) {.station-sheet-content .streetview-viewport {height:220px}}
 @media (prefers-reduced-motion:reduce) {.streetview-viewport {animation:none}}
-
-
-/* Native vector map canvas. OSM/Leaflet remains the automatic fallback. */
-#vectorFuelMap {position:absolute;inset:0;width:100%;height:100%;font-family:var(--app-font);background:var(--canvas)}
-#vectorFuelMap[hidden] {display:none!important}
-#vectorFuelMap.mapbox-loading {visibility:hidden;pointer-events:none}
-#vectorFuelMap .mapboxgl-marker {cursor:pointer}
-#vectorFuelMap .gemise-gl-marker:focus-visible {outline:2px solid #1688ff;outline-offset:3px}
-#vectorFuelMap .mapboxgl-popup {z-index:750}
-#vectorFuelMap .mapboxgl-popup-content {background:var(--surface);color:var(--ink);border-radius:15px;padding:12px;box-shadow:0 6px 24px #0005;font:inherit;max-height:min(65dvh,520px);overflow:auto}
-#vectorFuelMap .mapboxgl-popup-tip {border-top-color:var(--surface);border-bottom-color:var(--surface)}
-#vectorFuelMap .gemise-gl-popup .popup-head {padding-right:36px}
-#vectorFuelMap .mapboxgl-popup-close-button {top:7px;right:7px;width:33px;height:33px;color:var(--ink);background:var(--ui-well);border:1px solid var(--ui-divider);border-radius:10px;font-size:23px}
-#vectorFuelMap .mapboxgl-ctrl-group {background:var(--surface);border-radius:11px;overflow:hidden}
-body[data-map-theme=dark] #vectorFuelMap .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon {filter:invert(1)}
-#vectorFuelMap .mapboxgl-ctrl-scale {background:var(--surface);color:var(--ink);border-color:var(--muted)}
