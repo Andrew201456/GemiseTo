@@ -2282,3 +2282,16 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .tank-fullscreen .trip-value-net {font-size:26px}
 .tank-fullscreen .trip-value-verdict,.tank-fullscreen .trip-value-line strong {font-size:16px}
 @media (prefers-reduced-motion:reduce) {.trip-value-cue{transition:none}}
+
+/* Explicit opt-in location and one-shot routing. */
+.trip-location-box {display:grid;gap:8px;padding:10px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--ui-well)}
+.trip-locate {display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--ui-divider);border-radius:10px;background:var(--ui-action);color:var(--blue-ink);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.trip-locate:disabled {opacity:.55;cursor:wait}
+.trip-round-label {display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.84rem;font-weight:650;min-height:32px;cursor:pointer}
+.trip-round-label input {width:18px;height:18px;accent-color:#3387ed}
+.trip-route-status {color:var(--blue-ink);font-weight:650}
+.trip-route-credit a {color:var(--blue-ink);text-decoration:underline}
+.trip-route-credit {font-size:.7rem}
+.tank-fullscreen .trip-location-box {padding:14px}
+.tank-fullscreen .trip-locate {font-size:16px;min-height:48px}
+.tank-fullscreen .trip-round-label {font-size:15px}
