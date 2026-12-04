@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-27"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-28"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -163,14 +163,28 @@ function makeFillCalculator(station){
  const display=el('div','tank-display'),displayTop=el('div','tank-display-top'),afterText=el('strong','tank-after'),percent=el('strong','tank-percent');
  display.append(el('div','tank-result-label','Στάθμη μετά τον ανεφοδιασμό'));
  displayTop.append(afterText,percent);
- const gauge=el('div','tank-gauge'),existing=el('div','tank-existing'),added=el('div','tank-added');gauge.append(existing,added);gauge.setAttribute('role','img');
+ const gaugeWrap=el('div','tank-gauge-wrap'),gauge=el('div','tank-gauge'),existing=el('div','tank-existing'),added=el('div','tank-added');
+ gauge.append(existing,added);gauge.setAttribute('role','img');
+ // The handle controls the current fuel level, not the predicted total.
+ // Percent-based steps preserve exact quarter/half/three-quarter settings for any capacity.
+ const gaugeInput=el('input','tank-gauge-input');gaugeInput.type='range';gaugeInput.min='0';gaugeInput.max='100';gaugeInput.step='.1';
+ gaugeInput.setAttribute('aria-label','Τρέχουσα στάθμη ρεζερβουάρ');
+ gaugeWrap.append(gauge,gaugeInput);
+ const dragHint=el('p','tank-drag-hint','Σύρε τη λαβή για να αλλάξεις την τωρινή στάθμη.');
+ if(window.L?.DomEvent)L.DomEvent.disableClickPropagation(gaugeWrap);
+ gaugeInput.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))e.stopPropagation()});
+ function endGaugeDrag(){gaugeWrap.classList.remove('is-dragging')}
+ gaugeInput.addEventListener('pointerdown',()=>gaugeWrap.classList.add('is-dragging'));
+ for(const event of ['pointerup','pointercancel','lostpointercapture','blur','change'])gaugeInput.addEventListener(event,endGaugeDrag);
+ gaugeInput.oninput=()=>setCurrent(tankCapacity*Number(gaugeInput.value)/100);
+ gaugeInput.onchange=()=>setCurrent(tankCapacity*Number(gaugeInput.value)/100);
  const scale=el('div','tank-scale');scale.append(el('span','','0'),el('span','','¼'),el('span','','½'),el('span','','¾'),el('span','','F'));
  const legend=el('div','tank-legend');legend.append(el('span','tank-legend-existing','Υπάρχον'),el('span','tank-legend-added','Προσθήκη'));
  const metrics=el('div','tank-metrics'),addedValue=el('strong','tank-metric-value'),spentValue=el('strong','tank-metric-value'),fullValue=el('strong','tank-full-value'),missing=el('p','tank-overflow');
  missing.setAttribute('aria-live','polite');
  function metric(label,value){const row=el('div','tank-metric');row.append(el('span','',label),value);return row}
  metrics.append(metric('Θα βάλεις',addedValue),metric('Θα πληρώσεις',spentValue),metric('Για να γεμίσει από τώρα',fullValue));
- display.append(displayTop,gauge,scale,legend,metrics,missing);
+ display.append(displayTop,gaugeWrap,scale,dragHint,legend,metrics,missing);
  function paint(){
   const req=tankMode==='liters'?fillLiters:tankBudget;
   const r=calculateTank(tankCapacity,tankCurrent,price,tankMode,req);
@@ -184,6 +198,7 @@ function makeFillCalculator(station){
   request.setAttribute('aria-label',purchaseLabel.textContent);
   const values=tankMode==='liters'?[10,20,30,40,50]:[10,20,30,40,50];
   presetButtons.forEach((b,i)=>{const v=values[i];b.dataset.value=String(v);b.textContent=v+(tankMode==='liters'?' L':' €');b.setAttribute('aria-pressed',String(v===req))});
+  gaugeInput.value=String(Number(r.currentPercent.toFixed(5)));gaugeInput.setAttribute('aria-valuetext',tankNumber.format(tankCurrent)+' λίτρα, '+tankNumber.format(r.currentPercent)+'%');
   existing.style.width=r.currentPercent+'%';added.style.width=Math.max(0,r.percent-r.currentPercent)+'%';
   gauge.setAttribute('aria-label','Από '+Math.round(r.currentPercent)+'% σε '+Math.round(r.percent)+'%');
   afterText.textContent=tankNumber.format(r.after)+' / '+tankNumber.format(tankCapacity)+' L';percent.textContent=Math.round(r.percent)+'%';
