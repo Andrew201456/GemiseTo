@@ -330,6 +330,13 @@ async function handle(request,env,ctx){
 // Exclusive Patras pilot. Setting FUELDADDY_ENABLED=0 restores the previous provider flow.
 async function fetchFuelDaddyOnly(request,env,ctx){
  const url=new URL(request.url);
+ // Browser-visible Maps Embed API key: restrict to this application's HTTPS host and Maps Embed API only.
+ // Do not put a server API credential here. The feature remains usable as an external link without a key.
+ if(url.pathname==='/api/streetview-config'){
+  if(request.method!=='GET')return json({error:'Μη επιτρεπτή μέθοδος'},405);
+  const key=String(env.GOOGLE_MAPS_EMBED_KEY||'').trim();
+  return json({embedKey:/^[A-Za-z0-9_-]{20,128}$/.test(key)?key:null});
+ }
  if(env.FUELDADDY_ENABLED==="0")return handle(request,env,ctx);
  if(!["/api/prices","/api/stations","/api/fuels"].includes(url.pathname))return handle(request,env,ctx);
  if(request.method!=="GET")return json({error:"Μη επιτρεπτή μέθοδος"},405);
