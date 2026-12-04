@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-30"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-31"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -100,6 +100,67 @@ function calculateTank(capacity,current,price,mode,request){
  const added=Math.min(remaining,requested),after=Math.min(capacity,current+added),spent=added*price;
  return {remaining,requested,added,after,spent,fullCost:remaining*price,percent:after/capacity*100,currentPercent:current/capacity*100,unused:mode==='euros'?Math.max(0,request-spent):0};
 }
+// Compare the cost of buying the same liters at two stations. Distance is
+// the additional total road distance versus the alternative, not straight-line distance.
+function calculateTripValue(liters,stationPrice,referencePrice,extraKm,consumption){
+ if(![liters,stationPrice,referencePrice,extraKm,consumption].every(Number.isFinite)||liters<0||stationPrice<=0||referencePrice<=0||extraKm<0||consumption<=0)return null;
+ const gross=liters*(referencePrice-stationPrice),travelLiters=extraKm*consumption/100;
+ // Value the extra fuel at the destination price. Excludes tolls/time/wear.
+ const travelCost=travelLiters*stationPrice,net=gross-travelCost;
+ return {gross,travelLiters,travelCost,net,breakEvenKm:Math.max(0,gross)/(consumption*stationPrice/100)};
+}
+const tripConsumptionKey='gemiseto.trip-consumption.v1';
+let tripConsumption=7;
+try{const saved=Number(localStorage.getItem(tripConsumptionKey));if(Number.isFinite(saved)&&saved>0&&saved<=100)tripConsumption=saved}catch{}
+function makeTripValue(station,grade,numberField,labeledField){
+ const details=el('details','trip-value'),summary=el('summary','trip-value-summary'),summaryTitle=el('strong','','Αξίζει να πάω μέχρι εκεί;'),summaryCue=el('span','trip-value-cue','›');
+ summary.append(summaryTitle,summaryCue);details.append(summary);
+ const content=el('div','trip-value-body'),intro=el('p','trip-value-hint','Σύγκρινε το κόστος για τα ίδια λίτρα σε άλλο πρατήριο.');
+ const options=el('select','trip-value-select'),manual=el('option','','Χειροκίνητη τιμή');manual.value='';options.append(manual);
+ const candidates=(data?.stations||[]).filter(s=>String(s.id)!==String(station.id)&&priceOK(s.prices?.[grade])).sort((a,b)=>a.prices[grade].amount-b.prices[grade].amount);
+ const choices=new Map();
+ for(const s of candidates){const id=String(s.id);if(choices.has(id))continue;choices.set(id,s);
+  const p=s.prices[grade],old=Boolean(data?.stale||p.historical||(p.updatedAt&&Date.now()-Date.parse(p.updatedAt)>86400000));
+  const opt=el('option','',priceFmt.format(p.amount)+' € · '+(s.brand||s.name)+' · '+(s.street||s.address||'')+(old?' (παλιά τιμή)':''));opt.value=id;options.append(opt);
+ }
+ const picker=el('label','tank-field');picker.append(el('span','','Σύγκριση με άλλο πρατήριο'),options);
+ const ref=numberField(.1,5,.001,'Τιμή εναλλακτικού πρατηρίου'),distance=numberField(0,10000,.1,'Συνολικά επιπλέον χιλιόμετρα'),consumption=numberField(.1,100,.1,'Μέση κατανάλωση');
+ ref.placeholder='1,850';distance.placeholder='π.χ. 4';consumption.value=String(tripConsumption);
+ const fields=el('div','trip-value-fields');fields.append(labeledField('Άλλη τιμή',ref,'€/L'),labeledField('Επιπλέον χλμ.',distance,'km'),labeledField('Κατανάλωση',consumption,'L/100 km'));
+ const distanceHint=el('p','trip-value-hint','Βάλε μόνο τα επιπλέον οδικά χλμ. σε σχέση με το άλλο πρατήριο, μαζί με την επιστροφή αν χρειάζεται. Αν είναι ήδη στη διαδρομή σου, βάλε 0.');
+ const result=el('div','trip-value-result'),verdict=el('strong','trip-value-verdict'),net=el('strong','trip-value-net'),top=el('div','trip-value-top');top.append(verdict,net);
+ const rows=el('div','trip-value-metrics'),litersValue=el('strong'),grossValue=el('strong'),travelValue=el('strong'),breakValue=el('strong');
+ function line(label,value){const row=el('div','trip-value-line');row.append(el('span','',label),value);return row}
+ rows.append(line('Λίτρα ανεφοδιασμού',litersValue),line('Όφελος από την τιμή',grossValue),line('Κόστος παράκαμψης',travelValue),line('Μέγιστα επιπλέον χλμ. για μηδενικό κέρδος',breakValue));
+ result.append(top,rows);result.hidden=true;
+ const status=el('p','trip-value-status','Συμπλήρωσε την άλλη τιμή και τα επιπλέον χιλιόμετρα.');status.setAttribute('role','status');
+ const foot=el('p','trip-value-hint trip-value-foot','Εκτίμηση μόνο για καύσιμο, χωρίς διόδια, χρόνο ή φθορά. Τα λίτρα της παράκαμψης κοστολογούνται στην τιμή αυτού του πρατηρίου.'+(station.isHistorical?' Η τιμή του πρατηρίου είναι παλιά.':''));
+ content.append(intro,picker,fields,distanceHint,status,result,foot);details.append(content);
+ let currentLiters=0;
+ function paint(liters=currentLiters){
+  currentLiters=liters;
+  const valid=n=>n.value!==''&&Number.isFinite(n.valueAsNumber)&&n.valueAsNumber>=Number(n.min)&&n.valueAsNumber<=Number(n.max);
+  const v=valid(ref)&&valid(distance)&&valid(consumption)?calculateTripValue(liters,station.amount,ref.valueAsNumber,distance.valueAsNumber,consumption.valueAsNumber):null;
+  result.hidden=!v;status.hidden=Boolean(v);
+  if(!v){status.textContent='Συμπλήρωσε έγκυρη άλλη τιμή, επιπλέον χιλιόμετρα και κατανάλωση.';return}
+  const cents=Math.round((Math.abs(v.net)+Number.EPSILON)*100)/100;
+  const state=cents===0?'neutral':v.net>0?'gain':'loss';
+  result.dataset.state=state;
+  verdict.textContent=liters<=0?'Δεν έχεις επιλέξει λίτρα':state==='gain'?'Συμφέρει!':state==='loss'?'Δεν συμφέρει':'Ίδιο κόστος';
+  net.textContent=(state==='gain'?'+':state==='loss'?'−':'')+money.format(cents);
+  litersValue.textContent=tankNumber.format(liters)+' L';
+  grossValue.textContent=(v.gross<0?'−':'')+money.format(Math.abs(v.gross));
+  travelValue.textContent=money.format(v.travelCost);
+  breakValue.textContent=v.gross>0?tankNumber.format(v.breakEvenKm)+' km':'—';
+ }
+ options.onchange=()=>{const p=choices.get(options.value)?.prices?.[grade];ref.value=p?String(p.amount):'';paint()};
+ ref.oninput=()=>{options.value='';paint()};
+ distance.oninput=()=>paint();
+ consumption.oninput=()=>{if(consumption.value!==''&&Number.isFinite(consumption.valueAsNumber)&&consumption.valueAsNumber>=.1&&consumption.valueAsNumber<=100){tripConsumption=consumption.valueAsNumber;try{localStorage.setItem(tripConsumptionKey,String(tripConsumption))}catch{}}paint()};
+ for(const field of [ref,distance,consumption])field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();field.blur()}e.stopPropagation()});
+ if(window.L?.DomEvent)L.DomEvent.disableClickPropagation(details);
+ return {details,paint};
+}
 let activeTankFullscreen=null;
 function openTankFullscreen(details,body,trigger,station,paint){
  if(activeTankFullscreen)return;
@@ -177,6 +238,7 @@ function makeFillCalculator(station){
  function metric(label,value){const row=el('div','tank-metric');row.append(el('span','',label),value);return row}
  metrics.append(metric('Θα βάλεις',addedValue),metric('Θα πληρώσεις',spentValue),metric('Για να γεμίσει από τώρα',fullValue));
  display.append(displayTop,gaugeWrap,scale,legend,metrics,missing);
+ const trip=makeTripValue(station,grade,numberField,labeledField);
  function paint(preserveRequest=false){
   const req=tankMode==='liters'?fillLiters:tankBudget;
   const r=calculateTank(tankCapacity,tankCurrent,price,tankMode,req);
@@ -201,6 +263,7 @@ function makeFillCalculator(station){
   if(overBudget){const message='Χρειάζεσαι μόνο '+money.format(r.fullCost)+'. Περισσεύουν '+money.format(excess)+'.';if(warningText.textContent!==message)warningText.textContent=message}else warningText.textContent='';
   missing.textContent=tankMode==='liters'&&r.requested-r.added>.000001?'Χωράνε μόνο '+tankNumber.format(r.added)+' L.':filled?'Το ρεζερβουάρ γεμίζει.':'Μετά θα λείπουν '+tankNumber.format(r.remaining-r.added)+' L.';
   preview.textContent=tankLevelEntered?Math.round(r.percent)+'% · '+money.format(r.spent):'Υπολογισμός';
+  trip.paint(r.added);
  }
  function setCapacity(value){const n=Number(value);if(!value||!Number.isFinite(n)){paint();return}tankCapacity=tankClamp(n,5,250);tankCurrent=Math.min(tankCurrent,tankCapacity);try{localStorage.setItem(tankCapacityKey,String(tankCapacity))}catch{}paint()}
  function setCurrent(value){if(value===''||!Number.isFinite(Number(value))){paint();return}tankCurrent=tankClamp(Number(value),0,tankCapacity);tankLevelEntered=true;paint()}
@@ -209,7 +272,7 @@ function makeFillCalculator(station){
  for(const [n,fn] of [[capacity,setCapacity],[current,setCurrent],[request,setRequest]])n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn(n.value);n.blur()}};
  details.addEventListener('toggle',paint);
  expand.onclick=e=>{e.preventDefault();e.stopPropagation();openTankFullscreen(details,body,expand,station,paint)};
- body.append(meta,fields,levelHeading,level,fractions,hint,modes,purchase,display);details.append(body);paint();return details;
+ body.append(meta,fields,levelHeading,level,fractions,hint,modes,purchase,display,trip.details);details.append(body);paint();return details;
 }
 
 function dateLabel(value){if(!value)return 'Άγνωστη ημερομηνία';const d=new Date(value);return Number.isNaN(+d)?'Άγνωστη ημερομηνία':new Intl.DateTimeFormat('el-GR',{dateStyle:'short',timeZone:'Europe/Athens'}).format(d)}
