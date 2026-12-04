@@ -52,7 +52,7 @@ const fuelTypes=[['95','Αμόλυβδη 95'],['98','Αμόλυβδη 98'],['100
 const validFuels=fuelTypes.map(([k])=>k);let fuel='95',data=null,seed=null,inventory=[],osmInventory=[],extraLocations=[],loadedFuel=null,sequence=0,controller=null,availableFuels=new Set(validFuels),catalogPromise=null;
 const directFeeds=new Map();const localPreviews=new Map();
 // User location is kept only in the current page; never sent to any service.
-let listLocation=null,listLocationBusy=false,listLocationMessage='';
+let listLocation=null,listLocationBusy=false,listLocationMessage='',listLocationAccuracy=null;
 const DATA_CHECK_MS=6*60*60*1000;
 
 try{const f=localStorage.getItem('kafsima.fuel');if(validFuels.includes(f))fuel=f;else if(f==='superdiesel')fuel='premiumdiesel'}catch{}
@@ -406,10 +406,11 @@ function nearbyDistanceBand(km){
  return km<=3?0:km<=5?1:km<=10?2:2+Math.ceil((km-10)/5);
 }
 function nearbyPriceCompare(a,b){
- // Priced, geolocated stations first; recent prices before historical prices.
- const group=s=>s.hasPrice&&Number.isFinite(s.distanceKm)?(s.isHistorical?1:0):s.hasPrice?2:3;
+ // Distance zones always come before price freshness. Unknown locations last.
+ const group=s=>s.hasPrice&&Number.isFinite(s.distanceKm)?0:s.hasPrice?1:2;
  return group(a)-group(b)||
   (nearbyDistanceBand(a.distanceKm)===nearbyDistanceBand(b.distanceKm)?0:nearbyDistanceBand(a.distanceKm)-nearbyDistanceBand(b.distanceKm))||
+  Number(Boolean(a.isHistorical))-Number(Boolean(b.isHistorical))||
   ((a.hasPrice?a.amount:Infinity)===(b.hasPrice?b.amount:Infinity)?0:(a.hasPrice?a.amount:Infinity)-(b.hasPrice?b.amount:Infinity))||
   (a.distanceKm===b.distanceKm?0:a.distanceKm-b.distanceKm)||String(a.name).localeCompare(String(b.name),'el')||String(a.id).localeCompare(String(b.id));
 }
@@ -419,21 +420,42 @@ function updateListLocationControls(){
  $('listLocationLabel').textContent=listLocationBusy?'Εύρεση θέσης…':listLocation?'Χρήση τοποθεσίας ✓':'Χρήση τοποθεσίας';
  button.setAttribute('aria-label',listLocation?'Απενεργοποίηση τοποθεσίας':'Χρήση τοποθεσίας');
  button.title=listLocation?'Πάτα για να απενεργοποιήσεις την τοποθεσία':'Χρήση τρέχουσας τοποθεσίας';
- const message=listLocationMessage||(nearby?(listLocation?'Πρώτα έως 3 km, μετά 3–5 km, 5–10 km κ.ο.κ. Φθηνότερα ανά ζώνη · αποστάσεις σε ευθεία.':'Πάτα «Χρήση τοποθεσίας» για ταξινόμηση βάσει απόστασης. Μέχρι τότε εμφανίζονται τα φθηνότερα.'):(listLocation?'Απόσταση σε ευθεία · η θέση δεν αποθηκεύεται.':''));
+ const accuracy=listLocation&&listLocationAccuracy>1000?'Προσεγγιστική θέση (±'+(listLocationAccuracy/1000).toFixed(1)+' km). ':'';
+ const message=listLocationMessage||(nearby?(listLocation?accuracy+'Κοντινότερες ζώνες πρώτα (3, 5, 10 km). Φθηνότερες πρόσφατες τιμές ανά ζώνη.':'Πάτα «Χρήση τοποθεσίας» για αποστάσεις. Μέχρι τότε εμφανίζονται τα φθηνότερα.'):(listLocation?accuracy+'Αποστάσεις σε ευθεία · η θέση δεν αποθηκεύεται.':''));
  status.hidden=!message;status.textContent=message;
+}
+function requestListLocation(){
+ if(listLocationBusy)return;
+ if(!window.isSecureContext||!navigator.geolocation){listLocationMessage='Η τοποθεσία απαιτεί HTTPS και υποστήριξη από τον browser.';updateListLocationControls();return}
+ listLocationBusy=true;listLocationMessage='Εύρεση τοποθεσίας…';updateListLocationControls();
+ let best=null,finished=false;
+ function fail(message){if(finished)return;finished=true;listLocationBusy=false;listLocation=null;listLocationAccuracy=null;listLocationMessage=message;render()}
+ function accept(candidate){if(finished)return;finished=true;listLocation=candidate.location;listLocationAccuracy=candidate.accuracy;listLocationBusy=false;listLocationMessage='';$('sort').value='nearcheap';render()}
+ function errorMessage(err){return err?.code===1?'Δεν δόθηκε άδεια τοποθεσίας. Ενεργοποίησέ την στις ρυθμίσεις του browser και της συσκευής.':err?.code===3?'Έληξε ο χρόνος εύρεσης θέσης. Δοκίμασε ξανά με ενεργή τοποθεσία.':'Δεν βρέθηκε η θέση σου. Έλεγξε τις υπηρεσίες τοποθεσίας.'}
+ function request(high){
+  try{navigator.geolocation.getCurrentPosition(pos=>{
+   if(finished)return;
+   const location={lat:pos.coords.latitude,lon:pos.coords.longitude},accuracy=pos.coords.accuracy;
+   if(hasLocation(location)&&Number.isFinite(accuracy)&&accuracy>=0&&(!best||accuracy<best.accuracy))best={location,accuracy};
+   if(best&&best.accuracy<=1000){accept(best);return}
+   if(!high){request(true);return}
+   if(best&&best.accuracy<=5000){accept(best);return}
+   fail('Η θέση είναι πολύ αβέβαιη (πάνω από 5 km). Ενεργοποίησε την ακριβή τοποθεσία και δοκίμασε ξανά.');
+  },err=>{
+   if(finished)return;
+   if(err?.code===1){fail(errorMessage(err));return}
+   if(!high){request(true);return}
+   if(best&&best.accuracy<=5000){accept(best);return}
+   fail(errorMessage(err));
+  },{enableHighAccuracy:high,maximumAge:high?0:15000,timeout:high?15000:7000})}
+  catch{fail('Η τοποθεσία δεν είναι διαθέσιμη στον browser.')}
+ }
+ request(false);
 }
 function toggleListLocation(){
  if(listLocationBusy)return;
- if(listLocation){listLocation=null;listLocationMessage='';if($('sort').value==='nearcheap')$('sort').value='cheap';render();return}
- if(!window.isSecureContext||!navigator.geolocation){listLocationMessage='Η τοποθεσία δεν είναι διαθέσιμη στον browser.';updateListLocationControls();return}
- listLocationBusy=true;listLocationMessage='Εύρεση τοποθεσίας…';updateListLocationControls();
- function failed(message){listLocationBusy=false;listLocation=null;listLocationMessage=message;render()}
- try{navigator.geolocation.getCurrentPosition(pos=>{
-  const location={lat:pos.coords.latitude,lon:pos.coords.longitude},accuracy=pos.coords.accuracy;
-  if(!hasLocation(location)||!Number.isFinite(accuracy)||accuracy>1000){failed('Η ακρίβεια θέσης είναι χαμηλή. Δοκίμασε με ενεργό GPS.');return}
-  listLocation=location;listLocationBusy=false;listLocationMessage='';$('sort').value='nearcheap';render();
- },err=>failed(err?.code===1?'Δεν δόθηκε άδεια τοποθεσίας. Έλεγξε τις άδειες του browser.':'Δεν βρέθηκε η θέση σου. Δοκίμασε ξανά.'),{enableHighAccuracy:true,maximumAge:15000,timeout:12000})}
- catch{failed('Η τοποθεσία δεν είναι διαθέσιμη.')}
+ if(listLocation){listLocation=null;listLocationAccuracy=null;listLocationMessage='';if($('sort').value==='nearcheap')$('sort').value='cheap';render();return}
+ requestListLocation();
 }
 // A fair, conservative price ranking: do not split equal prices or mark historical values green.
 function priceThresholds(rows){
@@ -569,7 +591,7 @@ function initFuelMap(){
   fuelMap.on('moveend zoomend resize',onViewportChange);
   fuelMap.on('click',()=>{clearStationHighlight();if(mobileMapLayout.matches&&selectedSheet)closeStationSheet({animate:true})});
   if(window.ResizeObserver)new ResizeObserver(()=>{if(activeView==='map')fuelMap?.invalidateSize({pan:false})}).observe(document.querySelector('.map-wrap'));
-  $('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(PATRA,13);
+  $('fitMap').onclick=mapFit;$('centerMap').onclick=()=>fuelMap.setView(listLocation?[listLocation.lat,listLocation.lon]:PATRA,13);
  }catch{fuelMap=null;$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}
 }
 
@@ -985,7 +1007,7 @@ function render(){
  $('min').textContent=min==null?'—':min.toFixed(3);$('avg').textContent=avg==null?'—':avg.toFixed(3);$('max').textContent=max==null?'—':max.toFixed(3);$('count').textContent=priced.length;$('mobileMin').textContent=min==null?'—':priceFmt.format(min);
  const q=norm($('query').value.trim()),sort=$('sort').value;
  const nearby=sort==='nearcheap'&&Boolean(listLocation);updateListLocationControls();
- const listRows=favoritesOnly?rows.filter(isFavorite):nearby?rows:localRows;
+ const listRows=favoritesOnly?rows.filter(isFavorite):rows;
  const filtered=listRows.filter(s=>norm(s.name+' '+s.street+' '+(s.city||'')+' '+(s.operator||'')).includes(q)).map(s=>listLocation?{...s,distanceKm:distanceToStationKm(listLocation,s)}:s);
  if(nearby)filtered.sort(nearbyPriceCompare);
  else filtered.sort((a,b)=>Number(b.hasPrice)-Number(a.hasPrice)||(a.hasPrice&&b.hasPrice?(sort==='recent'?((Date.parse(b.updatedAt||b.observedAt)||0)-(Date.parse(a.updatedAt||a.observedAt)||0)||a.amount-b.amount):sort==='expensive'?b.amount-a.amount:a.amount-b.amount):a.name.localeCompare(b.name,'el')));
@@ -1003,7 +1025,7 @@ function render(){
   const card=el('article','station station-band-'+band+(band==='unknown'?' no-price':band==='historical'?' historical':band==='low'?' cheapest':'')),info=el('div','station-info'),right=el('div','right station-quote');
   const nameRow=el('div','station-name-row');nameRow.append(el('div','station-name',s.name),favoriteButton(s));
   info.append(nameRow,el('div','station-address'+(knownAddress(s)?'':' address-unavailable'),stationAddress(s)));
-  if(listLocation&&Number.isFinite(s.distanceKm)){const km=s.distanceKm,dist=km<1?Math.round(km*1000)+' m':km.toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km';const line=el('div','station-distance','◎ '+dist);line.title='Απόσταση σε ευθεία από την τοποθεσία σου';info.append(line)}
+  if(listLocation&&Number.isFinite(s.distanceKm)){const km=s.distanceKm,dist=km<1?Math.round(km*1000)+' m':km.toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km';const approximate=listLocationAccuracy>1000||s.locationApproximate===true;const line=el('div','station-distance','◎ '+(approximate?'≈ ':'')+dist);line.title='Απόσταση σε ευθεία από την τοποθεσία σου'+(approximate?' (κατά προσέγγιση)':'');info.append(line)}
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
   const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):'Άγνωστη δήλωση')):'Χωρίς διαθέσιμη τιμή';
@@ -1117,7 +1139,7 @@ async function load(){
  }catch(e){if(signal.aborted||seq!==sequence)return;data=directFeeds.has(selected)?{...directFeeds.get(selected),stale:true}:null;markStatus(data?'Προηγούμενη χειροκίνητη εισαγωγή':'Δεν έχουν εισαχθεί τιμές Παρατηρητηρίου',false)}
  finally{if(seq===sequence){loadedFuel=selected;$('refresh').disabled=false;updateSync(data,selected);render();$('source').textContent='Πηγή: Παρατηρητήριο Τιμών Υγρών Καυσίμων · χειροκίνητες εισαγωγές, όχι ζωντανή ροή.';catalogCacheUntil=0;void readCachedCatalog()}}
 }
-$('fuelTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b||!availableFuels.has(b.dataset.fuel)||fuel===b.dataset.fuel)return;fuel=b.dataset.fuel;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()});$('compactFuel').onchange=()=>{const next=$('compactFuel').value;if(!availableFuels.has(next)||next===fuel)return;fuel=next;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()};async function refreshAll(){if($('refresh').disabled)return;if(localPreviews.has(fuel)){showLocalPreview();return}$('refresh').disabled=true;showSync('busy','Έλεγχος τιμών…');try{await refreshFuelCatalog();await load()}catch{ $('refresh').disabled=false;showSync('error','Αποτυχία ενημέρωσης','Δοκίμασε ξανά') }}$('refresh').onclick=()=>{popupFeeds.clear();catalogCacheUntil=0;refreshAll()};$('brandFilterAll').onchange=()=>{selectedBrands=$('brandFilterAll').checked?null:new Set();render()};$('brandFilterNone').onclick=()=>{selectedBrands=new Set();render()};$('brandFilterDone').onclick=()=>{$('brandFilter').open=false;$('brandFilterSummary').focus()};document.addEventListener('click',e=>{const box=$('brandFilter');if(box.open&&!box.contains(e.target))box.open=false});$('query').oninput=render;$('sort').onchange=()=>{listLocationMessage='';render()};$('useListLocation').onclick=toggleListLocation;refreshAll();
+$('fuelTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b||!availableFuels.has(b.dataset.fuel)||fuel===b.dataset.fuel)return;fuel=b.dataset.fuel;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()});$('compactFuel').onchange=()=>{const next=$('compactFuel').value;if(!availableFuels.has(next)||next===fuel)return;fuel=next;try{localStorage.setItem('kafsima.fuel',fuel)}catch{}load()};async function refreshAll(){if($('refresh').disabled)return;if(localPreviews.has(fuel)){showLocalPreview();return}$('refresh').disabled=true;showSync('busy','Έλεγχος τιμών…');try{await refreshFuelCatalog();await load()}catch{ $('refresh').disabled=false;showSync('error','Αποτυχία ενημέρωσης','Δοκίμασε ξανά') }}$('refresh').onclick=()=>{popupFeeds.clear();catalogCacheUntil=0;refreshAll()};$('brandFilterAll').onchange=()=>{selectedBrands=$('brandFilterAll').checked?null:new Set();render()};$('brandFilterNone').onclick=()=>{selectedBrands=new Set();render()};$('brandFilterDone').onclick=()=>{$('brandFilter').open=false;$('brandFilterSummary').focus()};document.addEventListener('click',e=>{const box=$('brandFilter');if(box.open&&!box.contains(e.target))box.open=false});$('query').oninput=render;$('sort').onchange=()=>{listLocationMessage='';if($('sort').value==='nearcheap'&&!listLocation&&!listLocationBusy){requestListLocation();return}render()};$('useListLocation').onclick=toggleListLocation;refreshAll();
 // Manual Ministry mode: no timer-driven price refresh.
 
 </script></body></html>
