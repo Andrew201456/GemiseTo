@@ -1920,3 +1920,48 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  body.compact-portrait,body.compact-portrait[data-view=list] #listView .station:nth-child(-n+5),body.compact-portrait.mobile-stats-expanded .market-stats {animation:none}
  #listView .station-directions-icon,body.compact-portrait .app-header .glass-navigation .app-nav::before,body.compact-portrait #listView .station-actions button {transition:none}
 }
+
+
+/* Station tap feedback and the home shortcut. Animate the selected pin,
+   not the entire marker layer; honor reduced motion preferences. */
+#homeBrand {cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+#homeBrand:active {opacity:.72}
+#homeBrand:focus-visible {outline:2px solid var(--blue-ink);outline-offset:4px;border-radius:8px}
+.station-popup .popup-head-details {flex:1;min-width:0}
+.station-popup .popup-head-details p {overflow-wrap:anywhere}
+.station-popup .popup-head .popup-logo {flex:none}
+.station-popup .popup-directions-icon {
+ display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;
+ border:1px solid var(--ui-divider);border-radius:11px;background:var(--ui-action);
+ color:var(--blue-ink);text-decoration:none;transition:transform .18s ease,background .18s ease;
+}
+#fuelMap .station-popup .popup-directions-icon {color:var(--blue-ink)}
+.station-popup .popup-directions-icon svg {width:19px;height:19px}
+.station-popup .popup-directions-icon:active {transform:scale(.92)}
+@media (hover:hover) {.station-popup .popup-directions-icon:hover {background:var(--blue-soft)}}
+.price-pin .pin-inner.pin-selected {
+ --pin-target:1.16;--pin-overshoot:1.32;--pin-settle:1.1;
+ outline:2px solid white;
+ box-shadow:0 0 0 4px #1688ff,0 0 17px 5px #1688ff65;
+ animation:gemise-pin-select .42s var(--motion-spring) both,gemise-pin-ping 1.15s ease-out 2;
+}
+@keyframes gemise-pin-ping {
+ 0%,100% {box-shadow:0 0 0 4px #1688ff,0 0 15px 5px #1688ff65}
+ 65% {box-shadow:0 0 0 13px #1688ff25,0 0 28px 11px #1688ff25}
+}
+@media (max-width:819px) {
+ body.compact-portrait #listView .station-actions {grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:5px}
+ body.compact-portrait #listView .station-actions :is(a,button) {min-height:40px;padding-inline:3px;gap:4px;font-size:.73rem}
+ body.compact-portrait #listView .station-actions .map-link {background:var(--ui-action);color:var(--blue-ink)}
+ .station-sheet:not([hidden]):not(.is-closing) {animation-delay:.19s;animation-fill-mode:both}
+ .station-sheet-content .station-popup .popup-directions-icon {width:44px;height:44px;flex-basis:44px;border-radius:12px}
+ .price-pin .pin-inner.pin-selected {--pin-target:1.16;--pin-overshoot:1.3;--pin-settle:1.1}
+}
+@media (max-width:365px) {
+ body.compact-portrait #listView .station-actions :is(a,button) {font-size:.68rem}
+}
+@media (prefers-reduced-motion:reduce) {
+ #homeBrand,.station-popup .popup-directions-icon {transition:none}
+ .price-pin .pin-inner.pin-selected {animation:none;transform:scale(1.16)}
+ .station-sheet:not([hidden]):not(.is-closing) {animation-delay:0s}
+}
