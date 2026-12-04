@@ -332,12 +332,6 @@ async function fetchFuelDaddyOnly(request,env,ctx){
  const url=new URL(request.url);
  // Browser-visible Maps Embed API key: restrict to this application's HTTPS host and Maps Embed API only.
  // Do not put a server API credential here. The feature remains usable as an external link without a key.
- if(url.pathname==='/api/map-config'){
-  if(request.method!=='GET')return json({error:'Μη επιτρεπτή μέθοδος'},405);
-  // Default ON when a public token is configured; optional quick rollback.
-  const token=env.MAPBOX_ENABLED==='0'?'':String(env.MAPBOX_PUBLIC_TOKEN||'').trim();
-  return json({mapboxToken:/^pk\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)?token:null});
- }
  if(url.pathname==='/api/streetview-config'){
   if(request.method!=='GET')return json({error:'Μη επιτρεπτή μέθοδος'},405);
   const key=String(env.GOOGLE_MAPS_EMBED_KEY||'').trim();
