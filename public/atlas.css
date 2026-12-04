@@ -2244,54 +2244,21 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .tank-fullscreen .tank-warning-title {font-size:17px}
 .tank-fullscreen .tank-warning-text {font-size:15px}
 
-/* Cost of a fuel detour: compact, optional section shared by the popup and fullscreen. */
-.trip-value {margin-top:12px;border:1px solid var(--ui-divider);border-radius:12px;background:var(--surface);overflow:hidden}
-.trip-value-summary {display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:12px;color:var(--blue-ink);font-size:.92rem;min-height:44px}
-.trip-value-summary::-webkit-details-marker {display:none}
-.trip-value-summary::marker {content:''}
-.trip-value-cue {font-size:23px;line-height:1;transition:transform .18s ease}
-.trip-value[open] .trip-value-cue {transform:rotate(90deg)}
-.trip-value[open] .trip-value-summary {border-bottom:1px solid var(--ui-divider)}
-.trip-value-body {display:grid;gap:10px;padding:12px}
-.trip-value-hint,.trip-value-status {font-size:.8rem;line-height:1.45;color:var(--muted);margin:0!important}
-.trip-value-status {color:var(--blue-ink)}
-.trip-value-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.trip-value-fields>.tank-field:last-child {grid-column:1/-1}
-.trip-value-select {width:100%;min-width:0;min-height:42px;border:1px solid var(--ui-divider);border-radius:10px;background:var(--ui-well);color:var(--ink);font:inherit;font-size:16px;padding:7px 8px;text-overflow:ellipsis}
-.trip-value .tank-field {font-size:.82rem!important}
-.trip-value .tank-number {min-height:44px!important;font-size:16px!important}
-.trip-value .tank-input-wrap small {font-size:.75rem!important;white-space:nowrap}
-.trip-value-result {display:grid;gap:11px;padding:11px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--ui-well)}
-.trip-value-result[hidden],.trip-value-status[hidden] {display:none!important}
-.trip-value-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
-.trip-value-verdict {font-size:1rem;font-weight:800}
-.trip-value-net {font-size:1.4rem;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
-.trip-value-result[data-state=gain] {border-color:var(--ui-green);background:rgba(24,167,126,.08);color:var(--ui-green)}
-.trip-value-result[data-state=loss] {border-color:var(--ui-red);background:rgba(195,48,61,.08);color:var(--ui-red)}
-.trip-value-result[data-state=neutral] {color:var(--ink)}
-.trip-value-metrics {display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--ui-divider)}
-.trip-value-line {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.81rem;line-height:1.35;color:var(--muted)}
-.trip-value-line strong {color:var(--ink);font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.trip-value-foot {font-size:.75rem}
-.tank-fullscreen .trip-value {margin-top:18px;border-radius:16px}
-.tank-fullscreen .trip-value-body,.tank-fullscreen .trip-value-summary {padding:16px}
-.tank-fullscreen .trip-value-summary {font-size:17px}
-.tank-fullscreen .trip-value-hint,.tank-fullscreen .trip-value-status,.tank-fullscreen .trip-value-line {font-size:14px}
-.tank-fullscreen .trip-value .tank-field {font-size:15px!important}
-.tank-fullscreen .trip-value .tank-number {font-size:18px!important}
-.tank-fullscreen .trip-value-net {font-size:26px}
-.tank-fullscreen .trip-value-verdict,.tank-fullscreen .trip-value-line strong {font-size:16px}
-@media (prefers-reduced-motion:reduce) {.trip-value-cue{transition:none}}
-
-/* Explicit opt-in location and one-shot routing. */
-.trip-location-box {display:grid;gap:8px;padding:10px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--ui-well)}
-.trip-locate {display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--ui-divider);border-radius:10px;background:var(--ui-action);color:var(--blue-ink);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
-.trip-locate:disabled {opacity:.55;cursor:wait}
-.trip-round-label {display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.84rem;font-weight:650;min-height:32px;cursor:pointer}
-.trip-round-label input {width:18px;height:18px;accent-color:#3387ed}
-.trip-route-status {color:var(--blue-ink);font-weight:650}
-.trip-route-credit a {color:var(--blue-ink);text-decoration:underline}
-.trip-route-credit {font-size:.7rem}
-.tank-fullscreen .trip-location-box {padding:14px}
-.tank-fullscreen .trip-locate {font-size:16px;min-height:48px}
-.tank-fullscreen .trip-round-label {font-size:15px}
+/* Nearby cheap stations: compact, opt-in location filter. */
+#listView .toolbar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;align-items:center;gap:8px}
+#listView .toolbar .station-search {min-width:0;width:100%}
+#listView .toolbar #sort {width:100%;max-width:none;min-width:0;padding-inline:9px}
+#listView .list-location-button {display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:42px;padding:8px 10px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--ui-action);color:var(--blue-ink);font:inherit;font-size:.81rem;font-weight:750;line-height:1.2;cursor:pointer}
+#listView .list-location-button svg {width:18px;height:18px;flex:none}
+#listView .list-location-button[aria-pressed=true] {border-color:var(--ui-blue);background:var(--blue-soft)}
+#listView .list-location-button:disabled {opacity:.65;cursor:wait}
+#listView .list-location-status {margin:4px 0 5px;color:var(--muted);font-size:.73rem;line-height:1.45}
+#listView .list-location-status[hidden] {display:none!important}
+#listView .station-distance {display:inline-flex;align-items:center;gap:4px;color:var(--blue-ink);font-size:.78rem;font-weight:750;line-height:1.4;margin-top:3px}
+@media (max-width:819px) {
+ #listView .toolbar,body.compact-portrait #listView .toolbar {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}
+ #listView .toolbar .station-search {grid-column:1/-1}
+ #listView .toolbar #sort {width:100%;max-width:none;font-size:14px;min-height:43px}
+ #listView .list-location-button {min-height:43px;padding:7px 6px;font-size:.78rem}
+ #listView .list-location-button svg {width:16px;height:16px}
+}
