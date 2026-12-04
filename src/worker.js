@@ -3,7 +3,7 @@ const grades=["95","98","100","diesel","premiumdiesel","lpg"];
 const source="Παρατηρητήριο Τιμών Υγρών Καυσίμων";
 const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 // Add future independently supplied Ministry snapshots to this allowlist.
-const officialFiles=["/official-diesel-20261203.json","/official-prices.json"];
+const officialFiles=["/official-prices.json"];
 const officialDate=d=>d.manualDate||String(d.capturedAt||"").slice(0,10);
 function validatedSnapshot(d){
  if(d?.manualOfficial!==true||!String(d.source||"").startsWith(source)||!Array.isArray(d.stations)||d.stations.length>5000)return null;
