@@ -2156,3 +2156,56 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .station-sheet-content .station-popup .popup-head-actions :is(.favorite-button,.popup-directions-icon) {width:44px;height:44px;flex-basis:44px;border-radius:12px}
 .favorites-filter {min-width:42px;justify-content:center}
 @media (prefers-reduced-motion:reduce) {.station-popup .popup-head-actions :is(a,button){transition:none}}
+
+
+/* Direct tank-level adjustment and stronger typography in both views. */
+.tank-calculator .fill-summary {display:grid;grid-template-columns:minmax(0,1fr) auto 38px;gap:7px;min-height:54px}
+.tank-calculator .fill-summary::after {display:none}
+.tank-calculator .fill-heading {font-size:1.04rem;font-weight:800;line-height:1.3}
+.tank-calculator .fill-preview {font-size:.92rem;font-weight:800;white-space:normal;text-align:right}
+.tank-calculator .fill-meta {font-size:.91rem;font-weight:550;line-height:1.45}
+.tank-calculator .tank-field,.tank-calculator .tank-level-heading,.tank-calculator .fill-label,.tank-calculator .tank-metric {font-size:.96rem;font-weight:650}
+.tank-calculator .tank-input-wrap small {font-size:.91rem}
+.tank-calculator .tank-input-wrap .tank-number {font-size:19px;font-weight:800;min-height:48px}
+.tank-calculator .tank-mode,.tank-calculator .fill-preset {font-size:.88rem;font-weight:700;min-height:43px;line-height:1.2}
+.tank-calculator .tank-hint,.tank-calculator .tank-overflow {font-size:.84rem;line-height:1.5}
+.tank-calculator .tank-result-label {font-size:.9rem;font-weight:750}
+.tank-calculator .tank-after {font-size:1.25rem;font-weight:800}
+.tank-calculator .tank-percent {font-size:2.08rem;font-weight:800}
+.tank-calculator .tank-scale,.tank-calculator .tank-legend {font-size:.81rem}
+.tank-calculator .tank-metrics {gap:10px}
+.tank-calculator .tank-metric strong {font-size:1.12rem;font-weight:800}
+.tank-calculator .tank-metric .tank-full-value {font-size:1.26rem;font-weight:800}
+.tank-gauge-wrap {position:relative;margin:7px 11px 0;display:flex;align-items:center;min-height:44px}
+.tank-gauge-wrap .tank-gauge {width:100%;height:28px;margin:0}
+.tank-gauge-input {position:absolute;z-index:2;left:-11px;top:50%;transform:translateY(-50%);width:calc(100% + 22px);height:44px;margin:0;padding:0;border:0;outline:none;background:transparent;appearance:none;-webkit-appearance:none;touch-action:none;cursor:ew-resize}
+.tank-gauge-input::-webkit-slider-runnable-track {height:28px;background:transparent;border:0}
+.tank-gauge-input::-moz-range-track {height:28px;background:transparent;border:0}
+.tank-gauge-input::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:34px;margin-top:-3px;border:2px solid #fff;border-radius:8px;background:#d7e8f9;box-shadow:0 2px 6px #0006}
+.tank-gauge-input::-moz-range-thumb {box-sizing:border-box;width:22px;height:34px;border:2px solid #fff;border-radius:8px;background:#d7e8f9;box-shadow:0 2px 6px #0006}
+.tank-gauge-input:focus-visible {outline:2px solid #3387ed;outline-offset:3px;border-radius:9px}
+.tank-gauge-wrap.is-dragging .tank-gauge>div {transition:none}
+.tank-gauge-wrap.is-dragging .tank-gauge {box-shadow:0 0 0 3px #3387ed40}
+.tank-display .tank-scale {margin:0 11px}
+.tank-drag-hint {margin:5px 0 8px;font-size:.81rem;line-height:1.4;color:var(--muted)}
+.tank-fullscreen .tank-gauge-wrap .tank-gauge {height:36px;margin:0}
+.tank-fullscreen .tank-gauge-input {height:48px}
+.tank-fullscreen .tank-gauge-input::-webkit-slider-runnable-track {height:36px}
+.tank-fullscreen .tank-gauge-input::-moz-range-track {height:36px}
+.tank-fullscreen .tank-gauge-input::-webkit-slider-thumb {height:42px}
+.tank-fullscreen .tank-gauge-input::-moz-range-thumb {height:42px}
+.tank-fullscreen .tank-drag-hint {font-size:14px}
+.tank-fullscreen .tank-field,.tank-fullscreen .tank-level-heading,.tank-fullscreen .fill-label,.tank-fullscreen .tank-metric {font-size:16px;font-weight:650}
+.tank-fullscreen .tank-percent {font-weight:800}
+.tank-fullscreen .tank-metric strong {font-weight:800;font-size:20px}
+.tank-fullscreen .tank-metric .tank-full-value {font-size:24px}
+@media (max-width:365px) {
+ .tank-calculator .fill-heading {font-size:.94rem}
+ .tank-calculator .fill-preview {font-size:.82rem}
+ .tank-calculator .tank-mode,.tank-calculator .fill-preset {font-size:.79rem}
+ .tank-calculator .tank-metric {font-size:.86rem}
+ .tank-calculator .tank-metric strong {font-size:1rem}
+ .tank-calculator .tank-metric .tank-full-value {font-size:1.12rem}
+ .tank-fullscreen .tank-metric {font-size:14px}
+ .tank-fullscreen .tank-metric .tank-full-value {font-size:21px}
+}
