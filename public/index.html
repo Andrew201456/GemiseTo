@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261203-19"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-20"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
-  <div class="brand">
+  <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
     <div><strong class="wordmark">Gemise<span>To</span></strong><span id="regionLabel" hidden>Πάτρα</span></div>
   </div>
@@ -237,6 +237,9 @@ function setView(view,{scroll=true}={}){
  if(view==='map'&&fuelMap){fuelMap.invalidateSize({pan:false});if(pendingMapFit){pendingMapFit=false;mapFit()}requestAnimationFrame(()=>{if(activeView==='map'){fuelMap.invalidateSize({pan:false});onViewportChange();}})}
 }
 navShell.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b&&b.dataset.view!==activeView)setView(b.dataset.view)});
+function goToMap(){if(activeView!=='map')setView('map');else{closeStationSheet();fuelMap?.closePopup()}}
+$('homeBrand').onclick=goToMap;
+$('homeBrand').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goToMap()}});
 
 function hasLocation(s){return Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat>=-90&&s.lat<=90&&s.lon>=-180&&s.lon<=180}
 // A fair, conservative price ranking: do not split equal prices or mark historical values green.
@@ -343,7 +346,10 @@ function showStationHighlight(id){
 function focusStation(id){
  const marker=mapMarkers.get(String(id));if(!fuelMap||!marker)return;
  clearStationHighlight();closeStationSheet();fuelMap.closePopup();setView('map');fuelMap.invalidateSize({pan:false});
- fuelMap.setView(marker.getLatLng(),Math.max(16,fuelMap.getZoom()),{animate:false});renderMapClusters();showStationHighlight(id);
+ const target=marker.getLatLng(),zoom=Math.max(16,fuelMap.getZoom());
+ fuelMap.stop();
+ if(reducedMotion.matches){fuelMap.setView(target,zoom,{animate:false});renderMapClusters();showStationHighlight(id);return}
+ showStationHighlight(id);fuelMap.flyTo(target,zoom,{animate:true,duration:.65});
 }
 function setMapTheme(theme,{persist=true}={}){
  const chosen=theme==='light'?'light':'dark';
@@ -633,10 +639,9 @@ function drawCatalog(station,table,note,snapshots,loading){
 }
 function makeCatalog(station,withHeader=true){
  const pop=el('div','station-popup');
- if(withHeader){const head=el('div','popup-head'),details=el('div');details.append(el('h3','',station.name),el('p','',stationAddress(station)));head.append(stationLogo(station,'popup-logo'),details);pop.append(head)}
+ if(withHeader){const head=el('div','popup-head'),details=el('div','popup-head-details');details.append(el('h3','',station.name),el('p','',stationAddress(station)));const link=stationAction('a','popup-directions-icon','Οδηγίες','directions');link.href=stationDirections(station);link.target='_blank';link.rel='noopener noreferrer';head.append(stationLogo(station,'popup-logo'),details,link);pop.append(head)}
  pop.append(el('div','catalog-title','Τιμοκατάλογος'));
  const table=el('div','catalog-table'),note=el('p','catalog-note');note.setAttribute('role','status');pop.append(table,note);
- if(withHeader){const link=el('a','popup-directions','Οδηγίες ↗');link.href=stationDirections(station);link.target='_blank';link.rel='noopener noreferrer';pop.append(link)}
  let version=0;
  const load=async(onDone)=>{
   const v=++version,local=fuelDaddyOnly?directSnapshots():[data,data?.supplementary,data?.fuelDaddy,officialCapture,seed].filter(Boolean);
@@ -710,7 +715,11 @@ function renderFuelMap(rows,all,bands){
   const baseZ=has&&!s.isHistorical?300+(band==='low'?700:0):0;
   markerVisuals.set(String(s.id),{inner,marker,baseZ});
   if(mobileMapLayout.matches){
-   marker.on('click',()=>{clearStationHighlight();openStationSheet(s,marker,inner,baseZ)});
+   marker.on('click',()=>{
+    clearStationHighlight();
+    if(!reducedMotion.matches){fuelMap.stop();fuelMap.setView(marker.getLatLng(),Math.max(15,fuelMap.getZoom()),{animate:true,duration:.35})}
+    openStationSheet(s,marker,inner,baseZ);
+   });
    marker.on('remove',()=>{if(selectedSheet?.marker===marker)closeStationSheet()});
   }else{
    const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
@@ -798,7 +807,7 @@ function render(){
   else if(band==='historical')right.append(el('span','station-price-tag','Παλιά τιμή'));
   const actions=el('div','station-actions');
   if(fuelMap&&hasLocation(s)){const b=stationAction('button','show-map','Χάρτης','map');b.type='button';b.append(el('span','','Χάρτης'));b.onclick=()=>focusStation(String(s.id));actions.append(b)}
-  const a=stationAction('a','station-directions-icon','Οδηγίες','directions');a.href=stationDirections(s);a.target='_blank';a.rel='noopener noreferrer';right.append(a);
+  const a=stationAction('a','map-link','Οδηγίες','directions');a.href=stationDirections(s);a.target='_blank';a.rel='noopener noreferrer';a.append(el('span','','Οδηγίες'));actions.append(a);
   const toggle=stationAction('button','show-prices','Όλες οι τιμές','prices');toggle.type='button';toggle.setAttribute('aria-expanded','false');const toggleLabel=el('span','','Τιμές');toggle.append(toggleLabel);actions.prepend(toggle);
   const detail=el('div','list-catalog');detail.hidden=true;let catalog=null;toggle.onclick=()=>{const open=detail.hidden;detail.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggleLabel.textContent=open?'Κλείσιμο':'Τιμές';if(open){if(!catalog){catalog=makeCatalog(s,false);detail.append(catalog.pop)}catalog.load()}};
   card.append(stationLogo(s,'list-logo'),info,right,actions,detail);list.append(card);
