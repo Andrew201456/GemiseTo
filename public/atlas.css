@@ -2024,3 +2024,46 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .fill-total {font-size:1.35rem;line-height:1.2;color:var(--blue-ink);font-weight:800;font-variant-numeric:tabular-nums}
 @media (max-width:819px) {.favorite-button:not(.favorite-with-text){width:34px;height:34px}.fill-preset{min-height:38px}.favorite-with-text{min-height:40px}}
 @media (prefers-reduced-motion:reduce) {.favorite-button,.fill-summary::after{transition:none}.favorite-button[aria-pressed=true] svg,.fill-body{animation:none}}
+
+
+/* Tank planner — compact in the existing expandable station details. */
+.tank-calculator .fill-summary {flex-wrap:wrap}
+.tank-calculator .fill-heading {flex:1}
+.tank-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.tank-field {display:flex;flex-direction:column;gap:5px;font-size:.7rem;font-weight:650;color:var(--muted);min-width:0}
+.tank-input-wrap {display:flex;align-items:center;gap:5px;min-width:0}
+.tank-input-wrap .tank-number {flex:1;width:100%;min-width:0;text-align:left;padding:8px;font-size:.85rem}
+.tank-input-wrap small {font-size:.72rem;color:var(--muted)}
+.tank-level-heading {display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.72rem;color:var(--muted)}
+.tank-level-text {color:var(--ink);font-variant-numeric:tabular-nums}
+.tank-level-range {display:block;width:100%;height:28px;margin:6px 0}
+.tank-fractions {display:flex;gap:3px}
+.tank-fractions .fill-preset {font-size:.63rem}
+.tank-hint {margin:8px 0 12px;color:var(--muted);font-size:.65rem;line-height:1.45}
+.tank-modes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--surface)}
+.tank-mode {border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:.7rem;font-weight:650;min-height:34px;padding:5px 2px;cursor:pointer}
+.tank-mode[aria-pressed=true] {background:var(--ui-action);color:var(--blue-ink);border-color:var(--ui-divider)}
+.tank-purchase {margin:10px 0}
+.tank-purchase[hidden] {display:none!important}
+.tank-purchase-row {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.tank-purchase-row .tank-input-wrap {width:86px}
+.tank-display {margin-top:12px;padding:11px 8px 8px;border:1px solid var(--ui-divider);border-radius:11px;background:var(--surface)}
+.tank-display-top {display:flex;align-items:baseline;justify-content:space-between;gap:7px;margin-bottom:8px}
+.tank-after {font-size:.88rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.tank-percent {font-size:1.35rem;line-height:1;color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.tank-gauge {display:flex;height:23px;border:1px solid var(--ui-divider);border-radius:8px;overflow:hidden;background:var(--ui-well)}
+.tank-gauge>div {height:100%;flex:none;transition:width .25s var(--motion-spring)}
+.tank-existing {background:#5579a8}
+.tank-added {background:linear-gradient(90deg,#18a77e,#3dd7a0)}
+.tank-scale {display:flex;justify-content:space-between;margin-top:3px;font-size:.61rem;color:var(--muted)}
+.tank-legend {display:flex;gap:10px;margin:9px 0;font-size:.64rem;color:var(--muted)}
+.tank-legend span {display:flex;align-items:center;gap:4px}
+.tank-legend span::before {content:'';width:8px;height:8px;border-radius:3px;background:#5579a8}
+.tank-legend .tank-legend-added::before {background:#18a77e}
+.tank-metrics {display:grid;gap:7px;padding-top:8px;border-top:1px solid var(--ui-divider)}
+.tank-metric {display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.72rem;color:var(--muted)}
+.tank-metric strong {font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;font-size:.8rem}
+.tank-metric .tank-full-value {color:var(--blue-ink);font-size:.96rem}
+.tank-overflow {margin:9px 0 0;font-size:.65rem;color:var(--muted);line-height:1.4}
+@media (max-width:819px) {.tank-mode{min-height:40px}.tank-input-wrap .tank-number{font-size:16px}.tank-level-range{height:34px}}
+@media (prefers-reduced-motion:reduce) {.tank-gauge>div{transition:none}}
