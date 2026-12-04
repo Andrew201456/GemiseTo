@@ -2262,3 +2262,6 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  #listView .list-location-button {min-height:43px;padding:7px 6px;font-size:.78rem}
  #listView .list-location-button svg {width:16px;height:16px}
 }
+
+/* Discreet personal credit, visible only inside the company filters. */
+.brand-filter-menu .quiet-app-credit {flex:none;text-align:center;padding:5px 8px 3px;color:var(--muted);opacity:.72;font-size:10px;font-weight:400;line-height:1.4;letter-spacing:.015em}
