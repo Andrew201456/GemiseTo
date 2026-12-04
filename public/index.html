@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-29"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-30"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -161,7 +161,9 @@ function makeFillCalculator(station){
  const requestWrap=el('label','tank-purchase-row'),inputWrap=el('span','tank-input-wrap');inputWrap.append(request,requestUnit);requestWrap.append(purchaseLabel,inputWrap);
  const presets=el('div','fill-presets'),presetButtons=[];
  for(let i=0;i<5;i++){const b=el('button','fill-preset');b.type='button';b.onclick=()=>{const v=Number(b.dataset.value);setRequest(v)};presetButtons.push(b);presets.append(b)}
- purchase.append(requestWrap,presets);
+ const budgetWarning=el('div','tank-budget-warning'),warningIcon=el('span','tank-warning-icon','!'),warningContent=el('div','tank-warning-content'),warningTitle=el('strong','tank-warning-title','Το ποσό ξεπερνά το φουλάρισμα!'),warningText=el('span','tank-warning-text');
+ warningIcon.setAttribute('aria-hidden','true');budgetWarning.setAttribute('role','status');budgetWarning.setAttribute('aria-live','polite');budgetWarning.hidden=true;warningContent.append(warningTitle,warningText);budgetWarning.append(warningIcon,warningContent);
+ purchase.append(requestWrap,presets,budgetWarning);
  const display=el('div','tank-display'),displayTop=el('div','tank-display-top'),afterText=el('strong','tank-after'),percent=el('strong','tank-percent');
  display.append(el('div','tank-result-label','Στάθμη μετά τον ανεφοδιασμό'));
  displayTop.append(afterText,percent);
@@ -175,7 +177,7 @@ function makeFillCalculator(station){
  function metric(label,value){const row=el('div','tank-metric');row.append(el('span','',label),value);return row}
  metrics.append(metric('Θα βάλεις',addedValue),metric('Θα πληρώσεις',spentValue),metric('Για να γεμίσει από τώρα',fullValue));
  display.append(displayTop,gaugeWrap,scale,legend,metrics,missing);
- function paint(){
+ function paint(preserveRequest=false){
   const req=tankMode==='liters'?fillLiters:tankBudget;
   const r=calculateTank(tankCapacity,tankCurrent,price,tankMode,req);
   capacity.value=String(tankCapacity);current.max=String(tankCapacity);current.value=String(Number(tankCurrent.toFixed(2)));
@@ -183,7 +185,7 @@ function makeFillCalculator(station){
   hint.textContent=tankLevelEntered?'Χειροκίνητη εκτίμηση στάθμης. Δεν ενημερώνεται αυτόματα.':'Ρύθμισε πόσο καύσιμο έχεις τώρα. Αρχική εκτίμηση: 0 L.';
   for(const [b,f] of fractionButtons)b.setAttribute('aria-pressed',String(Math.abs(tankCurrent-tankCapacity*f)<.001));
   for(const [b,key] of modeButtons)b.setAttribute('aria-pressed',String(key===tankMode));
-  purchase.hidden=tankMode==='full';request.value=String(req);request.max=tankMode==='liters'?'250':'10000';
+  purchase.hidden=tankMode==='full';if(preserveRequest!==true)request.value=String(req);request.max=tankMode==='liters'?'250':'10000';
   requestUnit.textContent=tankMode==='liters'?'L':'€';purchaseLabel.textContent=tankMode==='liters'?'Πόσα λίτρα θα βάλεις':'Πόσα χρήματα θα βάλεις';
   request.setAttribute('aria-label',purchaseLabel.textContent);
   const values=tankMode==='liters'?[10,20,30,40,50]:[10,20,30,40,50];
@@ -194,13 +196,16 @@ function makeFillCalculator(station){
   afterText.textContent=tankNumber.format(r.after)+' / '+tankNumber.format(tankCapacity)+' L';percent.textContent=Math.round(r.percent)+'%';
   addedValue.textContent='+'+tankNumber.format(r.added)+' L';spentValue.textContent=money.format(r.spent);fullValue.textContent=money.format(r.fullCost);
   const filled=r.remaining-r.added<.000001;
-  missing.textContent=r.unused>.005?'Γεμίζει πριν εξαντληθεί το ποσό. Περισσεύουν '+money.format(r.unused)+'.':tankMode==='liters'&&r.requested-r.added>.000001?'Χωράνε μόνο '+tankNumber.format(r.added)+' L.':filled?'Το ρεζερβουάρ γεμίζει.':'Μετά θα λείπουν '+tankNumber.format(r.remaining-r.added)+' L.';
+  const excess=Math.round(r.unused*100)/100,overBudget=tankMode==='euros'&&excess>0;
+  budgetWarning.hidden=!overBudget;purchase.classList.toggle('is-over-budget',overBudget);
+  if(overBudget){const message='Χρειάζεσαι μόνο '+money.format(r.fullCost)+'. Περισσεύουν '+money.format(excess)+'.';if(warningText.textContent!==message)warningText.textContent=message}else warningText.textContent='';
+  missing.textContent=tankMode==='liters'&&r.requested-r.added>.000001?'Χωράνε μόνο '+tankNumber.format(r.added)+' L.':filled?'Το ρεζερβουάρ γεμίζει.':'Μετά θα λείπουν '+tankNumber.format(r.remaining-r.added)+' L.';
   preview.textContent=tankLevelEntered?Math.round(r.percent)+'% · '+money.format(r.spent):'Υπολογισμός';
  }
  function setCapacity(value){const n=Number(value);if(!value||!Number.isFinite(n)){paint();return}tankCapacity=tankClamp(n,5,250);tankCurrent=Math.min(tankCurrent,tankCapacity);try{localStorage.setItem(tankCapacityKey,String(tankCapacity))}catch{}paint()}
  function setCurrent(value){if(value===''||!Number.isFinite(Number(value))){paint();return}tankCurrent=tankClamp(Number(value),0,tankCapacity);tankLevelEntered=true;paint()}
- function setRequest(value){if(value===''||!Number.isFinite(Number(value))){paint();return}const n=Math.round(Math.max(0,Number(value))*100)/100;if(tankMode==='liters'){fillLiters=Math.min(250,n);try{localStorage.setItem(litersStorageKey,String(fillLiters))}catch{}}else tankBudget=Math.min(10000,n);paint()}
- capacity.onchange=()=>setCapacity(capacity.value);current.onchange=()=>setCurrent(current.value);level.oninput=()=>setCurrent(level.value);level.onchange=()=>setCurrent(level.value);request.onchange=()=>setRequest(request.value);
+ function setRequest(value,preserveRequest=false){if(value===''||!Number.isFinite(Number(value))){paint();return}const n=Math.round(Math.max(0,Number(value))*100)/100;if(tankMode==='liters'){fillLiters=Math.min(250,n);try{localStorage.setItem(litersStorageKey,String(fillLiters))}catch{}}else tankBudget=Math.min(10000,n);paint(preserveRequest)}
+ capacity.onchange=()=>setCapacity(capacity.value);current.onchange=()=>setCurrent(current.value);level.oninput=()=>setCurrent(level.value);level.onchange=()=>setCurrent(level.value);request.oninput=()=>{if(request.value!==''&&Number.isFinite(request.valueAsNumber)&&request.valueAsNumber>=0&&request.valueAsNumber<=Number(request.max))setRequest(request.value,true)};request.onchange=()=>setRequest(request.value);
  for(const [n,fn] of [[capacity,setCapacity],[current,setCurrent],[request,setRequest]])n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn(n.value);n.blur()}};
  details.addEventListener('toggle',paint);
  expand.onclick=e=>{e.preventDefault();e.stopPropagation();openTankFullscreen(details,body,expand,station,paint)};
