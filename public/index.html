@@ -43,7 +43,7 @@
   <div class="station-sheet-header"><span class="sheet-grip" aria-hidden="true"></span><strong>Πληροφορίες πρατηρίου</strong><button id="closeStationSheet" type="button" aria-label="Κλείσιμο πληροφοριών πρατηρίου" title="Κλείσιμο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div id="stationSheetContent" class="station-sheet-content" tabindex="0" aria-label="Τιμές και στοιχεία πρατηρίου"></div>
 </section>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="/mapbox-adapter.js?v=1"></script><script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="/mapbox-adapter.js?v=2"></script><script>
 const $=id=>document.getElementById(id),priceFmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:3,maximumFractionDigits:3}),money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'}),norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
 const fuelTypes=[['95','Αμόλυβδη 95'],['98','Αμόλυβδη 98'],['100','Αμόλυβδη 100'],['98_100','Αμόλυβδη 98–100'],['diesel','Diesel'],['premiumdiesel','Premium Diesel'],['lpg','LPG']];
 const validFuels=fuelTypes.map(([k])=>k);let fuel='95',data=null,seed=null,inventory=[],osmInventory=[],extraLocations=[],loadedFuel=null,sequence=0,controller=null,availableFuels=new Set(['95','100','diesel','premiumdiesel','lpg']),catalogPromise=null;
@@ -377,11 +377,12 @@ function bindMapEvents(){
 function initFuelMap(center=PATRA,zoom=13){
  try{
   if(!window.L)throw Error('Leaflet unavailable');
+  document.body.dataset.mapProvider='openstreetmap';
   $('fuelMap').hidden=false;$('mapFallback').hidden=true;$('vectorFuelMap').hidden=true;
   fuelMap=L.map('fuelMap',{scrollWheelZoom:true,zoomControl:true,inertia:true,inertiaDeceleration:2600,inertiaMaxSpeed:1500,easeLinearity:.22,wheelDebounceTime:45,wheelPxPerZoomLevel:90,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:true}).setView(center,zoom);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(fuelMap);
   L.control.scale({imperial:false}).addTo(fuelMap);mapLayer=L.layerGroup().addTo(fuelMap);bindMapEvents();
- }catch{fuelMap=null;$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}
+ }catch{document.body.dataset.mapProvider='unavailable';fuelMap=null;$('fuelMap').hidden=true;$('mapFallback').hidden=false;$('fitMap').disabled=true;$('centerMap').disabled=true}
 }
 function newMapMarker(position,options){return fuelMap?.kind==='mapbox'?window.GemiseMapbox.marker(position,options):L.marker(position,options)}
 function loadMapboxLibrary(){
@@ -413,7 +414,7 @@ async function tryMapbox(){
   const center=fuelMap.getCenter(),zoom=fuelMap.getZoom();
   closeStationSheet();clearStationHighlight();mapLayer.clearLayers();fuelMap.remove();
   $('fuelMap').hidden=true;container.classList.remove('mapbox-loading');
-  fuelMap=candidate.map;mapLayer=candidate.layer;
+  fuelMap=candidate.map;mapLayer=candidate.layer;document.body.dataset.mapProvider='mapbox';
   mapMarkers.clear();markerVisuals.clear();mapSignature='';bindMapEvents();
   fuelMap.invalidateSize({pan:false});fuelMap.setView(center,zoom,{animate:false});fuelMap.setTheme(document.body.dataset.mapTheme);
   if(data)render();onViewportChange();
