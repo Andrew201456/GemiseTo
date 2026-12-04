@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-20"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-21"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -199,7 +199,7 @@ function closeStationSheet({restoreFocus=false,animate=false}={}){
  const sheet=$('stationSheet'),content=$('stationSheetContent');
  if(sheetCloseTimer!==null){clearTimeout(sheetCloseTimer);sheetCloseTimer=null}
  const previous=selectedSheet;selectedSheet=null;
- if(previous){previous.inner.classList.remove('pin-selected');previous.marker.setZIndexOffset(previous.baseZ);
+ if(previous){previous.unload?.();previous.inner.classList.remove('pin-selected');previous.marker.setZIndexOffset(previous.baseZ);
   if(restoreFocus&&activeView==='map')previous.marker.getElement()?.focus({preventScroll:true})}
  const finish=()=>{sheetCloseTimer=null;sheet.hidden=true;sheet.classList.remove('is-closing');sheet.inert=false;content.replaceChildren();document.body.classList.remove('station-sheet-open')};
  // Immediate teardown for filter changes, data refresh, resize and tab navigation.
@@ -214,7 +214,7 @@ function openStationSheet(station,marker,inner,baseZ){
  if(activeView!=='map'||!mobileMapLayout.matches)return;
  $('bestDock').open=false;
  const catalog=makeCatalog(station),content=$('stationSheetContent');
- selectedSheet={id:String(station.id),marker,inner,baseZ};
+ selectedSheet={id:String(station.id),marker,inner,baseZ,unload:catalog.unload};
  inner.classList.add('pin-selected');marker.setZIndexOffset(2400);
  content.replaceChildren(catalog.pop);$('stationSheet').hidden=false;document.body.classList.add('station-sheet-open');
  content.scrollTop=0;catalog.load();$('closeStationSheet').focus({preventScroll:true});
@@ -637,13 +637,60 @@ function drawCatalog(station,table,note,snapshots,loading){
  }
  note.textContent=loading?'Φόρτωση τιμών…':shown?'€ / λίτρο · — = χωρίς διαθέσιμη τιμή':'Δεν βρέθηκαν διαθέσιμες τιμές.';
 }
+// Load Street View only for the open station, never for every map pin.
+// Browser referrer restrictions are required for the optional Maps Embed key.
+let streetViewConfigTask=null;
+function streetViewConfig(){
+ if(!streetViewConfigTask)streetViewConfigTask=fetch('/api/streetview-config',{cache:'no-store',signal:AbortSignal.timeout(6000)})
+  .then(r=>r.ok?r.json():null).then(d=>typeof d?.embedKey==='string'&&/^[A-Za-z0-9_-]{20,128}$/.test(d.embedKey)?d.embedKey:null)
+  .catch(()=>null);
+ return streetViewConfigTask;
+}
+function stationStreetViewURL(station){
+ return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(station.lat+','+station.lon);
+}
+function stationStreetView(station){
+ if(!hasLocation(station))return null;
+ const section=el('section','station-streetview');
+ section.setAttribute('aria-label','Google Street View');
+ const bar=el('div','streetview-bar'),label=el('span','streetview-label');
+ const icon=stationAction('span','streetview-symbol','Street View','map');icon.removeAttribute('aria-label');icon.setAttribute('aria-hidden','true');
+ label.append(icon,el('strong','','Street View'));
+ const external=el('a','streetview-external','Άνοιγμα 360° ↗');
+ external.href=stationStreetViewURL(station);external.target='_blank';external.rel='noopener noreferrer';
+ external.title='Άνοιγμα της κοντινότερης πανοραμικής εικόνας στο Google Maps';
+ bar.append(label,external);section.append(bar);
+ const viewer=el('div','streetview-viewport');viewer.hidden=true;
+ const legal=el('p','streetview-legal');legal.hidden=true;
+ const terms=el('a','','Όροι Google'),privacy=el('a','','Απόρρητο');
+ terms.href='https://www.google.com/help/terms_maps/';privacy.href='https://policies.google.com/privacy';
+ for(const a of [terms,privacy]){a.target='_blank';a.rel='noopener noreferrer'}
+ legal.append(document.createTextNode('Κοντινότερη λήψη · '),terms,document.createTextNode(' · '),privacy);
+ section.append(viewer,legal);
+ let generation=0,frame=null;
+ async function load(){
+  const v=++generation,key=await streetViewConfig();
+  if(v!==generation||!section.isConnected||!key)return;
+  if(frame)return;
+  const u=new URL('https://www.google.com/maps/embed/v1/streetview');
+  u.searchParams.set('key',key);u.searchParams.set('location',station.lat+','+station.lon);
+  u.searchParams.set('source','outdoor');u.searchParams.set('radius','50');u.searchParams.set('language','el');
+  frame=document.createElement('iframe');frame.title='Google Street View κοντά στο '+station.name;
+  frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+  frame.src=u.href;viewer.hidden=false;legal.hidden=false;viewer.replaceChildren(frame);
+ }
+ function unload(){generation++;if(frame){frame.remove();frame=null}viewer.hidden=true;legal.hidden=true}
+ return {section,load,unload};
+}
 function makeCatalog(station,withHeader=true){
  const pop=el('div','station-popup');
  if(withHeader){const head=el('div','popup-head'),details=el('div','popup-head-details');details.append(el('h3','',station.name),el('p','',stationAddress(station)));const link=stationAction('a','popup-directions-icon','Οδηγίες','directions');link.href=stationDirections(station);link.target='_blank';link.rel='noopener noreferrer';head.append(stationLogo(station,'popup-logo'),details,link);pop.append(head)}
+ const streetView=withHeader?stationStreetView(station):null;if(streetView)pop.append(streetView.section);
  pop.append(el('div','catalog-title','Τιμοκατάλογος'));
  const table=el('div','catalog-table'),note=el('p','catalog-note');note.setAttribute('role','status');pop.append(table,note);
  let version=0;
  const load=async(onDone)=>{
+  if(streetView)streetView.load().then(()=>{if(onDone)onDone()}).catch(()=>{});
   const v=++version,local=fuelDaddyOnly?directSnapshots():[data,data?.supplementary,data?.fuelDaddy,officialCapture,seed].filter(Boolean);
   if(fuelDaddyOnly){
    drawCatalog(station,table,note,local,false);
@@ -663,7 +710,7 @@ function makeCatalog(station,withHeader=true){
   const results=await Promise.all(grades.map(readPopupFeed));if(v!==version)return;
   drawCatalog(station,table,note,[...results.flatMap(d=>d?[d,d.supplementary,d.fuelDaddy].filter(Boolean):[]),...local],false);if(onDone)onDone()
  };
- return {pop,load}
+ return {pop,load,unload:()=>{version++;streetView?.unload()}}
 }
 
 // Group nearby points in screen pixels, without any API request.
@@ -724,7 +771,7 @@ function renderFuelMap(rows,all,bands){
   }else{
    const catalog=makeCatalog(s);marker.bindPopup(catalog.pop,{maxWidth:310,minWidth:215,maxHeight:Math.max(120,Math.min(420,window.innerHeight-225)),autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
    marker.on('popupopen',()=>{clearStationHighlight();inner.classList.add('pin-selected');marker.setZIndexOffset(2400);catalog.load(()=>{if(marker.isPopupOpen())marker.getPopup().update()})});
-   marker.on('popupclose',()=>{inner.classList.remove('pin-selected');marker.setZIndexOffset(baseZ)});
+   marker.on('popupclose',()=>{catalog.unload();inner.classList.remove('pin-selected');marker.setZIndexOffset(baseZ)});
   }
   mapMarkers.set(String(s.id),marker);
  }
