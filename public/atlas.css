@@ -2135,3 +2135,24 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .tank-fullscreen :focus-visible,.tank-expand:focus-visible {outline:2px solid #1688ff;outline-offset:3px}
 @media (max-width:365px) {.tank-calculator .fill-preview{font-size:.72rem}.tank-fullscreen-close{padding:8px}.tank-fullscreen-close span{display:none}.tank-fullscreen-scroll{padding-inline:12px}.tank-fullscreen .tank-display{padding:12px}.tank-fullscreen .tank-metric{font-size:13px}.tank-fullscreen .tank-metric .tank-full-value{font-size:20px}}
 @media (prefers-reduced-motion:reduce) {.tank-fullscreen,.tank-fullscreen::backdrop,.tank-fullscreen.tank-fullscreen-closing,.tank-fullscreen.tank-fullscreen-closing::backdrop{animation:none!important}.tank-expand,.tank-fullscreen-close{transition:none}}
+
+
+/* Station identity and action buttons stay outside the scrolling price area. */
+.popup-head-actions {display:flex;align-items:center;gap:6px;flex:none}
+.station-map-popup .leaflet-popup-content {max-width:min(350px,calc(100vw - 54px));margin:12px;overflow:visible}
+.station-map-popup .station-popup .popup-head {padding:0 0 10px;min-height:44px;align-items:center;gap:8px}
+.station-map-popup .popup-head .popup-logo {width:39px;height:39px}
+.station-map-popup .popup-head-details {min-width:0;flex:1}
+.station-map-popup .popup-head-details h3 {margin:0;line-height:1.25}
+.station-map-popup .popup-head-details p {margin:3px 0 0;line-height:1.35}
+.station-popup .popup-head-actions :is(.favorite-button,.popup-directions-icon,.popup-close-icon) {display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid var(--ui-divider);border-radius:11px;color:var(--blue-ink);background:var(--ui-action);text-decoration:none;transition:transform .18s ease,background .18s ease}
+.station-popup .popup-head-actions .favorite-button {color:var(--muted)}
+.station-popup .popup-head-actions .favorite-button[aria-pressed=true] {color:#dc5977}
+.station-map-popup .popup-head-actions .popup-close-icon {color:var(--close-ink);background:var(--close-surface);border-color:var(--close-line)}
+.station-popup .popup-head-actions svg {width:19px;height:19px}
+.station-popup .popup-head-actions :is(a,button):active {transform:scale(.92)}
+.station-map-popup .popup-catalog-scroll {max-height:var(--popup-scroll-height,420px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scrollbar-gutter:stable;padding:0 5px 0 0}
+.station-map-popup .popup-catalog-scroll .catalog-note {margin-bottom:0!important}
+.station-sheet-content .station-popup .popup-head-actions :is(.favorite-button,.popup-directions-icon) {width:44px;height:44px;flex-basis:44px;border-radius:12px}
+.favorites-filter {min-width:42px;justify-content:center}
+@media (prefers-reduced-motion:reduce) {.station-popup .popup-head-actions :is(a,button){transition:none}}
