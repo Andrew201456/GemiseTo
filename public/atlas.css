@@ -2067,3 +2067,71 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
 .tank-overflow {margin:9px 0 0;font-size:.65rem;color:var(--muted);line-height:1.4}
 @media (max-width:819px) {.tank-mode{min-height:40px}.tank-input-wrap .tank-number{font-size:16px}.tank-level-range{height:34px}}
 @media (prefers-reduced-motion:reduce) {.tank-gauge>div{transition:none}}
+
+
+/* Larger, readable tank planner and a true in-app viewport-sized modal.
+   The same live calculator is moved into the dialog; its controls are not cloned. */
+.tank-calculator .fill-summary {gap:6px;min-height:48px;padding:8px 9px;flex-wrap:nowrap}
+.tank-calculator .fill-heading {font-size:.86rem;line-height:1.3;min-width:0}
+.tank-calculator .fill-preview {font-size:.8rem}
+.tank-expand {display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--ui-divider);border-radius:10px;color:var(--blue-ink);background:var(--ui-action);transition:transform .18s ease;cursor:pointer}
+.tank-expand svg {width:19px;height:19px}
+.tank-expand:active,.tank-fullscreen-close:active {transform:scale(.94)}
+.tank-calculator .fill-meta {font-size:.79rem}
+.tank-calculator .tank-field,.tank-calculator .tank-level-heading,.tank-calculator .fill-label,.tank-calculator .tank-metric {font-size:.83rem}
+.tank-calculator .tank-input-wrap small {font-size:.82rem}
+.tank-calculator .tank-input-wrap .tank-number {font-size:16px;min-height:42px}
+.tank-calculator .tank-mode,.tank-calculator .fill-preset {font-size:.78rem;min-height:40px}
+.tank-calculator .tank-hint,.tank-calculator .tank-overflow {font-size:.75rem}
+.tank-calculator .tank-scale,.tank-calculator .tank-legend {font-size:.75rem}
+.tank-calculator .tank-after {font-size:1.06rem}
+.tank-calculator .tank-percent {font-size:1.7rem}
+.tank-calculator .tank-metric strong {font-size:.98rem}
+.tank-calculator .tank-metric .tank-full-value {font-size:1.14rem}
+.tank-result-label {font-size:.77rem;color:var(--muted);font-weight:650;margin-bottom:8px}
+.tank-fullscreen {position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:var(--canvas);overflow:hidden;overscroll-behavior:contain}
+.tank-fullscreen:not([open]) {display:none!important}
+.tank-fullscreen[open] {display:flex;flex-direction:column;animation:gemise-tank-enter .32s cubic-bezier(.16,1,.3,1) both}
+.tank-fullscreen::backdrop {background:#08111d99;animation:gemise-tank-backdrop .24s ease both}
+.tank-fullscreen.tank-fullscreen-closing {animation:gemise-tank-exit .24s cubic-bezier(.4,0,.7,1) both;pointer-events:none}
+.tank-fullscreen.tank-fullscreen-closing::backdrop {animation:gemise-tank-backdrop .24s ease reverse both}
+@keyframes gemise-tank-enter {from{opacity:0;transform:translateY(30px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes gemise-tank-exit {from{opacity:1;transform:none}to{opacity:0;transform:translateY(24px) scale(.985)}}
+@keyframes gemise-tank-backdrop {from{opacity:0}to{opacity:1}}
+.tank-fullscreen-header {flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--ui-divider);background:var(--surface)}
+.tank-fullscreen-heading {display:flex;flex-direction:column;gap:3px;min-width:0}
+.tank-fullscreen-heading strong {font-size:clamp(17px,4.6vw,23px);line-height:1.25;color:var(--ink)}
+.tank-fullscreen-heading span {font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tank-fullscreen-close {display:flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:8px 12px;border:1px solid var(--ui-divider);border-radius:12px;background:var(--ui-action);color:var(--blue-ink);font-weight:700;font-size:14px;cursor:pointer;transition:transform .18s ease}
+.tank-fullscreen-close svg {width:18px;height:18px}
+.tank-fullscreen-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.tank-fullscreen .fill-body {box-sizing:border-box;width:100%;max-width:620px;margin:0 auto;padding:0;animation:none;font-size:16px}
+.tank-fullscreen .fill-meta {font-size:14px;padding-bottom:18px}
+.tank-fullscreen .tank-fields {gap:12px;margin-bottom:18px}
+.tank-fullscreen .tank-field,.tank-fullscreen .tank-level-heading,.tank-fullscreen .fill-label {font-size:15px}
+.tank-fullscreen .tank-input-wrap {gap:8px}
+.tank-fullscreen .tank-input-wrap small {font-size:15px}
+.tank-fullscreen .tank-input-wrap .tank-number {font-size:20px;min-height:48px;padding:9px 12px;border-radius:12px}
+.tank-fullscreen .tank-level-range {height:40px;margin:8px 0}
+.tank-fullscreen .tank-fractions,.tank-fullscreen .fill-presets {gap:6px}
+.tank-fullscreen .fill-preset,.tank-fullscreen .tank-mode {font-size:14px;min-height:46px;border-radius:10px}
+.tank-fullscreen .tank-hint {font-size:13px;margin:10px 0 18px}
+.tank-fullscreen .tank-modes {padding:4px;gap:4px;border-radius:15px}
+.tank-fullscreen .tank-purchase {margin:16px 0}
+.tank-fullscreen .tank-purchase-row {margin-bottom:10px}
+.tank-fullscreen .tank-purchase-row .tank-input-wrap {width:118px}
+.tank-fullscreen .tank-display {margin-top:20px;padding:18px;border-radius:18px}
+.tank-fullscreen .tank-result-label {font-size:14px}
+.tank-fullscreen .tank-after {font-size:clamp(21px,5vw,30px)}
+.tank-fullscreen .tank-percent {font-size:clamp(32px,8vw,42px)}
+.tank-fullscreen .tank-gauge {height:34px;border-radius:10px;margin-top:12px}
+.tank-fullscreen .tank-scale,.tank-fullscreen .tank-legend {font-size:13px}
+.tank-fullscreen .tank-legend {margin:14px 0;gap:16px}
+.tank-fullscreen .tank-metrics {gap:13px;padding-top:14px}
+.tank-fullscreen .tank-metric {font-size:15px}
+.tank-fullscreen .tank-metric strong {font-size:19px}
+.tank-fullscreen .tank-metric .tank-full-value {font-size:23px}
+.tank-fullscreen .tank-overflow {font-size:14px;margin-top:12px}
+.tank-fullscreen :focus-visible,.tank-expand:focus-visible {outline:2px solid #1688ff;outline-offset:3px}
+@media (max-width:365px) {.tank-calculator .fill-preview{font-size:.72rem}.tank-fullscreen-close{padding:8px}.tank-fullscreen-close span{display:none}.tank-fullscreen-scroll{padding-inline:12px}.tank-fullscreen .tank-display{padding:12px}.tank-fullscreen .tank-metric{font-size:13px}.tank-fullscreen .tank-metric .tank-full-value{font-size:20px}}
+@media (prefers-reduced-motion:reduce) {.tank-fullscreen,.tank-fullscreen::backdrop,.tank-fullscreen.tank-fullscreen-closing,.tank-fullscreen.tank-fullscreen-closing::backdrop{animation:none!important}.tank-expand,.tank-fullscreen-close{transition:none}}
