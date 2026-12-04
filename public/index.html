@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-28"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-29"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -148,7 +148,9 @@ function makeFillCalculator(station){
  const capacity=numberField(5,250,.1,'Χωρητικότητα ρεζερβουάρ'),current=numberField(0,tankCapacity,.1,'Λίτρα που υπάρχουν τώρα');
  const fields=el('div','tank-fields');fields.append(labeledField('Χωρητικότητα',capacity,'L'),labeledField('Έχω τώρα',current,'L'));
  const levelHeading=el('div','tank-level-heading'),levelText=el('strong','tank-level-text');levelHeading.append(el('span','','Τρέχουσα στάθμη'),levelText);
- const level=el('input','fill-range tank-level-range');level.type='range';level.min='0';level.max=String(tankCapacity);level.step='any';level.setAttribute('aria-label','Τρέχουσα στάθμη σε λίτρα');
+ const level=el('input','fill-range tank-level-range');level.type='range';level.min='0';level.max=String(tankCapacity);level.step='.01';level.setAttribute('aria-label','Τρέχουσα στάθμη σε λίτρα');
+ if(window.L?.DomEvent)L.DomEvent.disableClickPropagation(level);
+ level.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))e.stopPropagation()});
  const fractions=el('div','tank-fractions'),fractionButtons=[];
  for(const [label,fraction] of [['Άδειο',0],['¼',.25],['½',.5],['¾',.75],['Γεμάτο',1]]){const b=el('button','fill-preset',label);b.type='button';b.onclick=()=>setCurrent(tankCapacity*fraction);fractions.append(b);fractionButtons.push([b,fraction])}
  const hint=el('p','tank-hint','Η στάθμη είναι χειροκίνητη εκτίμηση, όχι μέτρηση από το αυτοκίνητο.');
@@ -165,26 +167,14 @@ function makeFillCalculator(station){
  displayTop.append(afterText,percent);
  const gaugeWrap=el('div','tank-gauge-wrap'),gauge=el('div','tank-gauge'),existing=el('div','tank-existing'),added=el('div','tank-added');
  gauge.append(existing,added);gauge.setAttribute('role','img');
- // The handle controls the current fuel level, not the predicted total.
- // Percent-based steps preserve exact quarter/half/three-quarter settings for any capacity.
- const gaugeInput=el('input','tank-gauge-input');gaugeInput.type='range';gaugeInput.min='0';gaugeInput.max='100';gaugeInput.step='.1';
- gaugeInput.setAttribute('aria-label','Τρέχουσα στάθμη ρεζερβουάρ');
- gaugeWrap.append(gauge,gaugeInput);
- const dragHint=el('p','tank-drag-hint','Σύρε τη λαβή για να αλλάξεις την τωρινή στάθμη.');
- if(window.L?.DomEvent)L.DomEvent.disableClickPropagation(gaugeWrap);
- gaugeInput.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))e.stopPropagation()});
- function endGaugeDrag(){gaugeWrap.classList.remove('is-dragging')}
- gaugeInput.addEventListener('pointerdown',()=>gaugeWrap.classList.add('is-dragging'));
- for(const event of ['pointerup','pointercancel','lostpointercapture','blur','change'])gaugeInput.addEventListener(event,endGaugeDrag);
- gaugeInput.oninput=()=>setCurrent(tankCapacity*Number(gaugeInput.value)/100);
- gaugeInput.onchange=()=>setCurrent(tankCapacity*Number(gaugeInput.value)/100);
+ gaugeWrap.append(gauge);
  const scale=el('div','tank-scale');scale.append(el('span','','0'),el('span','','¼'),el('span','','½'),el('span','','¾'),el('span','','F'));
  const legend=el('div','tank-legend');legend.append(el('span','tank-legend-existing','Υπάρχον'),el('span','tank-legend-added','Προσθήκη'));
  const metrics=el('div','tank-metrics'),addedValue=el('strong','tank-metric-value'),spentValue=el('strong','tank-metric-value'),fullValue=el('strong','tank-full-value'),missing=el('p','tank-overflow');
  missing.setAttribute('aria-live','polite');
  function metric(label,value){const row=el('div','tank-metric');row.append(el('span','',label),value);return row}
  metrics.append(metric('Θα βάλεις',addedValue),metric('Θα πληρώσεις',spentValue),metric('Για να γεμίσει από τώρα',fullValue));
- display.append(displayTop,gaugeWrap,scale,dragHint,legend,metrics,missing);
+ display.append(displayTop,gaugeWrap,scale,legend,metrics,missing);
  function paint(){
   const req=tankMode==='liters'?fillLiters:tankBudget;
   const r=calculateTank(tankCapacity,tankCurrent,price,tankMode,req);
@@ -198,7 +188,7 @@ function makeFillCalculator(station){
   request.setAttribute('aria-label',purchaseLabel.textContent);
   const values=tankMode==='liters'?[10,20,30,40,50]:[10,20,30,40,50];
   presetButtons.forEach((b,i)=>{const v=values[i];b.dataset.value=String(v);b.textContent=v+(tankMode==='liters'?' L':' €');b.setAttribute('aria-pressed',String(v===req))});
-  gaugeInput.value=String(Number(r.currentPercent.toFixed(5)));gaugeInput.setAttribute('aria-valuetext',tankNumber.format(tankCurrent)+' λίτρα, '+tankNumber.format(r.currentPercent)+'%');
+  level.style.setProperty('--tank-level',r.currentPercent+'%');level.setAttribute('aria-valuetext',tankNumber.format(tankCurrent)+' λίτρα, '+tankNumber.format(r.currentPercent)+'%');
   existing.style.width=r.currentPercent+'%';added.style.width=Math.max(0,r.percent-r.currentPercent)+'%';
   gauge.setAttribute('aria-label','Από '+Math.round(r.currentPercent)+'% σε '+Math.round(r.percent)+'%');
   afterText.textContent=tankNumber.format(r.after)+' / '+tankNumber.format(tankCapacity)+' L';percent.textContent=Math.round(r.percent)+'%';
@@ -210,7 +200,7 @@ function makeFillCalculator(station){
  function setCapacity(value){const n=Number(value);if(!value||!Number.isFinite(n)){paint();return}tankCapacity=tankClamp(n,5,250);tankCurrent=Math.min(tankCurrent,tankCapacity);try{localStorage.setItem(tankCapacityKey,String(tankCapacity))}catch{}paint()}
  function setCurrent(value){if(value===''||!Number.isFinite(Number(value))){paint();return}tankCurrent=tankClamp(Number(value),0,tankCapacity);tankLevelEntered=true;paint()}
  function setRequest(value){if(value===''||!Number.isFinite(Number(value))){paint();return}const n=Math.round(Math.max(0,Number(value))*100)/100;if(tankMode==='liters'){fillLiters=Math.min(250,n);try{localStorage.setItem(litersStorageKey,String(fillLiters))}catch{}}else tankBudget=Math.min(10000,n);paint()}
- capacity.onchange=()=>setCapacity(capacity.value);current.onchange=()=>setCurrent(current.value);level.oninput=()=>setCurrent(level.value);request.onchange=()=>setRequest(request.value);
+ capacity.onchange=()=>setCapacity(capacity.value);current.onchange=()=>setCurrent(current.value);level.oninput=()=>setCurrent(level.value);level.onchange=()=>setCurrent(level.value);request.onchange=()=>setRequest(request.value);
  for(const [n,fn] of [[capacity,setCapacity],[current,setCurrent],[request,setRequest]])n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn(n.value);n.blur()}};
  details.addEventListener('toggle',paint);
  expand.onclick=e=>{e.preventDefault();e.stopPropagation();openTankFullscreen(details,body,expand,station,paint)};
