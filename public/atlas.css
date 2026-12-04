@@ -2280,3 +2280,7 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  .market-panel .desktop-rankings .best-row {min-height:40px}
  .market-panel .market-stats {gap:7px}
 }
+
+/* Clear distance sections for nearby price ranking, on desktop and mobile. */
+#stations .nearby-group-heading {grid-column:1/-1;margin:7px 0 0;padding:7px 2px 3px;border-top:1px solid var(--line);font-size:.83rem;font-weight:650;color:var(--muted);letter-spacing:.015em;line-height:1.4}
+#stations .nearby-group-heading:first-child {margin-top:0;border-top:0;padding-top:1px}
