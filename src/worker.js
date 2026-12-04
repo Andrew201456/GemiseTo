@@ -1,6 +1,6 @@
 const fuels={"95":{fuel:"petrol_95_e5"},"98":{fuel:"petrol_98_e5"},"diesel":{fuelFamily:"diesel"},"lpg":{fuelFamily:"lpg"}};
 const json=(data,status=200,cache="no-store")=>Response.json(data,{status,headers:{"Cache-Control":cache,"X-Content-Type-Options":"nosniff"}});
-const visibleFuelTypes=["95","98","100","98_100","diesel","premiumdiesel","lpg"];
+const visibleFuelTypes=["95","98","100","diesel","premiumdiesel","lpg"];
 /* Small Patras-only pilot using the documented Pumperly integration API.
  * No direct FuelGR scraper, geographic sweeps or persistent database imports.
  * Set PUMPERLY_ENABLED=0 to disable this pilot.
@@ -328,8 +328,28 @@ async function handle(request,env,ctx){
  }catch{return json({error:"Η πηγή τιμών δεν απάντησε."},502)}
 }
 // Exclusive Patras pilot. Setting FUELDADDY_ENABLED=0 restores the previous provider flow.
+async function cachedStationCatalog(request,env){
+ const origin=new URL(request.url).origin,now=Date.now(),snapshots=[];
+ if(env.FUELDADDY_ENABLED!=="0"){
+  const grades=["95","98","100","lpg"];
+  const results=await Promise.all(grades.map(async fuel=>{
+   try{
+    const hit=await caches.default.match(new Request(origin+"/api/_fueldaddy_v9?fuel="+fuel));
+    const d=hit?await hit.json():null;
+    if(d?.snapshot?.stations?.length&&d.snapshot.source==="FuelDaddy"&&Number.isFinite(Date.parse(d.snapshot.capturedAt)))return {...d.snapshot,stale:Boolean(d.snapshot.stale)||now-Date.parse(d.snapshot.capturedAt)>86400000};
+   }catch{}
+   return null;
+  }));snapshots.push(...results.filter(Boolean));
+  try{
+   const r=await env.ASSETS.fetch(new Request(origin+"/official-diesel-20261203.json"));
+   if(r.ok){const d=await r.json();if(d.manualOfficial===true&&Array.isArray(d.stations))snapshots.push({...d,stale:now-Date.parse(d.manualDate+"T23:59:59+02:00")>86400000})}
+  }catch{}
+ }
+ return json({snapshots,cachedOnly:true},200,"no-store");
+}
 async function fetchFuelDaddyOnly(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname==='/api/cached-catalog'){if(request.method!=='GET')return json({error:'Μη επιτρεπτή μέθοδος'},405);return cachedStationCatalog(request,env)}
  // Browser-visible Maps Embed API key: restrict to this application's HTTPS host and Maps Embed API only.
  // Do not put a server API credential here. The feature remains usable as an external link without a key.
  if(url.pathname==='/api/streetview-config'){
