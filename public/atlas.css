@@ -1965,3 +1965,21 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  .price-pin .pin-inner.pin-selected {animation:none;transform:scale(1.16)}
  .station-sheet:not([hidden]):not(.is-closing) {animation-delay:0s}
 }
+
+
+/* On-demand Google Street View: preserve the provider's native controls,
+   attribution, and minimum 200 × 200 embed dimensions. */
+.station-streetview {margin:9px 0 12px;border:1px solid var(--ui-divider);border-radius:12px;background:var(--ui-well);overflow:hidden}
+.streetview-bar {display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:40px;padding:7px 9px}
+.streetview-label {display:flex;align-items:center;gap:6px;color:var(--ink);font-size:.77rem;white-space:nowrap}
+.streetview-symbol {display:grid;place-items:center;color:var(--blue-ink)}
+.streetview-symbol svg {width:15px;height:15px}
+.station-streetview .streetview-external,#fuelMap .station-streetview .streetview-external {color:var(--blue-ink);font-weight:650;font-size:.71rem;text-decoration:none;white-space:nowrap}
+.station-streetview .streetview-external:hover {text-decoration:underline}
+.streetview-viewport {width:100%;min-width:200px;height:220px;background:var(--surface);animation:gemise-ui-reveal .28s var(--motion-spring) both}
+.streetview-viewport[hidden],.streetview-legal[hidden] {display:none!important}
+.streetview-viewport iframe {display:block;width:100%;height:100%;min-width:200px;min-height:200px;border:0}
+.station-streetview .streetview-legal {margin:0;padding:5px 8px;font-size:.62rem;color:var(--muted);line-height:1.35}
+.station-streetview .streetview-legal a {color:var(--blue-ink)}
+@media (max-width:819px) {.station-sheet-content .streetview-viewport {height:220px}}
+@media (prefers-reduced-motion:reduce) {.streetview-viewport {animation:none}}
