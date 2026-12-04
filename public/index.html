@@ -238,7 +238,7 @@ function normalizeOfficial(input){
    return {fuel:grade,product,amount:p.amount,updatedAt:p.updatedAt,source:officialSource,sourceUrl:officialURL}
   }).sort((a,b)=>a.amount-b.amount||Date.parse(b.updatedAt)-Date.parse(a.updatedAt));
   const prices={};for(const p of products){if(!prices[p.fuel])prices[p.fuel]=p}
-  stations.push({id:'official-'+stations.length,name,street,operator,city:'Αχαΐα',products,prices});
+  stations.push({id:'official-'+stations.length,name,street,operator,city:'Αχαΐα',products,prices,...(hasLocation(row)?{lat:row.lat,lon:row.lon,locationSource:'Χειροκίνητη εισαγωγή'}:{})});
  }
  return {mode:'snapshot',category:input.category,manualOfficial:true,source:officialSource,sourceUrl:officialURL,city:'Αχαΐα',capturedAt:input.capturedAt,partial:true,stations};
 }
@@ -711,20 +711,6 @@ function buildPrimaryInventory(){
  return rows;
 }
 
-// FuelDaddy returns a station identifier, brand and position, not an address.
-function fuelDaddyMatch(station,feed){
- if(!hasLocation(station)||!Array.isArray(feed?.stations))return null;
- const brand=stationBrand(station);
- if(brand===independentBrand)return null;
- const close=(a,b)=>hasLocation(a)&&hasLocation(b)&&Math.hypot((a.lat-b.lat)*111000,(a.lon-b.lon)*87000)<=25;
- const matches=feed.stations.filter(p=>stationBrand(p)===brand&&close(station,p));
- if(matches.length!==1)return null;
- // A station must be the unique existing candidate for the provider's point.
- const base=buildLegacyInventory(null,[]);
- const targets=base.filter(r=>stationBrand(r)===brand&&close(r,matches[0]));
- if(targets.length!==1||!close(targets[0],station))return null;
- return matches[0]
-}
 let addressIndex=[],addressIndexTask=null;
 function knownAddress(s){
  const street=String(s.street||s.address||'').trim(),number=String(s.number||'').trim(),city=String(s.city||'').trim();
@@ -806,7 +792,7 @@ function drawCatalog(station,table,note,snapshots,loading){
   for(const p of offer.entries){
    const value=el('div','catalog-value',priceFmt.format(p.amount)+' €');
    if(p.product&&norm(p.product)!==norm(label))value.prepend(el('small','catalog-product',p.product));
-   const date=p.source==='FuelDaddy'&&p.sourceTime?p.sourceTime:p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):p.observedAt?(p.source==='Pumperly'?'Επιβεβαίωση Pumperly ':p.source==='4real.gr'?'Λήψη 4real ':p.source==='FuelDaddy'?'Λήψη ':'Λήψη ')+dateLabel(p.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση';
+   const date=p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):'Άγνωστη δήλωση';
    value.append(el('small','catalog-date',(offer.historical?'Παλιά τιμή · ':'')+date));values.append(value)
   }
   row.append(info,values);table.append(row)
@@ -1020,7 +1006,7 @@ function render(){
   if(listLocation&&Number.isFinite(s.distanceKm)){const km=s.distanceKm,dist=km<1?Math.round(km*1000)+' m':km.toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km';const line=el('div','station-distance','◎ '+dist);line.title='Απόσταση σε ευθεία από την τοποθεσία σου';info.append(line)}
   if(s.hasPrice&&s.product)info.append(el('div','station-product',s.product));
   if(s.hasPrice&&data?.manualOfficial&&Array.isArray(s.products)){const alternatives=s.products.filter(p=>p.fuel===fuel&&p.product!==s.product);if(alternatives.length){const details=el('details','station-product'),summary=el('summary','','Άλλα προϊόντα ('+alternatives.length+')');details.append(summary);for(const p of alternatives)details.append(el('div','',p.product+' · '+priceFmt.format(p.amount)+' € · '+dateLabel(p.updatedAt)));info.append(details)}}
-  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.source==='FuelDaddy'&&s.prices?.[fuel]?.sourceTime?s.prices[fuel].sourceTime:s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):s.observedAt?(s.source==='Pumperly'?'Επιβεβαίωση Pumperly ':s.source==='4real.gr'?'Λήψη 4real ':s.source==='FuelDaddy'?'Λήψη ':'Λήψη ')+dateLabel(s.observedAt)+' · άγνωστη δήλωση':'Άγνωστη δήλωση')):s.knownPrice?'Χωρίς νέα τιμή · παλιά τιμή στο σημείο':'Χωρίς διαθέσιμη τιμή';
+  const label=s.hasPrice?((s.isHistorical?'Παλιά τιμή · ':'')+(s.updatedAt?'Δήλωση '+dateLabel(s.updatedAt):'Άγνωστη δήλωση')):'Χωρίς διαθέσιμη τιμή';
   info.append(el('time','',label+(!hasLocation(s)?(s.locationUnverified?' · Μη επιβεβαιωμένη θέση':' · Άγνωστη θέση'):'')));
   const value=s.hasPrice?s.amount:null;
   const amount=el('div','price',Number.isFinite(value)?priceFmt.format(value):'—');
