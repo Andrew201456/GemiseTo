@@ -2263,5 +2263,20 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  #listView .list-location-button svg {width:16px;height:16px}
 }
 
-/* Discreet personal credit, visible only inside the company filters. */
-.brand-filter-menu .quiet-app-credit {flex:none;text-align:center;padding:5px 8px 3px;color:var(--muted);opacity:.72;font-size:10px;font-weight:400;line-height:1.4;letter-spacing:.015em}
+/* Keep the discreet credit at the bottom of the desktop sidebar, outside its scroll area. */
+.market-panel-scroll {display:contents}
+.market-panel>.quiet-app-credit {display:none}
+@media (min-width:820px) {
+ .market-panel {display:flex;flex-direction:column;overflow:hidden;padding-bottom:11px}
+ .market-panel-scroll {display:block;flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-y:contain;padding-bottom:5px}
+ .market-panel-scroll::-webkit-scrollbar {display:none;width:0;height:0}
+ .market-panel>.quiet-app-credit {display:block;flex:0 0 auto;text-align:left;color:var(--muted);opacity:.85;font-size:10px;line-height:1.4;font-weight:450;letter-spacing:.015em;padding-top:8px}
+}
+@media (min-width:820px) and (max-height:1000px) {
+ .market-panel {padding-top:16px}
+ .market-panel .fuel-selector {margin-top:17px}
+ .market-panel .tabs button {min-height:40px}
+ .market-panel .desktop-rankings {margin-top:12px;padding-top:8px}
+ .market-panel .desktop-rankings .best-row {min-height:40px}
+ .market-panel .market-stats {gap:7px}
+}
