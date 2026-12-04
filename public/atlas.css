@@ -2231,3 +2231,15 @@ body {font-family:var(--app-font);-webkit-font-smoothing:antialiased}
  .tank-fullscreen .tank-metric {font-size:14px}
  .tank-fullscreen .tank-metric .tank-full-value {font-size:21px}
 }
+
+/* Budget exceeds the remaining tank capacity: conspicuous, non-modal warning. */
+.tank-budget-warning {display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;border:1.5px solid var(--ui-red);border-radius:12px;background:rgba(195,48,61,.13);color:var(--ui-red);box-shadow:0 0 0 2px rgba(195,48,61,.08)}
+.tank-budget-warning[hidden] {display:none!important}
+.tank-warning-icon {display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#c43c4b;color:#fff;font-size:19px;font-weight:850;line-height:1}
+.tank-warning-content {display:grid;gap:4px;min-width:0;flex:1;line-height:1.4}
+.tank-warning-title {font-size:.94rem;font-weight:800;color:var(--ui-red)}
+.tank-warning-text {font-size:.86rem;font-weight:650;color:var(--ink)}
+.tank-purchase.is-over-budget .tank-number {border-color:var(--ui-red);box-shadow:0 0 0 2px rgba(195,48,61,.16)}
+.tank-fullscreen .tank-budget-warning {padding:15px;gap:12px;border-radius:14px}
+.tank-fullscreen .tank-warning-title {font-size:17px}
+.tank-fullscreen .tank-warning-text {font-size:15px}
