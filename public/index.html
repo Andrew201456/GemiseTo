@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-25"></head><body data-view="map" data-map-theme="dark">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Καύσιμα"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>GemiseTo – Τιμές Καυσίμων Σήμερα</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/atlas.css?v=20261204-26"></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
     <img src="/icon-192.png" alt="" width="42" height="42">
@@ -100,11 +100,45 @@ function calculateTank(capacity,current,price,mode,request){
  const added=Math.min(remaining,requested),after=Math.min(capacity,current+added),spent=added*price;
  return {remaining,requested,added,after,spent,fullCost:remaining*price,percent:after/capacity*100,currentPercent:current/capacity*100,unused:mode==='euros'?Math.max(0,request-spent):0};
 }
+let activeTankFullscreen=null;
+function openTankFullscreen(details,body,trigger,station,paint){
+ if(activeTankFullscreen)return;
+ const dialog=el('dialog','tank-fullscreen'),header=el('header','tank-fullscreen-header'),heading=el('div','tank-fullscreen-heading'),scroll=el('div','tank-fullscreen-scroll');
+ dialog.setAttribute('aria-label','Ρεζερβουάρ και γέμισμα');
+ heading.append(el('strong','','Ρεζερβουάρ & γέμισμα'),el('span','',station.name));
+ const close=stationAction('button','tank-fullscreen-close','Έξοδος από πλήρη οθόνη','minimize');close.type='button';close.append(el('span','','Κλείσιμο'));
+ header.append(heading,close);dialog.append(header,scroll);
+ const wasOpen=details.open,sourceScroll=body.closest('.station-sheet-content,.leaflet-popup-scrolled,#listView'),sourceTop=sourceScroll?.scrollTop||0;
+ let closing=false,finished=false,timer=null;
+ const finish=()=>{
+  if(finished)return;finished=true;clearTimeout(timer);
+  details.append(body);details.open=wasOpen;
+  trigger.setAttribute('aria-expanded','false');
+  if(dialog.open)dialog.close();dialog.remove();activeTankFullscreen=null;
+  if(sourceScroll?.isConnected)sourceScroll.scrollTop=sourceTop;
+  if(trigger.isConnected)trigger.focus({preventScroll:true});
+  else document.querySelector('.app-nav button[aria-pressed=true]')?.focus({preventScroll:true});
+ };
+ const dismiss=()=>{
+  if(closing||finished)return;closing=true;
+  if(reducedMotion.matches){finish();return}
+  dialog.classList.add('tank-fullscreen-closing');timer=setTimeout(finish,260);
+ };
+ close.onclick=dismiss;dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();dismiss()});
+ dialog.addEventListener('close',finish);
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}});
+ dialog.addEventListener('animationend',e=>{if(closing&&e.target===dialog&&e.animationName==='gemise-tank-exit')finish()});
+ document.body.append(dialog);
+ details.open=true;scroll.append(body);paint();
+ activeTankFullscreen={dismiss};trigger.setAttribute('aria-expanded','true');
+ try{dialog.showModal();close.focus({preventScroll:true})}catch{finish()}
+}
 function makeFillCalculator(station){
  if(!station.hasPrice||!Number.isFinite(station.amount)||station.amount<=0)return null;
  const grade=fuel,price=station.amount,details=el('details','fill-calculator tank-calculator');
  const summary=el('summary','fill-summary'),heading=el('span','fill-heading','Ρεζερβουάρ & γέμισμα'),preview=el('strong','fill-preview');
- summary.append(heading,preview);details.append(summary);
+ const expand=stationAction('button','tank-expand','Πλήρης οθόνη','maximize');expand.type='button';expand.setAttribute('aria-haspopup','dialog');expand.setAttribute('aria-expanded','false');
+ summary.append(heading,preview,expand);details.append(summary);
  const body=el('div','fill-body'),meta=el('div','fill-meta');
  meta.append(el('span','',(fuelTypes.find(([k])=>k===grade)?.[1]||grade)+' · '+priceFmt.format(price)+' €/L'),el('span','',station.isHistorical?'Παλιά τιμή':'Ενδεικτικό κόστος'));
  function numberField(min,max,step,label){
@@ -127,6 +161,7 @@ function makeFillCalculator(station){
  for(let i=0;i<5;i++){const b=el('button','fill-preset');b.type='button';b.onclick=()=>{const v=Number(b.dataset.value);setRequest(v)};presetButtons.push(b);presets.append(b)}
  purchase.append(requestWrap,presets);
  const display=el('div','tank-display'),displayTop=el('div','tank-display-top'),afterText=el('strong','tank-after'),percent=el('strong','tank-percent');
+ display.append(el('div','tank-result-label','Στάθμη μετά τον ανεφοδιασμό'));
  displayTop.append(afterText,percent);
  const gauge=el('div','tank-gauge'),existing=el('div','tank-existing'),added=el('div','tank-added');gauge.append(existing,added);gauge.setAttribute('role','img');
  const scale=el('div','tank-scale');scale.append(el('span','','0'),el('span','','¼'),el('span','','½'),el('span','','¾'),el('span','','F'));
@@ -163,6 +198,7 @@ function makeFillCalculator(station){
  capacity.onchange=()=>setCapacity(capacity.value);current.onchange=()=>setCurrent(current.value);level.oninput=()=>setCurrent(level.value);request.onchange=()=>setRequest(request.value);
  for(const [n,fn] of [[capacity,setCapacity],[current,setCurrent],[request,setRequest]])n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn(n.value);n.blur()}};
  details.addEventListener('toggle',paint);
+ expand.onclick=e=>{e.preventDefault();e.stopPropagation();openTankFullscreen(details,body,expand,station,paint)};
  body.append(meta,fields,levelHeading,level,fractions,hint,modes,purchase,display);details.append(body);paint();return details;
 }
 
@@ -334,7 +370,7 @@ function openStationSheet(station,marker,inner,baseZ){
  content.scrollTop=0;catalog.load();$('closeStationSheet').focus({preventScroll:true});
 }
 $('closeStationSheet').onclick=()=>closeStationSheet({restoreFocus:true,animate:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedSheet){e.preventDefault();closeStationSheet({restoreFocus:true,animate:true})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedSheet&&!activeTankFullscreen&&!e.defaultPrevented){e.preventDefault();closeStationSheet({restoreFocus:true,animate:true})}});
 
 function setView(view,{scroll=true}={}){
  if(!['map','list'].includes(view))return;
@@ -916,7 +952,7 @@ function stationAction(tag,cls,label,kind){
  const n=el(tag,cls);n.title=label;n.setAttribute('aria-label',label);
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
- const paths={map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15',directions:'m3 11 18-8-8 18-3-7-7-3z',prices:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z'};
+ const paths={map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15',directions:'m3 11 18-8-8 18-3-7-7-3z',prices:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z',maximize:'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5',minimize:'M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5'};
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',paths[kind]);svg.append(path);n.append(svg);return n;
 }
 const wideMapLayout=window.matchMedia('(min-width: 820px)');
