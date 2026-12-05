@@ -6,6 +6,24 @@
 #fuelMap .simple-price-pin .pin-favorite .pin-price{box-shadow:0 0 0 2px #ec4899,0 2px 6px #0006}
 #fuelMap .simple-price-pin .pin-inner::after{bottom:4px}
 .popup-selected-price{font-weight:750;color:var(--ink)}.popup-selected-price small{display:block;color:var(--muted);font-weight:500;font-size:.73rem}
+@media(max-width:819px){
+ #bestDock>summary{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:8px;align-items:center;width:min(254px,calc(100vw - 28px));min-height:54px;padding:8px 10px 8px 12px;border:1px solid #397166;border-radius:13px;background:linear-gradient(112deg,#123b3d,#12283a 74%);color:#eaf9f4;box-shadow:0 3px 10px #020b1660}
+ #bestDock[open]>summary{border-color:#6cab9e}#bestDock>summary>svg{display:none}
+ #bestDock>summary::after{color:#abd1c8;text-align:center}
+ #bestDock .best-pump-caption{display:flex;flex-direction:column;min-width:0;gap:3px}
+ #bestDock .best-pump-caption>span{display:block;color:#a8e4d7;font-size:.57rem;line-height:1.05;letter-spacing:.045em;font-weight:750}
+ #bestDock .best-pump-caption>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.69rem;color:#effbf7}
+ #bestDockPrice{color:#b4ffdc;font-size:1.28rem;line-height:1;letter-spacing:-.045em;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .station-sheet-content .popup-selected-price{display:block;margin:8px 0 11px;padding:12px 14px;border:1px solid #397166;border-radius:14px;background:radial-gradient(ellipse at 92% 18%,#18554b,transparent 58%),linear-gradient(115deg,#102439,#123a3c);color:#edfff8}
+ .station-sheet-content .pump-grade{display:block;color:#a8e4d7;font-size:.66rem;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
+ .station-sheet-content .pump-reading{display:flex;align-items:baseline;gap:7px;margin:2px 0 4px;color:#b4ffdc;font-size:clamp(2rem,8vw,2.7rem);font-weight:850;line-height:1.04;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+ .station-sheet-content .pump-unit,.station-sheet-content .popup-selected-price small{color:#c1dfdb;font-size:.73rem;font-weight:650;letter-spacing:0}
+ .station-sheet-content .popup-selected-price[data-historical=true] .pump-reading{color:#ffe0a6}
+ .station-sheet-content .tank-gauge,.tank-fullscreen .tank-gauge{position:relative;background:var(--ui-well)}
+ .station-sheet-content .tank-gauge::after,.tank-fullscreen .tank-gauge::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#ffffff48 calc(10% - 1px) 10%)}
+ .station-sheet-content .tank-gauge .tank-added,.tank-fullscreen .tank-gauge .tank-added{background:linear-gradient(90deg,#23877f,#7be8bd)}
+}
+@media(min-width:820px){#bestDock .best-pump-caption small{display:none}.pump-reading,.pump-unit{display:inline}.pump-grade{display:none}.pump-unit{margin-inline-start:.25em}}
 </style></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
@@ -45,7 +63,7 @@
     <div class="quiet-app-credit">Powered By: AndrewFlame</div>
   </aside>
   <div class="layout">
-    <section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><details class="best-dock" id="bestDock"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14h18M6 9l5 4 4-5 5 5m-4 0h4V9"/></svg><span>Οικονομικότερα</span><strong id="bestDockPrice">—</strong></summary><div class="best-dock-body"><div class="best-dock-title"><strong>Κορυφαίες τιμές</strong><small>€/λίτρο · Επιλεγμένο καύσιμο</small></div><div id="bestDockRows"></div><button id="bestDockList" type="button">Πρατήρια περιοχής στη λίστα <span aria-hidden="true">→</span></button></div></details></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div></section>
+    <section id="mapView" class="map-card" aria-label="Χάρτης πρατηρίων"><div class="map-wrap"><div id="fuelMap" aria-label="Χάρτης τιμών"></div><div id="mapFallback" class="map-fallback" hidden>Ο χάρτης δεν φορτώθηκε. Τα πρατήρια είναι διαθέσιμα στη λίστα.</div><div class="map-controls"><button id="fitMap" type="button" title="Όλα τα πρατήρια" aria-label="Όλα τα πρατήρια"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="centerMap" type="button" title="Κέντρο Πάτρας" aria-label="Κέντρο Πάτρας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><details class="best-dock" id="bestDock"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14h18M6 9l5 4 4-5 5 5m-4 0h4V9"/></svg><span class="best-pump-caption"><span class="best-pump-label">Καλύτερη τιμή</span><small id="bestDockStation">Χωρίς πρόσφατη τιμή</small></span><strong id="bestDockPrice">—</strong></summary><div class="best-dock-body"><div class="best-dock-title"><strong>Κορυφαίες τιμές</strong><small>€/λίτρο · Επιλεγμένο καύσιμο</small></div><div id="bestDockRows"></div><button id="bestDockList" type="button">Πρατήρια περιοχής στη λίστα <span aria-hidden="true">→</span></button></div></details></div><div class="map-meta"><span id="mapNote" role="status">Φόρτωση πρατηρίων…</span><span id="status" role="status">Φόρτωση τιμών…</span><div class="map-key"><span><i class="low"></i>Χαμηλή</span><span><i class="mid"></i>Μέση</span><span><i class="high"></i>Υψηλή</span><span><i class="empty-pin"></i>Χωρίς νέα τιμή</span></div></div></section>
     <section id="listView" class="station-panel" hidden><div class="list-tools"><div class="toolbar"><div class="station-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" type="search" placeholder="Αναζήτηση" autocomplete="off" aria-label="Αναζήτηση πρατηρίου"></div><select id="sort" aria-label="Ταξινόμηση"><option value="cheap">Φθηνότερα</option><option value="expensive">Ακριβότερα</option><option value="recent">Πιο πρόσφατα</option><option value="nearcheap">Τιμή + απόσταση</option><option value="nearest">Πλησιέστερα</option></select><button id="useListLocation" class="list-location-button" type="button" aria-pressed="false" aria-label="Χρήση τοποθεσίας"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="listLocationLabel">Χρήση τοποθεσίας</span></button></div><p id="listLocationStatus" class="list-location-status" role="status" hidden></p><div class="list-filter-line"><p id="listStatus" class="source" role="status"></p><button id="favoritesOnly" class="favorites-filter" type="button" aria-label="Αγαπημένα πρατήρια" title="Αγαπημένα πρατήρια" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg><strong id="favoriteCount">0</strong></button></div></div><div class="local-preview-tools" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0"><button id="importPreview" type="button" class="favorites-filter">Εισαγωγή Υπουργείου</button><button id="exitPreview" type="button" class="favorites-filter" hidden>Έξοδος εισαγωγής</button><input id="previewFile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden><span id="previewMessage" role="status" class="source"></span></div><p id="sampleWarning" class="sample-warning" hidden>Ιστορικές τιμές · όχι ζωντανή ενημέρωση.</p><div id="stations" class="station-list" aria-live="polite"></div><p id="source" class="source"></p></section>
   </div>
 </main>
@@ -888,8 +906,12 @@ function makeCatalog(station,withHeader=true,closePopup=null){
  const content=closePopup?el('div','popup-catalog-scroll'):pop;
  if(closePopup){pop.append(content);L.DomEvent.disableScrollPropagation(content)}
  if(withHeader){
-  const summary=el('div','popup-selected-price',station.hasPrice?priceFmt.format(station.amount)+' €/L':'Χωρίς τιμή για το επιλεγμένο καύσιμο');
-  if(station.hasPrice)summary.append(el('small','', (station.isHistorical?'Παλιά τιμή · ':'')+(station.updatedAt?'Δήλωση '+dateLabel(station.updatedAt):'Χωρίς ημερομηνία δήλωσης')));
+  const summary=el('div','popup-selected-price');summary.dataset.historical=String(Boolean(station.isHistorical));
+  if(station.hasPrice){
+   const grade=fuelTypes.find(([key])=>key===fuel)?.[1]||fuel;
+   const reading=el('strong','pump-reading',priceFmt.format(station.amount));reading.append(el('span','pump-unit','€/L'));
+   summary.append(el('span','pump-grade',grade),reading,el('small','',(station.isHistorical?'Παλιά τιμή · ':'')+(station.updatedAt?'Δήλωση '+dateLabel(station.updatedAt):'Χωρίς ημερομηνία δήλωσης')));
+  }else summary.append(el('span','pump-grade','Επιλεγμένο καύσιμο'),el('strong','','Χωρίς διαθέσιμη τιμή'));
   content.append(summary);
  }
  content.append(el('div','catalog-title','Τιμοκατάλογος'));
@@ -1001,7 +1023,12 @@ placeBestDock();
 wideMapLayout.addEventListener('change',()=>{placeBestDock();closeStationSheet();mapSignature='';render();if(fuelMap&&activeView==='map')requestAnimationFrame(()=>fuelMap.invalidateSize({pan:false}))});
 function renderBestPrices(rows,bands){
  const candidates=rows.filter(s=>s.hasPrice&&!s.isHistorical&&Number.isFinite(s.amount)).sort((a,b)=>a.amount-b.amount||String(a.id).localeCompare(String(b.id)));
- $('bestDockPrice').textContent=candidates.length?candidates[0].amount.toFixed(3)+' €':'—';
+ const pick=candidates[0],distance=pick?distanceToStationKm(listLocation,pick):Infinity;
+ const distanceLabel=Number.isFinite(distance)?' · '+(distance<1?Math.round(distance*1000)+' m':distance.toLocaleString('el-GR',{maximumFractionDigits:1})+' km'):'';
+ const bestPrice=$('bestDockPrice'),bestStation=$('bestDockStation'),priceText=pick?priceFmt.format(pick.amount)+' €':'—',stationText=pick?pick.name+distanceLabel:'Χωρίς πρόσφατη τιμή';
+ if(bestPrice.textContent!==priceText)bestPrice.textContent=priceText;
+ if(bestStation.textContent!==stationText)bestStation.textContent=stationText;
+ bestStation.title=pick?pick.name+(distanceLabel?distanceLabel+' σε ευθεία':''):stationText;
  const box=$('bestDockRows'),top=candidates.slice(0,5);
  const signature=JSON.stringify([fuel,bands,top.map(s=>[s.id,s.name,s.brand,s.amount,s.lat,s.lon])]);
  if(box.dataset.signature===signature)return;box.dataset.signature=signature;box.replaceChildren();
