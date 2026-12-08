@@ -71,6 +71,30 @@
  body.compact-portrait #listView .list-logo{width:32px;height:32px}
  body.compact-portrait #listView .station-actions :is(a,button){font-size:.69rem}
 }
+/* Desktop only: use available space without changing the catalog rows. */
+@media(min-width:820px){
+ .station-map-popup .leaflet-popup-content{max-width:min(680px,calc(100vw - 54px))}
+ .station-map-popup .desktop-station-popup{width:var(--desktop-popup-width, min(680px,calc(100vw - 360px)));max-width:100%}
+ #listView[data-station-layout=tiles] .station:has(>.list-catalog:not([hidden])){grid-column:1/-1}
+ #listView .list-catalog .station-popup{width:100%;max-width:none}
+ .station-popup .tank-calculator{container-type:inline-size}
+ .station-popup .tank-calculator .fill-summary{padding:10px 14px}
+ .station-popup .tank-calculator .fill-body{padding:4px 14px 14px}
+ .station-popup .tank-calculator .fill-heading{font-size:1rem}
+ .station-popup .tank-calculator .fill-meta{font-size:.85rem}
+ .station-popup .tank-calculator .tank-metric{font-size:.9rem}
+ .station-popup .tank-calculator .tank-metric strong{font-size:1.08rem}
+ .station-popup .tank-calculator .tank-metric .tank-full-value{font-size:1.3rem}
+}
+@container (min-width:540px){
+ .tank-calculator .fill-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+ .tank-calculator .fill-meta{grid-column:1/-1}
+ .tank-calculator .fill-body>:not(.fill-meta):not(.tank-display){grid-column:1}
+ .tank-calculator .tank-display{grid-column:2;grid-row:2/span 7;align-self:start;margin:0;padding:14px 12px}
+ .tank-calculator .tank-fields{gap:10px}
+ .tank-calculator .tank-display .tank-gauge{height:30px}
+ .tank-calculator .tank-display .tank-percent{font-size:2rem}
+}
 </style></head><body data-view="map" data-map-theme="dark">
 <header class="app-header">
   <div class="brand" id="homeBrand" role="button" tabindex="0" aria-label="GemiseTo – Επιστροφή στον χάρτη">
@@ -1003,14 +1027,13 @@ function makeCatalog(station,withHeader=true,closePopup=null){
    button.setAttribute('aria-pressed',String(selected));button.closest('.catalog-row')?.classList.toggle('catalog-selected',button.dataset.grade===grade);
   }
   fill.open=true;
-  // Mobile gets the existing full-screen calculator; desktop keeps the original inline layout.
-  if(mobileMapLayout.matches){fill.querySelector('.tank-expand')?.click();return}
+  // A price tap only updates and opens the inline calculator on every device.
   const currentFill=fill;
   requestAnimationFrame(()=>{
    if(fill!==currentFill||!currentFill.isConnected||!currentFill.open)return;
    const header=currentFill.querySelector('.fill-summary');
    if(!header)return;
-   const scroller=currentFill.closest('.popup-catalog-scroll');
+   const scroller=currentFill.closest('.popup-catalog-scroll,.station-sheet-content');
    if(scroller){
     const target=header.getBoundingClientRect(),viewport=scroller.getBoundingClientRect();
     scroller.scrollTop+=target.top-viewport.top-8;
@@ -1085,11 +1108,17 @@ function renderFuelMap(rows,all,bands){
    });
    marker.on('remove',()=>{if(selectedSheet?.marker===marker)closeStationSheet()});
   }else{
-   const catalog=makeCatalog(s,true,()=>marker.closePopup());marker.bindPopup(catalog.pop,{className:'station-map-popup',closeButton:false,maxWidth:350,minWidth:290,autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
+   const catalog=makeCatalog(s,true,()=>marker.closePopup());marker.bindPopup(catalog.pop,{className:'station-map-popup',closeButton:false,maxWidth:680,minWidth:0,autoPanPaddingTopLeft:[12,12],autoPanPaddingBottomRight:[12,12]});
    let popupResize=null,popupFrame=0;
    marker.on('popupopen',()=>{
     clearStationHighlight();inner.classList.add('pin-selected');marker.setZIndexOffset(2400);
-    const update=()=>{if(!marker.isPopupOpen())return;catalog.pop.style.setProperty('--popup-scroll-height',Math.max(80,Math.min(420,$('fuelMap').clientHeight-115))+'px');if(!popupFrame)popupFrame=requestAnimationFrame(()=>{popupFrame=0;if(marker.isPopupOpen())marker.getPopup().update()})};
+    const update=()=>{
+     if(!marker.isPopupOpen())return;
+     const map=$('fuelMap'),width=Math.min(680,Math.max(240,map.clientWidth-64));
+     catalog.pop.style.setProperty('--desktop-popup-width',width+'px');
+     catalog.pop.style.setProperty('--popup-scroll-height',Math.max(80,map.clientHeight-135)+'px');
+     if(!popupFrame)popupFrame=requestAnimationFrame(()=>{popupFrame=0;if(marker.isPopupOpen())marker.getPopup().update()})
+    };
     update();if(window.ResizeObserver){popupResize=new ResizeObserver(update);popupResize.observe(catalog.pop);popupResize.observe($('fuelMap'))}catalog.load(update);
    });
    marker.on('popupclose',()=>{popupResize?.disconnect();popupResize=null;if(popupFrame){cancelAnimationFrame(popupFrame);popupFrame=0}catalog.unload();inner.classList.remove('pin-selected');marker.setZIndexOffset(baseZ)});
