@@ -1002,7 +1002,20 @@ function makeCatalog(station,withHeader=true,closePopup=null){
    const selected=button.dataset.grade===grade&&Number(button.dataset.amount)===offer.amount&&button.dataset.product===selection.product;
    button.setAttribute('aria-pressed',String(selected));button.closest('.catalog-row')?.classList.toggle('catalog-selected',button.dataset.grade===grade);
   }
-  fill.open=true;fill.querySelector('.tank-expand')?.click();
+  fill.open=true;
+  // Mobile gets the existing full-screen calculator; desktop keeps the original inline layout.
+  if(mobileMapLayout.matches){fill.querySelector('.tank-expand')?.click();return}
+  const currentFill=fill;
+  requestAnimationFrame(()=>{
+   if(fill!==currentFill||!currentFill.isConnected||!currentFill.open)return;
+   const header=currentFill.querySelector('.fill-summary');
+   if(!header)return;
+   const scroller=currentFill.closest('.popup-catalog-scroll');
+   if(scroller){
+    const target=header.getBoundingClientRect(),viewport=scroller.getBoundingClientRect();
+    scroller.scrollTop+=target.top-viewport.top-8;
+   }else header.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+  });
  }
  const streetView=withHeader?stationStreetView(station):null;if(streetView)content.append(streetView.section);
  let version=0;
