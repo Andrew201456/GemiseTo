@@ -59,7 +59,7 @@
  body.compact-portrait #listView .station-actions :is(a,button){min-height:44px;height:auto;font-size:.77rem}
  body.compact-portrait #listView .toolbar :is(input,select),body.compact-portrait #listView .list-location-button{min-height:44px;font-size:16px}
  body.compact-portrait #listView .list-location-button{font-size:.8rem}
- .station-sheet:not([hidden]){max-height:calc(100dvh - max(16px,env(safe-area-inset-top,0px)));border-radius:20px 20px 0 0}
+ .station-sheet:not([hidden]){max-height:min(72dvh,600px);border-radius:20px 20px 0 0}
  .station-sheet:not([hidden]):not(.is-closing){animation-delay:0s}
  .station-sheet-content{padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
  .station-sheet-content .catalog-table,#listView .list-catalog .catalog-table{max-height:none;overflow:visible}
@@ -925,7 +925,7 @@ function catalogOffer(station,snapshots,k){
 function makePriceClickable(node,label,activate){
  node.dataset.calcPrice='true';node.setAttribute('role','button');node.tabIndex=0;
  node.setAttribute('aria-label',label);
- node.onclick=e=>{e.stopPropagation();activate()};
+ node.onclick=e=>{e.preventDefault();e.stopPropagation();activate()};
  node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();activate()}};
 }
 function drawCatalog(station,table,note,snapshots,loading,onSelect,selection){
@@ -942,7 +942,7 @@ function drawCatalog(station,table,note,snapshots,loading,onSelect,selection){
    const activate=()=>onSelect(k,p,Boolean(offer.historical||p.historical));
    makePriceClickable(value,'Υπολογισμός για '+(p.product||label)+' · '+priceFmt.format(p.amount)+' ευρώ ανά λίτρο',activate);
    value.setAttribute('aria-pressed',String(k===selection.grade&&p.amount===selection.amount&&(p.product||'')===selection.product));
-   if(offer.entries.length===1){row.dataset.singlePrice='true';row.onclick=activate}
+   if(offer.entries.length===1){row.dataset.singlePrice='true';row.onclick=e=>{e.preventDefault();e.stopPropagation();activate()}}
    if(p.product&&norm(p.product)!==norm(label))value.prepend(el('small','catalog-product',p.product));
    const date=p.updatedAt?'Δήλωση '+dateLabel(p.updatedAt):'Άγνωστη δήλωση';
    value.append(el('small','catalog-date',(offer.historical?'Παλιά τιμή · ':'')+date));values.append(value)
@@ -1035,8 +1035,12 @@ function makeCatalog(station,withHeader=true,closePopup=null){
    if(!header)return;
    const scroller=currentFill.closest('.popup-catalog-scroll,.station-sheet-content');
    if(scroller){
+    // Reveal the calculator locally, without jumping it to the top of the panel.
     const target=header.getBoundingClientRect(),viewport=scroller.getBoundingClientRect();
-    scroller.scrollTop+=target.top-viewport.top-8;
+    const visibleBottom=Math.min(currentFill.getBoundingClientRect().bottom,target.bottom+96);
+    const top=viewport.top+8,bottom=viewport.bottom-8;
+    if(target.top<top)scroller.scrollTop+=target.top-top;
+    else if(visibleBottom>bottom)scroller.scrollTop+=Math.min(visibleBottom-bottom,target.top-top);
    }else header.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
   });
  }
