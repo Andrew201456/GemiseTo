@@ -3,10 +3,10 @@
   "source": "4real.gr",
   "sourceUrl": "https://www.4real.gr/FuelPrices/public/times/achaia/brand",
   "city": "Αχαΐα",
-  "capturedAt": "2026-12-15T10:17:21.660576+00:00",
+  "capturedAt": "2026-12-16T06:05:12.278886+00:00",
   "declarationDatesVerified": false,
   "partial": true,
-  "priceHash": "09d5e60d31538e7c3643c36f87a1a5e3b0d491065758fba478793de43d0360ed",
+  "priceHash": "3e0e820950ba399e9a4bebc06fe40213680d852260b404f6f00989ca0d67ecf1",
   "stationRows": 175,
   "stations": [
     {
@@ -18,12 +18,12 @@
         "95": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -92,12 +92,12 @@
         "95": {
           "amount": 1.907,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.787,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -110,12 +110,12 @@
         "95": {
           "amount": 1.82,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.68,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -128,12 +128,12 @@
         "95": {
           "amount": 1.899,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.989,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -153,12 +153,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.719,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.259977,
@@ -174,17 +174,17 @@
         "95": {
           "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.705,
+          "amount": 1.695,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
-          "amount": 1.279,
+          "amount": 1.309,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -197,12 +197,12 @@
         "95": {
           "amount": 1.887,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.838,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -222,7 +222,7 @@
         "diesel": {
           "amount": 1.848,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -242,12 +242,12 @@
         "95": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.729,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2154685,
@@ -284,12 +284,12 @@
         "95": {
           "amount": 1.84,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.81,
+          "amount": 1.775,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -302,17 +302,17 @@
         "95": {
           "amount": 1.818,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.738,
+          "amount": 1.698,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.248,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -364,15 +364,10 @@
       "street": "Ε.Ο. Πατρών-Αθηνών 6, Πάτρα",
       "city": "Αχαΐα",
       "prices": {
-        "95": {
-          "amount": 1.829,
-          "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
-        },
         "diesel": {
-          "amount": 1.719,
+          "amount": 1.7,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -385,12 +380,12 @@
         "95": {
           "amount": 1.789,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.739,
+          "amount": 1.709,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2306825,
@@ -434,12 +429,12 @@
         "95": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.719,
+          "amount": 1.689,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -459,12 +454,12 @@
         "95": {
           "amount": 1.789,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.748,
+          "amount": 1.718,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -477,12 +472,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.979,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -541,15 +536,10 @@
       "street": "Πανεπιστημίου 462, Πάτρα",
       "city": "Αχαΐα",
       "prices": {
-        "95": {
-          "amount": 1.829,
-          "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
-        },
         "diesel": {
-          "amount": 1.729,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2817768,
@@ -603,17 +593,17 @@
         "95": {
           "amount": 1.849,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.298,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -654,12 +644,12 @@
         "95": {
           "amount": 1.827,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -692,7 +682,13 @@
       "name": "BP",
       "street": "Ευβοίας 207, Πάτρα",
       "city": "Αχαΐα",
-      "prices": {},
+      "prices": {
+        "diesel": {
+          "amount": 1.798,
+          "updatedAt": null,
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
+        }
+      },
       "lat": 38.2159781,
       "lon": 21.7353297,
       "locationSource": "https://petromap.eu/el/station/bp-dimos-patreon-e3e60f"
@@ -713,12 +709,12 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.759,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -731,12 +727,12 @@
         "95": {
           "amount": 1.969,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.829,
+          "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -756,12 +752,12 @@
         "95": {
           "amount": 1.825,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.725,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -774,12 +770,12 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -804,14 +800,14 @@
       "city": "Αχαΐα",
       "prices": {
         "diesel": {
-          "amount": 1.738,
+          "amount": 1.698,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.248,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -845,12 +841,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.719,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -891,12 +887,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.719,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2763012,
@@ -978,7 +974,7 @@
         "diesel": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -991,12 +987,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1023,7 +1019,7 @@
         "diesel": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1043,12 +1039,12 @@
         "95": {
           "amount": 1.859,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.728,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2327739,
@@ -1064,12 +1060,12 @@
         "95": {
           "amount": 1.879,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.799,
+          "amount": 1.769,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1096,12 +1092,12 @@
         "95": {
           "amount": 1.835,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.748,
+          "amount": 1.728,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2130784,
@@ -1143,9 +1139,9 @@
       "city": "Αχαΐα",
       "prices": {
         "diesel": {
-          "amount": 1.859,
+          "amount": 1.799,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2360999,
@@ -1203,10 +1199,15 @@
       "street": "Καλάβρυτα",
       "city": "Αχαΐα",
       "prices": {
-        "diesel": {
-          "amount": 1.859,
+        "95": {
+          "amount": 1.959,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
+        },
+        "diesel": {
+          "amount": 1.819,
+          "updatedAt": null,
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1275,17 +1276,17 @@
         "95": {
           "amount": 1.845,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.728,
+          "amount": 1.698,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.299,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2096404,
@@ -1350,17 +1351,17 @@
         "95": {
           "amount": 1.789,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.699,
+          "amount": 1.679,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.287,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2601176,
@@ -1411,12 +1412,12 @@
         "95": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.729,
+          "amount": 1.719,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2611909,
@@ -1467,12 +1468,12 @@
         "95": {
           "amount": 1.86,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.85,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1492,17 +1493,17 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.718,
+          "amount": 1.715,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "lpg": {
           "amount": 1.287,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.277151,
@@ -1556,12 +1557,12 @@
         "95": {
           "amount": 1.83,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
           "amount": 1.69,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2616261,
@@ -1577,12 +1578,12 @@
         "95": {
           "amount": 1.839,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.728,
+          "amount": 1.718,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1612,12 +1613,12 @@
         "95": {
           "amount": 1.855,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.738,
+          "amount": 1.708,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2131534,
@@ -1657,12 +1658,12 @@
         "95": {
           "amount": 1.877,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.897,
+          "amount": 1.857,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1704,9 +1705,9 @@
       "city": "Αχαΐα",
       "prices": {
         "lpg": {
-          "amount": 1.259,
+          "amount": 1.269,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1719,12 +1720,12 @@
         "95": {
           "amount": 1.829,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.718,
+          "amount": 1.699,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
@@ -1742,14 +1743,14 @@
       "city": "Αχαΐα",
       "prices": {
         "95": {
-          "amount": 1.829,
+          "amount": 1.819,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         },
         "diesel": {
-          "amount": 1.718,
+          "amount": 1.723,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       },
       "lat": 38.2224536,
@@ -1772,7 +1773,7 @@
         "diesel": {
           "amount": 1.28,
           "updatedAt": null,
-          "observedAt": "2026-12-15T10:17:21.660576+00:00"
+          "observedAt": "2026-12-16T06:05:12.278886+00:00"
         }
       }
     },
