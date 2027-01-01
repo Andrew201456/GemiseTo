@@ -2,7 +2,7 @@
   "source": "OpenStreetMap contributors",
   "sourceUrl": "https://www.openstreetmap.org/copyright",
   "license": "ODbL-1.0",
-  "capturedAt": "2026-12-02T09:57:51.997728+00:00",
+  "capturedAt": "2027-01-01T12:52:01.374861+00:00",
   "stations": [
     {
       "id": "osm-node-11605771112",
@@ -335,17 +335,6 @@
       "locationSource": "https://www.openstreetmap.org/node/2084286755"
     },
     {
-      "id": "osm-node-2195114550",
-      "name": "Πρατήριο",
-      "brand": "",
-      "street": "",
-      "number": "",
-      "city": "",
-      "lat": 38.3376273,
-      "lon": 21.7458133,
-      "locationSource": "https://www.openstreetmap.org/node/2195114550"
-    },
-    {
       "id": "osm-node-2195114611",
       "name": "BP",
       "brand": "BP",
@@ -567,7 +556,7 @@
     },
     {
       "id": "osm-node-3311893074",
-      "name": "BP",
+      "name": "BP KALYPSO 302",
       "brand": "BP",
       "street": "",
       "number": "",
@@ -1029,7 +1018,7 @@
     },
     {
       "id": "osm-node-6527678979",
-      "name": "EKO",
+      "name": "EKO KALYPSO 113",
       "brand": "EKO",
       "street": "",
       "number": "",
@@ -1749,8 +1738,8 @@
       "street": "",
       "number": "",
       "city": "",
-      "lat": 38.2536772,
-      "lon": 22.0710051,
+      "lat": 38.2522254,
+      "lon": 22.0751917,
       "locationSource": "https://www.openstreetmap.org/node/9146635143"
     },
     {
@@ -2932,7 +2921,7 @@
     },
     {
       "id": "osm-way-1235219919",
-      "name": "EKO",
+      "name": "EKO KALYPSO 113",
       "brand": "EKO",
       "street": "",
       "number": "",
@@ -3008,6 +2997,17 @@
       "locationSource": "https://www.openstreetmap.org/way/1484369773"
     },
     {
+      "id": "osm-way-1576064341",
+      "name": "ΕΚΟ",
+      "brand": "ΕΚΟ",
+      "street": "",
+      "number": "",
+      "city": "",
+      "lat": 38.305682,
+      "lon": 21.806885,
+      "locationSource": "https://www.openstreetmap.org/way/1576064341"
+    },
+    {
       "id": "osm-way-211057536",
       "name": "Jetoil",
       "brand": "Jetoil",
@@ -3042,7 +3042,7 @@
     },
     {
       "id": "osm-way-377373517",
-      "name": "EKO",
+      "name": "EKO KALYPSO 309",
       "brand": "EKO",
       "street": "",
       "number": "",
